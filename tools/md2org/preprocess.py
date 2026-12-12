@@ -12,7 +12,7 @@ EXPLICIT_ID = re.compile(r'\s*\{\s*#([^\s}]+)\s*\}\s*$')
 INLINE_CODE = re.compile(r'(`+)(.*?)(?<!`)\1(?!`)')
 ORG_TARGET = re.compile(r'<<<[^<>\n]+>>>|<<[^<>\n]+>>')
 ORG_INLINE = re.compile(r'\[\[[^\n]+?\]\]|@@[^\n]+?@@|\{\{\{[^\n]+?\}\}\}|(?<!~)~[^~\s]+~(?!~)')
-ORG_EMPHASIS = re.compile(r'(?<![\w/])/(?!/)[^/\s]+/(?![\w/])|(?<![\w=])=[^=\s]+=(?![\w=])|(?<![\w+])\+[^+\s]+\+(?![\w+])')
+ORG_EMPHASIS = re.compile(r'(?<![\w/>])/(?!/)[^/\s]+/(?![\w/<])|(?<![\w=])=[^=\s]+=(?![\w=])|(?<![\w+])\+[^+\s]+\+(?![\w+])')
 
 
 def unsupported_kinds(line, previous='', original=None):

@@ -24,5 +24,5 @@ class OrgEmphasisTests(unittest.TestCase):
     def test_url_and_code_are_not_reported(self):
         sys.path.insert(0, str(TOOL))
         from preprocess import preprocess
-        _, findings = preprocess('`/u/` [link](https://example.test/a/b)\n')
+        _, findings = preprocess('`/u/` [link](https://example.test/a/b) /proc/<pid>/fd packages/<crate>/tests/\n')
         self.assertFalse(any(kind == 'Org emphasis' for _, kind in findings))
