@@ -119,16 +119,41 @@ def resolve_links(path, ast, parsed, root):
     return links
 
 
+def validate_output(path, output, source):
+    for token in re.findall(r"MD2ORGPROTECTED[0-9]{8}END", output):
+        if token not in source:
+            raise ValueError(f"{path}: unresolved protection token {token}")
+    stack = []
+    for number, line in enumerate(output.splitlines(), 1):
+        marker = re.match(r"^[ \t]*#\+(begin|end)_([\w-]+)\b", line, re.I)
+        if not marker:
+            continue
+        action, kind = marker.group(1).lower(), marker.group(2).lower()
+        if stack and stack[-1] in ("src", "example") and (action, kind) != ("end", stack[-1]):
+            continue
+        if action == "begin":
+            stack.append(kind)
+        elif not stack or stack.pop() != kind:
+            raise ValueError(f"{path}:{number}: unmatched end_{kind}")
+    if stack:
+        raise ValueError(f"{path}: unclosed block {stack[-1]}")
+
+
 def convert(root):
     root = root.resolve()
     files = selected(root)
     parsed = {}
+    sources = {}
     all_findings = []
     for path in files:
         source = path.read_text(encoding='utf-8')
+        sources[path] = source
         prepared, findings = preprocess(source)
         prepared, replacements = protect(prepared)
-        ast = parse(prepared)
+        try:
+            ast = parse(prepared)
+        except subprocess.CalledProcessError as error:
+            raise ValueError(f'{path.relative_to(root)}: pandoc: {error.stderr}') from error
         explicit, anchors = headings(source, ast)
         parsed[path] = (prepared, ast, explicit, anchors, replacements)
         all_findings.extend((path.relative_to(root), line, kind) for line, kind in findings)
@@ -139,9 +164,13 @@ def convert(root):
             raise ValueError(f'output already exists: {destination.relative_to(root)}')
         links = resolve_links(path, ast, parsed, root)
         env = dict(os.environ, MD2ORG_CONFIG=json.dumps({'explicit_ids': dict.fromkeys(explicit, True), 'links': links}))
-        output = pandoc(prepared, '-f', FORMAT, '-t', 'org', '--wrap=none',
-                        '--lua-filter', str(HERE / 'filter.lua'), env=env)
+        try:
+            output = pandoc(prepared, '-f', FORMAT, '-t', 'org', '--wrap=none',
+                            '--lua-filter', str(HERE / 'filter.lua'), env=env)
+        except subprocess.CalledProcessError as error:
+            raise ValueError(f'{path.relative_to(root)}: pandoc: {error.stderr}') from error
         outputs[path] = restore(output, replacements)
+        validate_output(path.relative_to(root), outputs[path], sources[path])
     for path, output in outputs.items():
         path.with_suffix('.org').write_text(output, encoding='utf-8')
         path.unlink()

@@ -52,7 +52,7 @@ def protect(source):
                     index += 1
                     if end and end.group(1)[0] == fence[0] and len(end.group(1)) >= len(fence) and not end.group(2).strip():
                         break
-                output.append(token(example(lines[start:index])) + '\n')
+                output.append('\n' + token(example(lines[start:index])) + '\n\n')
                 fence = None
                 continue
             output.append(line)
@@ -65,7 +65,7 @@ def protect(source):
                 index += 1
             if index < len(lines):
                 index += 1
-            output.append(token(example(lines[start:index])) + '\n')
+            output.append('\n' + token(example(lines[start:index])) + '\n\n')
             continue
         opening = re.match(r"^\s*<([A-Za-z][A-Za-z0-9-]*)(?:\s[^>]*)?>\s*$", line)
         if opening:
@@ -78,7 +78,7 @@ def protect(source):
                     depth += -1 if match.group().startswith("</") else 1
                 end += 1
             if depth == 0:
-                output.append(token(example(lines[index:end])) + "\n")
+                output.append('\n' + token(example(lines[index:end])) + '\n\n')
                 index = end
                 continue
         if TAB.match(line):
@@ -87,7 +87,7 @@ def protect(source):
             index += 1
             while index < len(lines) and (not lines[index].strip() or len(lines[index]) - len(lines[index].lstrip()) >= indent + 4):
                 index += 1
-            output.append(' ' * indent + token(example(lines[start:index])) + '\n')
+            output.append('\n' + ' ' * indent + token(example(lines[start:index])) + '\n\n')
             continue
         pieces = []
         position = 0
