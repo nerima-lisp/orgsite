@@ -33,7 +33,8 @@ def preprocess(source):
             output.append('\n')
         output.append(' ' * indent + marker + '\n')
 
-    for number, original in enumerate(source.splitlines(keepends=True), 1):
+    lines = source.splitlines(keepends=True)
+    for number, original in enumerate(lines, 1):
         leading = len(original) - len(original.lstrip(' \t'))
         line = original[:leading].expandtabs(4) + original[leading:]
         indent = len(line) - len(line.lstrip(' '))
@@ -82,6 +83,13 @@ def preprocess(source):
             output.append(line)
             unsupported = (indent, prefix)
             continue
+        previous = lines[number - 2] if number > 1 else ''
+        list_marker = re.match(r'^( {0,3})([-+*]|[0-9]+[.)])(?=\s)', line)
+        if (list_marker and previous.strip() and not previous.startswith((' ', '\t'))
+                and not re.match(r'^(?:#{1,6}\s|[-+*]\s|[0-9]+[.)]\s|>|:::)', previous)):
+            start, end = list_marker.span(2)
+            marker = list_marker.group(2)
+            line = line[:start] + marker[:-1] + '\\' + marker[-1] + line[end:]
         heading = HEADING.match(line.rstrip('\r\n'))
         if heading:
             title = heading.group(2)
