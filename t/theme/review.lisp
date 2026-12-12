@@ -20,7 +20,8 @@
         (declare (ignore page))
         (let ((html (orgsite::render-404-document site)) (root (second case)))
           (check (format nil "404-~A" root)
-                 (and (search (format nil "href=\"~Aassets/orgsite.css\"" root) html)
+                 (and (search "<title>Page not found - Site</title>" html)
+                      (search (format nil "href=\"~Aassets/orgsite.css\"" root) html)
                       (search (format nil "src=\"~Aassets/orgsite.js\"" root) html)
                       (search (format nil "href=\"~A\"" root) html))))))
     (multiple-value-bind (site page) (site-for "https://example.org/repo/" "<p>Intro.</p><h2 id=\"a&quot;&lt;b\">Heading</h2><p>Section text.</p>")
@@ -31,11 +32,11 @@
     (multiple-value-bind (site page) (site-for "https://example.org/repo/" "")
       (declare (ignore page))
       (setf (orgsite::site-title site) "Title [x]" (orgsite::site-description site) "Desc *x*"
-            (orgsite::nav-item-title (first (orgsite::site-nav site))) "Link ](x)")
+            (orgsite::nav-item-title (first (orgsite::site-nav site))) "getting-started.org ]( </script>")
       (let ((text (orgsite::render-llms-txt site)))
         (check "llms-markdown-escaping" (and (search "Title \\[x\\]" text)
                                                (search "Desc \\*x\\*" text)
-                                               (search "Link \\]\\(x\\)" text)))))
+                                               (search "getting-started.org \\]( \\</script>" text)))))
     (format t "~D regression cases, ~D failures.~%" count (length failures))
     (when failures (uiop:quit 1))))
 

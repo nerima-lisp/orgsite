@@ -151,7 +151,7 @@
              (with-output-to-string (out)
                (loop for c across (or text "")
                      do (cond ((find c '(#\Newline #\Return)) (write-char #\Space out))
-                              ((find c "\\`*_{}[]()#+-.!<>|") (write-char #\\ out) (write-char c out))
+                              ((find c "\\`*_[]<") (write-char #\\ out) (write-char c out))
                               (t (write-char c out))))))
            (escape-url (url)
              (with-output-to-string (out)

@@ -45,7 +45,7 @@
 (defun render-page-document (site page &optional root-override)
   (let* ((root (or root-override (site-root-prefix page)))
          (title
-          (if (string= (page-url-path page) "")
+          (if (and (null root-override) (string= (page-url-path page) ""))
               (site-title site)
               (format nil "~A - ~A" (page-title page) (site-title site))))
          (description (page-description-text page site))
@@ -144,6 +144,8 @@
               (or root-override ""))
       (render-toc out page)
       (write-string "</nav></aside></div></body></html>" out))))
+
+
 
 
 (defun render-404-document (site)
