@@ -31,6 +31,28 @@ function Div(el)
   return blocks
 end
 
+function Str(el)
+  local text = el.text
+  local parts = pandoc.List()
+  while #text > 0 do
+    local position, character
+    for _, symbol in ipairs({"—", "–", "…"}) do
+      local found = text:find(symbol, 1, true)
+      if found and (not position or found < position) then
+        position, character = found, symbol
+      end
+    end
+    if not position then
+      parts:insert(pandoc.Str(text))
+      break
+    end
+    if position > 1 then parts:insert(pandoc.Str(text:sub(1, position - 1))) end
+    parts:insert(pandoc.RawInline("org", character))
+    text = text:sub(position + #character)
+  end
+  return parts
+end
+
 function Link(el)
   local target = config.links[el.target]
   if target then
