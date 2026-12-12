@@ -1,0 +1,6 @@
+#+TITLE: orgsite
+#+DESCRIPTION: An Org-based static site generator.
+#+SITE_URL: https://nerima-lisp.github.io/orgsite/
+#+REPO_URL: https://github.com/nerima-lisp/orgsite
+
+- [[file:src/index.org][Home]]
