@@ -46,6 +46,7 @@ def preprocess(source):
     stack = []
     unsupported = None
     front_matter = False
+    paragraph_list = False
     runs = re.findall(r'`+', source)
     example_marker = '`' * max(3, max((len(run) for run in runs), default=0) + 1)
 
@@ -70,6 +71,8 @@ def preprocess(source):
                 front_matter = False
             continue
         indent = len(line) - len(line.lstrip(' '))
+        if not re.match(r'^(?: {0,3})(?:[-+*]|[0-9]+[.)])(?=\s)', line):
+            paragraph_list = False
         if unsupported is not None:
             base, prefix = unsupported
             if not line.strip() or indent >= base + 4:
@@ -117,8 +120,9 @@ def preprocess(source):
             continue
         previous = lines[number - 2] if number > 1 else ''
         list_marker = re.match(r'^( {0,3})([-+*]|[0-9]+[.)])(?=\s)', line)
-        if (list_marker and previous.strip() and not previous.startswith((' ', '\t'))
-                and not re.match(r'^(?:#{1,6}\s|[-+*]\s|[0-9]+[.)]\s|>|:::)', previous)):
+        if (list_marker and (paragraph_list or (previous.strip() and not previous.startswith((' ', '\t'))
+                and not re.match(r'^(?:#{1,6}\s|[-+*]\s|[0-9]+[.)]\s|>|:::)', previous)))):
+            paragraph_list = True
             start, end = list_marker.span(2)
             marker = list_marker.group(2)
             line = line[:start] + marker[:-1] + '\\' + marker[-1] + line[end:]
