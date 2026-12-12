@@ -84,7 +84,10 @@
 
 (defun build-site-model (docs)
   (let* ((*nav-locations* (make-hash-table :test (function equal)))
-         (site (read-config docs))
+         (site (handler-case (read-config docs)
+                 (sb-int:character-decoding-error ()
+                   (build-error "orgsite.org" 1 "Invalid UTF-8")
+                   (return-from build-site-model nil))))
          (paths (source-files docs))
          (*source-records* nil)
          (*site-favicon* nil)
