@@ -1,0 +1,3692 @@
+Discover commands with `schema`	discover-commands-with-schema
+`parse-selector-options/k`	parse-selector-optionsk
+`resolve-selector/k`	resolve-selectork
+Multiple exits (`name/k`) and resources (`call-with-X`)	multiple-exits-namek-and-resources-call-with-x
+`search` compared with ripgrep	search-compared-with-ripgrep
+`edit` {#edit}	edit-edit
+`insert` {#insert}	insert-insert
+`replace` {#replace}	replace-replace
+`apply` {#apply}	apply-apply
+`transform` {#transform}	transform-transform
+`move-lines` {#move-lines}	move-lines-move-lines
+`write` {#write}	write-write
+`split` {#split}	split-split
+`transcode` {#transcode}	transcode-transcode
+`move` {#move}	move-move
+`copy` {#copy}	copy-copy
+`rm` {#rm}	rm-rm
+`mkdir` {#mkdir}	mkdir-mkdir
+`chmod` {#chmod}	chmod-chmod
+`link` {#link}	link-link
+`touch` {#touch}	touch-touch
+`mktemp` {#mktemp}	mktemp-mktemp
+`doc set` {#doc-set}	doc-set-doc-set
+`doc delete` {#doc-delete}	doc-delete-doc-delete
+`doc merge` {#doc-merge}	doc-merge-doc-merge
+`doc patch` {#doc-patch}	doc-patch-doc-patch
+`doc fmt` {#doc-fmt}	doc-fmt-doc-fmt
+`table set` {#table-set}	table-set-table-set
+`archive extract` {#archive-extract}	archive-extract-archive-extract
+`archive create` {#archive-create}	archive-create-archive-create
+`sys info` {#sys-info}	sys-info-sys-info
+`sys env` {#sys-env}	sys-env-sys-env
+`sys tools` {#sys-tools}	sys-tools-sys-tools
+`sys procs` {#sys-procs}	sys-procs-sys-procs
+`sys metrics` {#sys-metrics}	sys-metrics-sys-metrics
+`sys network` {#sys-network}	sys-network-sys-network
+`sys disk` {#sys-disk}	sys-disk-sys-disk
+`sys ports` {#sys-ports}	sys-ports-sys-ports
+`sys snapshot` {#sys-snapshot}	sys-snapshot-sys-snapshot
+`time now` {#time-now}	time-now-time-now
+`time convert` {#time-convert}	time-convert-time-convert
+`time diff` {#time-diff}	time-diff-time-diff
+`schema` {#schema}	schema-schema
+`batch` {#batch}	batch-batch
+`read` {#read}	read-read
+`info` {#info}	info-info
+`check` {#check}	check-check
+`diff` {#diff}	diff-diff
+`doc get` {#doc-get}	doc-get-doc-get
+`doc select` {#doc-select}	doc-select-doc-select
+`doc diff` {#doc-diff}	doc-diff-doc-diff
+`table read` {#table-read}	table-read-table-read
+`table agg` {#table-agg}	table-agg-table-agg
+`archive list` {#archive-list}	archive-list-archive-list
+`archive read` {#archive-read}	archive-read-archive-read
+`snapshot create` {#snapshot-create}	snapshot-create-snapshot-create
+`snapshot diff` {#snapshot-diff}	snapshot-diff-snapshot-diff
+`history` {#history}	history-history
+`undo` {#undo}	undo-undo
+`tx begin` {#tx-begin}	tx-begin-tx-begin
+`tx status` {#tx-status}	tx-status-tx-status
+`tx diff` {#tx-diff}	tx-diff-tx-diff
+`tx drop` {#tx-drop}	tx-drop-tx-drop
+`tx rebase` {#tx-rebase}	tx-rebase-tx-rebase
+`tx commit` {#tx-commit}	tx-commit-tx-commit
+`tx abort` {#tx-abort}	tx-abort-tx-abort
+`md headings` {#md-headings}	md-headings-md-headings
+`md read` {#md-read}	md-read-md-read
+`md replace` {#md-replace}	md-replace-md-replace
+`net get` {#net-get}	net-get-net-get
+`net head` {#net-head}	net-head-net-head
+`net resolve` {#net-resolve}	net-resolve-net-resolve
+`org outline` {#org-outline}	org-outline-org-outline
+`org query` {#org-query}	org-query-org-query
+`org export` {#org-export}	org-export-org-export
+`org capture` {#org-capture}	org-capture-org-capture
+`org archive` {#org-archive}	org-archive-org-archive
+`org todo set` {#org-todo-set}	org-todo-set-org-todo-set
+`org property set` {#org-property-set}	org-property-set-org-property-set
+`org property delete` {#org-property-delete}	org-property-delete-org-property-delete
+`org priority set` {#org-priority-set}	org-priority-set-org-priority-set
+`org priority delete` {#org-priority-delete}	org-priority-delete-org-priority-delete
+`org tags add` {#org-tags-add}	org-tags-add-org-tags-add
+`org tags remove` {#org-tags-remove}	org-tags-remove-org-tags-remove
+`org tags replace` {#org-tags-replace}	org-tags-replace-org-tags-replace
+`org heading rename` {#org-heading-rename}	org-heading-rename-org-heading-rename
+`org checkbox toggle` {#org-checkbox-toggle}	org-checkbox-toggle-org-checkbox-toggle
+`org planning set` {#org-planning-set}	org-planning-set-org-planning-set
+`org planning delete` {#org-planning-delete}	org-planning-delete-org-planning-delete
+`org clock in` {#org-clock-in}	org-clock-in-org-clock-in
+`org clock out` {#org-clock-out}	org-clock-out-org-clock-out
+`org agenda` {#org-agenda}	org-agenda-org-agenda
+`org clock report` {#org-clock-report}	org-clock-report-org-clock-report
+`org table align` {#org-table-align}	org-table-align-org-table-align
+`org table sort` {#org-table-sort}	org-table-sort-org-table-sort
+`org table recalculate` {#org-table-recalculate}	org-table-recalculate-org-table-recalculate
+`org dynamic-block update` {#org-dynamic-block-update}	org-dynamic-block-update-org-dynamic-block-update
+`run` {#run}	run-run
+`wait` {#wait}	wait-wait
+`signal` {#signal}	signal-signal
+`bg start` {#bg-start}	bg-start-bg-start
+`bg logs` {#bg-logs}	bg-logs-bg-logs
+`bg status` {#bg-status}	bg-status-bg-status
+`bg stop` {#bg-stop}	bg-stop-bg-stop
+`search` {#search}	search-search
+`find` {#find}	find-find
+`overview` {#overview}	overview-overview
+`code outline` {#code-outline}	code-outline-code-outline
+`code defs` {#code-defs}	code-defs-code-defs
+`code refs` {#code-refs}	code-refs-code-refs
+`util encode` {#util-encode}	util-encode-util-encode
+`util decode` {#util-decode}	util-decode-util-decode
+`util redact` {#util-redact}	util-redact-util-redact
+`util tokens` {#util-tokens}	util-tokens-util-tokens
+`util calc` {#util-calc}	util-calc-util-calc
+`util uuid` {#util-uuid}	util-uuid-util-uuid
+`util random` {#util-random}	util-random-util-random
+error.code catalog	errorcode-catalog
+`batch --atomic`	batch-atomic
+Geometry / sprite helpers	geometry-sprite-helpers
+Data apart from logic: the `-data.lisp` files	data-apart-from-logic-the-datalisp-files
+The single entity/collision contract	the-single-entitycollision-contract
+Theme, ambient motion, and status bar	theme-ambient-motion-and-status-bar
+Render order, blit runs, and incremental frames	render-order-blit-runs-and-incremental-frames
+Pure simulation, thin real I/O	pure-simulation-thin-real-io
+`asciiquarium-error`	asciiquarium-error
+`asciiquarium-invalid-dimensions`	asciiquarium-invalid-dimensions
+`asciiquarium-unknown-species`	asciiquarium-unknown-species
+`asciiquarium-invalid-policy`	asciiquarium-invalid-policy
+`asciiquarium-invalid-mask`	asciiquarium-invalid-mask
+`asciiquarium-invalid-argument`	asciiquarium-invalid-argument
+When Should I Use This Library?	when-should-i-use-this-library
+How Do I Choose Between A Recording Boundary And A Test Boundary?	how-do-i-choose-between-a-recording-boundary-and-a-test-boundary
+How Do I Preserve Explicit `nil` Values?	how-do-i-preserve-explicit-nil-values
+Why Do Unsupported Operations Signal Instead Of Falling Back?	why-do-unsupported-operations-signal-instead-of-falling-back
+What If Behavior Differs Across Lisp Implementations Or Platforms?	what-if-behavior-differs-across-lisp-implementations-or-platforms
+What Defines The Current Public API?	what-defines-the-current-public-api
+Logging, Metrics, and Console	logging-metrics-and-console
+Process, Network, and DNS	process-network-and-dns
+Key/Value Store	keyvalue-store
+Target and I/O options	target-and-io-options
+IR, optimization, and diagnostics	ir-optimization-and-diagnostics
+Native, Wasm, and hardening options	native-wasm-and-hardening-options
+Every node is an `ast-node`	every-node-is-an-ast-node
+Free, bound, mutated, captured, escaping	free-bound-mutated-captured-escaping
+Pre-1.0	pre-10
+`ast-children`	ast-children
+`ast-bound-names`	ast-bound-names
+`ast-search-cps`	ast-search-cps
+`ast-find-first`	ast-find-first
+`binding-escape-kinds-in-body`	binding-escape-kinds-in-body
+`binding-escapes-in-body-p`	binding-escapes-in-body-p
+`binding-direct-call-count-in-body`	binding-direct-call-count-in-body
+`binding-one-shot-p`	binding-one-shot-p
+`trim-captured-vars`	trim-captured-vars
+`closure-capture-key`	closure-capture-key
+`closure-sharing-key`	closure-sharing-key
+`group-shared-sibling-captures`	group-shared-sibling-captures
+`group-shareable-closures`	group-shareable-closures
+`ast-to-sexp`	ast-to-sexp
+`slot-def-to-sexp`	slot-def-to-sexp
+Why round-tripping is not generic over `ast-children`	why-round-tripping-is-not-generic-over-ast-children
+`compile-to-elf64`	compile-to-elf64
+`compile-to-elf64-exec`	compile-to-elf64-exec
+`compile-to-pe`	compile-to-pe
+`build-mach-o`	build-mach-o
+`build-mach-o-fat-binary`	build-mach-o-fat-binary
+The PE32+ builder	the-pe32-builder
+`build-dwarf-debug-sections`	build-dwarf-debug-sections
+`build-dwarf-eh-frame`	build-dwarf-eh-frame
+`build-dwarf-eh-lsda`	build-dwarf-eh-lsda
+`icf-merge-identical-functions`	icf-merge-identical-functions
+`elf64-verify-wx`	elf64-verify-wx
+`with-output-to-vector`	with-output-to-vector
+`with-byte-buffer`	with-byte-buffer
+`binary-buffer-pad-and-write`	binary-buffer-pad-and-write
+`buffer-pad-to`	buffer-pad-to
+`*binary-logger*`	binary-logger
+`*icf-enabled*`	icf-enabled
+`*pe-x86-64-argument-registers*`	pe-x86-64-argument-registers
+PE32+	pe32
+`define-binary-struct`	define-binary-struct
+What's here	whats-here
+Three systems, one repository	three-systems-one-repository
+`allocate-registers`	allocate-registers
+`linear-scan-allocate`	linear-scan-allocate
+`color-allocate`	color-allocate
+`*regalloc-allocation-strategy*`	regalloc-allocation-strategy
+`*ml-regalloc-enabled*`	ml-regalloc-enabled
+`compute-live-intervals`	compute-live-intervals
+`split-live-interval`	split-live-interval
+`color-spill-slots`	color-spill-slots
+`regalloc-result`	regalloc-result
+`regalloc-lookup`	regalloc-lookup
+`live-interval`	live-interval
+`instruction-defs`	instruction-defs
+`instruction-uses`	instruction-uses
+`regalloc-loop-depths`	regalloc-loop-depths
+`regalloc-ml-spill-cost`	regalloc-ml-spill-cost
+`vm-spill-store`	vm-spill-store
+`vm-spill-load`	vm-spill-load
+`*current-regalloc*`	current-regalloc
+`compile-to-x86-64-bytes`	compile-to-x86-64-bytes
+`compile-to-aarch64-bytes`	compile-to-aarch64-bytes
+`compile-to-riscv64-bytes`	compile-to-riscv64-bytes
+`schedule-post-ra`	schedule-post-ra
+`isel-vm-program`	isel-vm-program
+`vm-program->mir-module`	vm-program-mir-module
+`optimize-mir-module-for-isel`	optimize-mir-module-for-isel
+`mir-module->vm-program`	mir-module-vm-program
+`isel-maximal-munch`	isel-maximal-munch
+`register-isel-rule`	register-isel-rule
+`isel-rules-for-target`	isel-rules-for-target
+`isel-rule`	isel-rule
+`isel-diagnostic`	isel-diagnostic
+`*isel-x86-64-rules*`	isel-x86-64-rules
+`calling-convention`	calling-convention
+`x86-64-target`	x86-64-target
+`emit-instruction`	emit-instruction
+`compile-to-wasm-wat`	compile-to-wasm-wat
+`compile-to-wasm-binary`	compile-to-wasm-binary
+`compile-to-aot-wasm`	compile-to-aot-wasm
+`wasm-aot-result`	wasm-aot-result
+`wasm-tool-available-p`	wasm-tool-available-p
+`wasm-run-tool-to-string`	wasm-run-tool-to-string
+`wasm-file-content-hash`	wasm-file-content-hash
+`wasm-file-sri-hash`	wasm-file-sri-hash
+`vm-program->llvm-ir-module`	vm-program-llvm-ir-module
+`emit-llvm-ir`	emit-llvm-ir
+`llvm-ir-module`	llvm-ir-module
+`llvm-ir-bridge-capabilities`	llvm-ir-bridge-capabilities
+`vm-program->mlir-module`	vm-program-mlir-module
+`emit-mlir`	emit-mlir
+`mlir-module`	mlir-module
+`mlir-bridge-capabilities`	mlir-bridge-capabilities
+`plan-ebpf-program`	plan-ebpf-program
+`validate-ebpf-verifier-constraints`	validate-ebpf-verifier-constraints
+`emit-ebpf-bytecode`	emit-ebpf-bytecode
+`emit-ebpf-elf-object`	emit-ebpf-elf-object
+`compile-ebpf-program`	compile-ebpf-program
+`ebpf-program-plan`	ebpf-program-plan
+`ebpf-map-def`	ebpf-map-def
+`source-map-encode-vlq`	source-map-encode-vlq
+`build-wasm-source-map-v3`	build-wasm-source-map-v3
+`write-wasm-source-map`	write-wasm-source-map
+`write-wasm-with-source-map`	write-wasm-with-source-map
+`make-riscv64-assembler`	make-riscv64-assembler
+`riscv64-emit-instruction`	riscv64-emit-instruction
+`riscv64-emit-function`	riscv64-emit-function
+`riscv64-emit-prologue`	riscv64-emit-prologue
+`riscv64-emit-bytes`	riscv64-emit-bytes
+`riscv64-emit-load-immediate`	riscv64-emit-load-immediate
+`riscv64-emit-pic-call`	riscv64-emit-pic-call
+targets/x86-64	targetsx86-64
+targets/aarch64	targetsaarch64
+targets/riscv64	targetsriscv64
+targets/wasm	targetswasm
+targets/ppc64	targetsppc64
+emit/llvm	emitllvm
+emit/mlir	emitmlir
+emit/ebpf	emitebpf
+emit/wasi	emitwasi
+Removing a builtin (or any exported symbol)	removing-a-builtin-or-any-exported-symbol
+`tokenize-js-source`	tokenize-js-source
+`parse-js-source`	parse-js-source
+`parse-js-module`	parse-js-module
+`js-program-forms`	js-program-forms
+`%js-make-console`	js-make-console
+JS-specific unary / binary operators	js-specific-unary-binary-operators
+`%js-typeof`	js-typeof
+`%js-instanceof`	js-instanceof
+`%js-delete`	js-delete
+`%js-in`	js-in
+`%js-loose-eq`	js-loose-eq
+`%js-strict-eq`	js-strict-eq
+`%js-optional-chain`	js-optional-chain
+`%js-optional-call`	js-optional-call
+`%js-optional-method-call`	js-optional-method-call
+`%js-spread`	js-spread
+`%js-destructure-array`	js-destructure-array
+`%js-destructure-object`	js-destructure-object
+String / template helpers	string-template-helpers
+`%js-template-string`	js-template-string
+`%js-to-string`	js-to-string
+Property access / object construction	property-access-object-construction
+`%js-get-prop`	js-get-prop
+`%js-set-prop`	js-set-prop
+`%js-make-object`	js-make-object
+`%js-make-array`	js-make-array
+`%js-class-private-field-get`	js-class-private-field-get
+`%js-class-private-field-set`	js-class-private-field-set
+`%js-has-private-field`	js-has-private-field
+`js-promise-p`	js-promise-p
+`js-promise-value`	js-promise-value
+`js-promise-rejected-p`	js-promise-rejected-p
+Async / generator	async-generator
+`%js-yield`	js-yield
+`%js-yield-from`	js-yield-from
+`%js-await`	js-await
+`%js-async`	js-async
+`%js-make-async`	js-make-async
+`%js-make-async-generator`	js-make-async-generator
+`%js-make-generator`	js-make-generator
+`%js-generator-next`	js-generator-next
+`%js-wrap-generator-body`	js-wrap-generator-body
+Temporal API (ES2026)	temporal-api-es2026
+`*js-temporal-global*`	js-temporal-global
+`%js-temporal-instant`	js-temporal-instant
+`%js-temporal-plain-date`	js-temporal-plain-date
+`%js-temporal-plain-time`	js-temporal-plain-time
+`%js-temporal-plain-datetime`	js-temporal-plain-datetime
+`%js-temporal-zoned-datetime`	js-temporal-zoned-datetime
+`%js-temporal-duration`	js-temporal-duration
+`%js-temporal-plain-year-month`	js-temporal-plain-year-month
+`%js-temporal-plain-month-day`	js-temporal-plain-month-day
+`%js-uint8-from-hex`	js-uint8-from-hex
+`%js-uint8-from-base64`	js-uint8-from-base64
+`%js-uint8-to-hex`	js-uint8-to-hex
+`%js-uint8-to-base64`	js-uint8-to-base64
+`js-exception`	js-exception
+`js-exception-value`	js-exception-value
+`%js-throw`	js-throw
+`%js-try-catch-finally`	js-try-catch-finally
+`%js-for-in`	js-for-in
+`%js-for-of`	js-for-of
+`%js-new`	js-new
+`%js-import`	js-import
+`%js-import-meta`	js-import-meta
+`%js-export`	js-export
+`%js-debugger`	js-debugger
+`%js-new-target`	js-new-target
+Operator helpers (bitwise, shift, unary, increment)	operator-helpers-bitwise-shift-unary-increment
+`%js-bitwise-not`	js-bitwise-not
+`%js-bitwise-or`	js-bitwise-or
+`%js-bitwise-and`	js-bitwise-and
+`%js-bitwise-xor`	js-bitwise-xor
+`%js-shift-left`	js-shift-left
+`%js-shift-right`	js-shift-right
+`%js-unsigned-shift-right`	js-unsigned-shift-right
+`%js-unary-plus`	js-unary-plus
+`%js-postfix-inc`	js-postfix-inc
+`%js-postfix-dec`	js-postfix-dec
+`%js-prefix-inc`	js-prefix-inc
+`%js-prefix-dec`	js-prefix-dec
+Class / accessor helpers	class-accessor-helpers
+`%js-accessor`	js-accessor
+`%js-make-regex`	js-make-regex
+`%js-assign-pattern`	js-assign-pattern
+`%js-using-register`	js-using-register
+`%js-console-log`	js-console-log
+`%js-console-error`	js-console-error
+`%js-console-warn`	js-console-warn
+Truthiness / nullish helpers	truthiness-nullish-helpers
+`%js-truthy`	js-truthy
+`%js-not-nullish`	js-not-nullish
+Global number-parsing helpers (referenced in js-program-forms)	global-number-parsing-helpers-referenced-in-js-program-forms
+`%js-parse-int`	js-parse-int
+`%js-parse-float`	js-parse-float
+`%js-is-nan`	js-is-nan
+`%js-is-finite`	js-is-finite
+`*js-builtin-map*`	js-builtin-map
+`%js-math-abs`	js-math-abs
+`%js-math-ceil`	js-math-ceil
+`%js-math-floor`	js-math-floor
+`%js-math-round`	js-math-round
+`%js-math-max`	js-math-max
+`%js-math-min`	js-math-min
+`%js-math-pow`	js-math-pow
+`%js-math-sqrt`	js-math-sqrt
+`%js-math-log`	js-math-log
+`%js-math-log2`	js-math-log2
+`%js-math-log10`	js-math-log10
+`%js-math-exp`	js-math-exp
+`%js-math-sin`	js-math-sin
+`%js-math-cos`	js-math-cos
+`%js-math-tan`	js-math-tan
+`%js-math-asin`	js-math-asin
+`%js-math-acos`	js-math-acos
+`%js-math-atan`	js-math-atan
+`%js-math-atan2`	js-math-atan2
+`%js-math-hypot`	js-math-hypot
+`%js-math-trunc`	js-math-trunc
+`%js-math-sign`	js-math-sign
+`%js-math-clz32`	js-math-clz32
+`%js-math-fround`	js-math-fround
+`%js-math-f16round`	js-math-f16round
+`%js-math-imul`	js-math-imul
+`%js-math-random`	js-math-random
+`%js-array-for-each`	js-array-for-each
+`%js-array-push`	js-array-push
+`%js-array-pop`	js-array-pop
+`%js-array-shift`	js-array-shift
+`%js-array-unshift`	js-array-unshift
+`%js-array-splice`	js-array-splice
+`%js-array-slice`	js-array-slice
+`%js-array-concat`	js-array-concat
+`%js-array-join`	js-array-join
+`%js-array-reverse`	js-array-reverse
+`%js-array-sort`	js-array-sort
+`%js-array-flat`	js-array-flat
+`%js-array-flat-map`	js-array-flat-map
+`%js-array-map`	js-array-map
+`%js-array-filter`	js-array-filter
+`%js-array-reduce`	js-array-reduce
+`%js-array-reduce-right`	js-array-reduce-right
+`%js-array-find`	js-array-find
+`%js-array-find-index`	js-array-find-index
+`%js-array-every`	js-array-every
+`%js-array-some`	js-array-some
+`%js-array-includes`	js-array-includes
+`%js-array-index-of`	js-array-index-of
+`%js-array-last-index-of`	js-array-last-index-of
+`%js-array-fill`	js-array-fill
+`%js-array-copy-within`	js-array-copy-within
+`%js-array-entries`	js-array-entries
+`%js-array-keys`	js-array-keys
+`%js-array-from`	js-array-from
+`%js-array-from-async`	js-array-from-async
+`%js-array-is-array`	js-array-is-array
+`%js-object-keys`	js-object-keys
+`%js-object-values`	js-object-values
+`%js-object-entries`	js-object-entries
+`%js-object-assign`	js-object-assign
+`%js-object-create`	js-object-create
+`%js-object-define-property`	js-object-define-property
+`%js-object-define-properties`	js-object-define-properties
+`%js-object-get-prototype-of`	js-object-get-prototype-of
+`%js-object-set-prototype-of`	js-object-set-prototype-of
+`%js-object-get-own-property-descriptor`	js-object-get-own-property-descriptor
+`%js-object-has-own`	js-object-has-own
+`%js-object-from-entries`	js-object-from-entries
+`%js-object-is`	js-object-is
+String built-ins (ES2015+, ES2024)	string-built-ins-es2015-es2024
+`%js-string-substring`	js-string-substring
+`%js-string-to-well-formed`	js-string-to-well-formed
+`%js-string-is-well-formed`	js-string-is-well-formed
+`%js-string-to-locale-lower-case`	js-string-to-locale-lower-case
+`%js-string-to-locale-upper-case`	js-string-to-locale-upper-case
+`%js-string-locale-compare`	js-string-locale-compare
+`%js-string-length`	js-string-length
+`%js-string-char-at`	js-string-char-at
+`%js-string-char-code-at`	js-string-char-code-at
+`%js-string-concat`	js-string-concat
+`%js-string-includes`	js-string-includes
+`%js-string-starts-with`	js-string-starts-with
+`%js-string-ends-with`	js-string-ends-with
+`%js-string-index-of`	js-string-index-of
+`%js-string-last-index-of`	js-string-last-index-of
+`%js-string-match`	js-string-match
+`%js-string-match-all`	js-string-match-all
+`%js-string-replace`	js-string-replace
+`%js-string-replace-all`	js-string-replace-all
+`%js-string-search`	js-string-search
+`%js-string-slice`	js-string-slice
+`%js-string-split`	js-string-split
+`%js-string-trim`	js-string-trim
+`%js-string-trim-start`	js-string-trim-start
+`%js-string-trim-end`	js-string-trim-end
+`%js-string-pad-start`	js-string-pad-start
+`%js-string-pad-end`	js-string-pad-end
+`%js-string-repeat`	js-string-repeat
+`%js-string-to-lower-case`	js-string-to-lower-case
+`%js-string-to-upper-case`	js-string-to-upper-case
+`%js-string-normalize`	js-string-normalize
+`%js-string-from-char-code`	js-string-from-char-code
+`%js-string-from-code-point`	js-string-from-code-point
+`%js-string-raw`	js-string-raw
+`%js-string-at`	js-string-at
+`%js-promise-resolve`	js-promise-resolve
+`%js-promise-reject`	js-promise-reject
+`%js-promise-all`	js-promise-all
+`%js-promise-all-settled`	js-promise-all-settled
+`%js-promise-any`	js-promise-any
+`%js-promise-race`	js-promise-race
+`%js-promise-with-resolvers`	js-promise-with-resolvers
+`%js-promise-then`	js-promise-then
+`js-set-p`	js-set-p
+`%js-make-set`	js-make-set
+`%js-set-add`	js-set-add
+`%js-set-delete`	js-set-delete
+`%js-set-has`	js-set-has
+`%js-set-clear`	js-set-clear
+`%js-set-size`	js-set-size
+`%js-set-entries`	js-set-entries
+`%js-set-keys`	js-set-keys
+`%js-set-for-each`	js-set-for-each
+`%js-set-union`	js-set-union
+`%js-set-intersection`	js-set-intersection
+`%js-set-difference`	js-set-difference
+`%js-set-symmetric-difference`	js-set-symmetric-difference
+`%js-set-is-subset-of`	js-set-is-subset-of
+`%js-set-is-disjoint-from`	js-set-is-disjoint-from
+`%js-set-is-superset-of`	js-set-is-superset-of
+Map built-ins (ES2015+)	map-built-ins-es2015
+`%js-map-p`	js-map-p
+`%js-make-map`	js-make-map
+`%js-map-set`	js-map-set
+`%js-map-get`	js-map-get
+`%js-map-has`	js-map-has
+`%js-map-delete`	js-map-delete
+`%js-map-clear`	js-map-clear
+`%js-map-size`	js-map-size
+`%js-map-keys`	js-map-keys
+`%js-map-values`	js-map-values
+`%js-map-entries`	js-map-entries
+`%js-map-for-each`	js-map-for-each
+WeakMap built-ins (ES2015+)	weakmap-built-ins-es2015
+`%js-weak-map-p`	js-weak-map-p
+`%js-make-weak-map`	js-make-weak-map
+`%js-weak-map-set`	js-weak-map-set
+`%js-weak-map-get`	js-weak-map-get
+`%js-weak-map-has`	js-weak-map-has
+`%js-weak-map-delete`	js-weak-map-delete
+WeakSet built-ins (ES2015+)	weakset-built-ins-es2015
+`%js-weak-set-p`	js-weak-set-p
+`%js-make-weak-set`	js-make-weak-set
+`%js-weak-set-add`	js-weak-set-add
+`%js-weak-set-has`	js-weak-set-has
+`%js-weak-set-delete`	js-weak-set-delete
+WeakRef / FinalizationRegistry (ES2021)	weakref-finalizationregistry-es2021
+`%js-make-weak-ref`	js-make-weak-ref
+`%js-weak-ref-deref`	js-weak-ref-deref
+`%js-make-finalization-registry`	js-make-finalization-registry
+`%js-finreg-register`	js-finreg-register
+`%js-finreg-unregister`	js-finreg-unregister
+Symbol (ES2015+)	symbol-es2015
+`%js-symbol-p`	js-symbol-p
+`%js-make-symbol`	js-make-symbol
+`%js-symbol-for`	js-symbol-for
+`%js-symbol-key-for`	js-symbol-key-for
+`%js-symbol-to-string`	js-symbol-to-string
+`%js-symbol-description`	js-symbol-description
+`%js-symbol-as-key`	js-symbol-as-key
+`*js-symbol-registry*`	js-symbol-registry
+`*js-symbol-global*`	js-symbol-global
+TypedArray (ES2015+)	typedarray-es2015
+`%js-make-typed-array`	js-make-typed-array
+`%js-ta-get`	js-ta-get
+`%js-ta-set`	js-ta-set
+`%js-ta-to-array`	js-ta-to-array
+`*js-typed-array-method-table*`	js-typed-array-method-table
+RegExp (ES2015+ native engine)	regexp-es2015-native-engine
+`%js-regex-exec`	js-regex-exec
+`%js-regex-test`	js-regex-test
+`%js-string-match-regex`	js-string-match-regex
+`%js-string-search-regex`	js-string-search-regex
+`%js-string-replace-regex`	js-string-replace-regex
+`%js-string-replace-all-regex`	js-string-replace-all-regex
+`%js-string-split-regex`	js-string-split-regex
+`%js-array-to-reversed`	js-array-to-reversed
+`%js-array-to-sorted`	js-array-to-sorted
+`%js-array-to-spliced`	js-array-to-spliced
+`%js-array-with`	js-array-with
+`%js-array-find-last`	js-array-find-last
+`%js-array-find-last-index`	js-array-find-last-index
+`%js-array-at`	js-array-at
+`%js-array-of`	js-array-of
+Date (ES2015+)	date-es2015
+`%js-date-p`	js-date-p
+`%js-make-date`	js-make-date
+`%js-date-now`	js-date-now
+`%js-date-get-time`	js-date-get-time
+`%js-date-get-full-year`	js-date-get-full-year
+`%js-date-get-month`	js-date-get-month
+`%js-date-get-date`	js-date-get-date
+`%js-date-get-hours`	js-date-get-hours
+`%js-date-get-minutes`	js-date-get-minutes
+`%js-date-get-seconds`	js-date-get-seconds
+`%js-date-get-day`	js-date-get-day
+`%js-date-to-iso-string`	js-date-to-iso-string
+`%js-date-to-string`	js-date-to-string
+`*js-date-method-table*`	js-date-method-table
+`%js-symbol-iterator`	js-symbol-iterator
+`%js-symbol-to-primitive`	js-symbol-to-primitive
+`%js-symbol-to-string-tag`	js-symbol-to-string-tag
+`%js-symbol-has-instance`	js-symbol-has-instance
+`%js-symbol-species`	js-symbol-species
+`%js-symbol-async-iterator`	js-symbol-async-iterator
+`%js-object-without-keys`	js-object-without-keys
+`%js-object-group-by`	js-object-group-by
+Iterator helpers (stage-3 / ES2025)	iterator-helpers-stage-3-es2025
+`%js-iterator-map`	js-iterator-map
+`%js-iterator-filter`	js-iterator-filter
+`%js-iterator-reduce`	js-iterator-reduce
+`%js-iterator-take`	js-iterator-take
+`%js-iterator-drop`	js-iterator-drop
+`%js-iterator-flat-map`	js-iterator-flat-map
+`%js-iterator-for-each`	js-iterator-for-each
+`%js-iterator-some`	js-iterator-some
+`%js-iterator-every`	js-iterator-every
+`%js-iterator-find`	js-iterator-find
+`%js-iterator-to-array`	js-iterator-to-array
+`%js-add-iterator-helpers!`	js-add-iterator-helpers
+`%js-make-cl-iterator`	js-make-cl-iterator
+`%js-iter-next`	js-iter-next
+`%js-vec-to-iter`	js-vec-to-iter
+`js-exception`	js-exception
+effects.lisp — effect-kind classification	effectslisp-effect-kind-classification
+`vm-inst-effect-kind`	vm-inst-effect-kind
+`opt-inst-pure-p`	opt-inst-pure-p
+`opt-inst-dce-eligible-p`	opt-inst-dce-eligible-p
+`opt-inst-cse-eligible-p`	opt-inst-cse-eligible-p
+`effect-row->effect-kind`	effect-row-effect-kind
+effects-known-functions.lisp — known function property registry	effects-known-functionslisp-known-function-property-registry
+`*known-function-property-table*`	known-function-property-table
+`register-known-function-properties`	register-known-function-properties
+`known-function-properties`	known-function-properties
+`known-function-property-p`	known-function-property-p
+`known-function-effect-kind`	known-function-effect-kind
+cfg.lisp — basic blocks and CFG (also cfg-analysis.lisp, cfg-dominance.lisp, cfg-ddg.lisp, cfg-layout.lisp)	cfglisp-basic-blocks-and-cfg-also-cfg-analysislisp-cfg-dominancelisp-cfg-ddglisp-cfg-layoutlisp
+`basic-block`	basic-block
+`make-basic-block`	make-basic-block
+`basic-block-p`	basic-block-p
+`bb-id`	bb-id
+`bb-label`	bb-label
+`bb-instructions`	bb-instructions
+`bb-predecessors`	bb-predecessors
+`bb-successors`	bb-successors
+`bb-idom`	bb-idom
+`bb-dom-children`	bb-dom-children
+`bb-dom-frontier`	bb-dom-frontier
+`bb-post-idom`	bb-post-idom
+`bb-post-children`	bb-post-children
+`bb-vm-osr-entry`	bb-vm-osr-entry
+`bb-loop-depth`	bb-loop-depth
+`bb-rpo-index`	bb-rpo-index
+`opt-ddg-node`	opt-ddg-node
+`make-opt-ddg-node`	make-opt-ddg-node
+`opt-ddg-node-p`	opt-ddg-node-p
+`opt-ddg-node-index`	opt-ddg-node-index
+`opt-ddg-node-inst`	opt-ddg-node-inst
+`opt-ddg-node-latency`	opt-ddg-node-latency
+`opt-ddg-node-predecessors`	opt-ddg-node-predecessors
+`opt-ddg-node-successors`	opt-ddg-node-successors
+`cfg`	cfg
+`make-cfg`	make-cfg
+`cfg-p`	cfg-p
+`cfg-blocks`	cfg-blocks
+`cfg-entry`	cfg-entry
+`cfg-exit`	cfg-exit
+`cfg-label->block`	cfg-label-block
+`cfg-next-id`	cfg-next-id
+`cfg-build`	cfg-build
+`cfg-block-count`	cfg-block-count
+`cfg-get-block-by-label`	cfg-get-block-by-label
+`cfg-compute-rpo`	cfg-compute-rpo
+`cfg-compute-dominators`	cfg-compute-dominators
+`cfg-compute-post-dominators`	cfg-compute-post-dominators
+`cfg-compute-dominance-frontiers`	cfg-compute-dominance-frontiers
+`cfg-dominates-p`	cfg-dominates-p
+`cfg-post-dominates-p`	cfg-post-dominates-p
+`cfg-idf`	cfg-idf
+`cfg-flatten`	cfg-flatten
+`cfg-mark-osr-loop-headers`	cfg-mark-osr-loop-headers
+`cfg-split-critical-edges`	cfg-split-critical-edges
+`cfg-build-ddg`	cfg-build-ddg
+`cfg-ddg-add-edge`	cfg-ddg-add-edge
+`cfg-ddg-edges`	cfg-ddg-edges
+`cfg-compute-mii`	cfg-compute-mii
+ssa.lisp — SSA data structures + phi placement	ssalisp-ssa-data-structures-phi-placement
+`ssa-rename-state`	ssa-rename-state
+`make-ssa-rename-state`	make-ssa-rename-state
+`ssa-rename-state-p`	ssa-rename-state-p
+`ssr-counters`	ssr-counters
+`ssr-stacks`	ssr-stacks
+`ssr-push-new-version`	ssr-push-new-version
+`ssr-current-version`	ssr-current-version
+`ssr-pop-version`	ssr-pop-version
+`ssa-phi`	ssa-phi
+`make-ssa-phi`	make-ssa-phi
+`ssa-phi-p`	ssa-phi-p
+`phi-dst`	phi-dst
+`phi-args`	phi-args
+`phi-reg`	phi-reg
+`phi-kind`	phi-kind
+`ssa-versioned-reg`	ssa-versioned-reg
+`ssa-construct`	ssa-construct
+`ssa-destroy`	ssa-destroy
+`ssa-round-trip`	ssa-round-trip
+`ssa-place-phis`	ssa-place-phis
+`ssa-rename`	ssa-rename
+`ssa-sequentialize-copies`	ssa-sequentialize-copies
+`ssa-eliminate-trivial-phis`	ssa-eliminate-trivial-phis
+egraph.lisp — E-graph data structures	egraphlisp-e-graph-data-structures
+`e-node`	e-node
+`make-e-node`	make-e-node
+`e-node-p`	e-node-p
+`en-op`	en-op
+`en-children`	en-children
+`en-eclass`	en-eclass
+`e-class`	e-class
+`make-e-class`	make-e-class
+`e-class-p`	e-class-p
+`ec-id`	ec-id
+`ec-nodes`	ec-nodes
+`ec-parents`	ec-parents
+`ec-data`	ec-data
+`e-graph`	e-graph
+`make-e-graph`	make-e-graph
+`e-graph-p`	e-graph-p
+`eg-classes`	eg-classes
+`eg-memo`	eg-memo
+`eg-union-find`	eg-union-find
+`eg-worklist`	eg-worklist
+`eg-next-id`	eg-next-id
+egraph-saturation.lisp — saturation + extraction	egraph-saturationlisp-saturation-extraction
+`egraph-find`	egraph-find
+`egraph-add`	egraph-add
+`egraph-merge`	egraph-merge
+`egraph-rebuild`	egraph-rebuild
+`egraph-saturate`	egraph-saturate
+`egraph-extract`	egraph-extract
+`egraph-default-cost`	egraph-default-cost
+`egraph-stats`	egraph-stats
+`egraph-pattern-var-p`	egraph-pattern-var-p
+`egraph-match-pattern`	egraph-match-pattern
+egraph-rules.lisp — rewrite rules	egraph-ruleslisp-rewrite-rules
+`defrule`	defrule
+`egraph-rule-register`	egraph-rule-register
+`egraph-builtin-rules`	egraph-builtin-rules
+egraph-rules-advanced.lisp — entry point	egraph-rules-advancedlisp-entry-point
+`optimize-with-egraph`	optimize-with-egraph
+cfg-dominance.lisp — additional CFG utilities	cfg-dominancelisp-additional-cfg-utilities
+`cfg-compute-loop-depths`	cfg-compute-loop-depths
+cfg-layout.lisp — code layout	cfg-layoutlisp-code-layout
+`cfg-flatten-hot-cold`	cfg-flatten-hot-cold
+`opt-pass-hot-cold-layout`	opt-pass-hot-cold-layout
+optimizer-tables.lisp — instruction introspection	optimizer-tableslisp-instruction-introspection
+`opt-inst-dst`	opt-inst-dst
+optimizer-tables-regs.lisp — read-register dispatch	optimizer-tables-regslisp-read-register-dispatch
+`opt-inst-read-regs`	opt-inst-read-regs
+optimizer-tables.lisp — instruction introspection	optimizer-tableslisp-instruction-introspection
+`opt-falsep`	opt-falsep
+optimizer-dataflow.lisp — generic dataflow helpers	optimizer-dataflowlisp-generic-dataflow-helpers
+`opt-dataflow-result`	opt-dataflow-result
+`make-opt-dataflow-result`	make-opt-dataflow-result
+`opt-dataflow-result-p`	opt-dataflow-result-p
+`opt-dataflow-result-cfg`	opt-dataflow-result-cfg
+`opt-dataflow-result-direction`	opt-dataflow-result-direction
+`opt-dataflow-result-in`	opt-dataflow-result-in
+`opt-dataflow-result-out`	opt-dataflow-result-out
+`opt-run-dataflow`	opt-run-dataflow
+`define-dataflow-pass`	define-dataflow-pass
+`opt-compute-available-expressions`	opt-compute-available-expressions
+`opt-compute-reaching-definitions`	opt-compute-reaching-definitions
+prolog-peephole.lisp — Prolog peephole rewriting	prolog-peepholelisp-prolog-peephole-rewriting
+`apply-prolog-peephole`	apply-prolog-peephole
+`opt-pass-superopt`	opt-pass-superopt
+`*opt-superopt-max-length*`	opt-superopt-max-length
+`*opt-superopt-input-space*`	opt-superopt-input-space
+optimizer-memory-alias.lisp — alias analysis	optimizer-memory-aliaslisp-alias-analysis
+`opt-compute-heap-aliases`	opt-compute-heap-aliases
+`opt-compute-points-to`	opt-compute-points-to
+`opt-points-to-root`	opt-points-to-root
+`opt-compute-simple-inductions`	opt-compute-simple-inductions
+`opt-compute-loop-inductions`	opt-compute-loop-inductions
+`opt-induction-trip-count`	opt-induction-trip-count
+`opt-iv-reg`	opt-iv-reg
+`opt-iv-init`	opt-iv-init
+`opt-iv-step`	opt-iv-step
+`opt-iv-update-inst`	opt-iv-update-inst
+`opt-compute-cfg-value-ranges`	opt-compute-cfg-value-ranges
+`opt-compute-path-sensitive-ranges`	opt-compute-path-sensitive-ranges
+`opt-block-reg-range`	opt-block-reg-range
+`opt-compute-value-ranges`	opt-compute-value-ranges
+`opt-array-bounds-check-eliminable-p`	opt-array-bounds-check-eliminable-p
+`opt-mark-bounds-check-eliminable`	opt-mark-bounds-check-eliminable
+`opt-bounds-check-eliminable-metadata`	opt-bounds-check-eliminable-metadata
+`opt-bounds-check-eliminable-marked-p`	opt-bounds-check-eliminable-marked-p
+optimizer-interval-arithmetic.lisp — interval arithmetic	optimizer-interval-arithmeticlisp-interval-arithmetic
+`opt-interval-add`	opt-interval-add
+`opt-interval-sub`	opt-interval-sub
+`opt-interval-bit-width`	opt-interval-bit-width
+`opt-interval-known-bits-mask`	opt-interval-known-bits-mask
+`opt-interval-fits-fixnum-width-p`	opt-interval-fits-fixnum-width-p
+`opt-interval-fits-fixnum-p`	opt-interval-fits-fixnum-p
+`opt-interval-widen`	opt-interval-widen
+`opt-interval-logand`	opt-interval-logand
+optimizer-interval-transfer.lisp — interval transfer functions	optimizer-interval-transferlisp-interval-transfer-functions
+`opt-pass-elide-proven-overflow-checks`	opt-pass-elide-proven-overflow-checks
+optimizer-memory-alias.lisp — alias analysis	optimizer-memory-aliaslisp-alias-analysis
+`opt-may-alias-by-type-p`	opt-may-alias-by-type-p
+`opt-may-alias-p`	opt-may-alias-p
+`opt-must-alias-p`	opt-must-alias-p
+`opt-compute-heap-type-facts`	opt-compute-heap-type-facts
+`opt-tbaa-must-not-alias-p`	opt-tbaa-must-not-alias-p
+`opt-memory-tbaa-metadata`	opt-memory-tbaa-metadata
+`opt-build-memory-tbaa-metadata`	opt-build-memory-tbaa-metadata
+`opt-may-alias-with-tbaa-p`	opt-may-alias-with-tbaa-p
+optimizer-memory-safepoints.lisp — safepoint placement	optimizer-memory-safepointslisp-safepoint-placement
+`opt-prune-dominated-safepoints`	opt-prune-dominated-safepoints
+`opt-hoist-safepoints-to-back-edges`	opt-hoist-safepoints-to-back-edges
+optimizer-memory-alias.lisp — alias analysis (continued)	optimizer-memory-aliaslisp-alias-analysis-continued
+`opt-sink-allocations`	opt-sink-allocations
+`opt-analyze-memory-access-patterns`	opt-analyze-memory-access-patterns
+`opt-pass-cons-slot-forward`	opt-pass-cons-slot-forward
+`opt-pass-bounds-check-elimination`	opt-pass-bounds-check-elimination
+optimizer-inline-call-site-split.lisp — call-site splitting	optimizer-inline-call-site-splitlisp-call-site-splitting
+`opt-known-callee-labels`	opt-known-callee-labels
+`opt-pass-call-site-splitting`	opt-pass-call-site-splitting
+optimizer-devirt.lisp — devirtualization	optimizer-devirtlisp-devirtualization
+`opt-pass-devirtualize`	opt-pass-devirtualize
+optimizer-closure.lisp — closure allocation sharing	optimizer-closurelisp-closure-allocation-sharing
+`opt-pass-closure-capture-dedup`	opt-pass-closure-capture-dedup
+`opt-pass-closure-thunk-sharing`	opt-pass-closure-thunk-sharing
+function-collection.lisp — VM function discovery	function-collectionlisp-vm-function-discovery
+`opt-collect-function-defs`	opt-collect-function-defs
+optimizer-demand.lisp — VM parameter demand analysis	optimizer-demandlisp-vm-parameter-demand-analysis
+`opt-demand-summary`	opt-demand-summary
+`make-opt-demand-summary`	make-opt-demand-summary
+`opt-demand-summary-p`	opt-demand-summary-p
+`opt-demand-summary-function`	opt-demand-summary-function
+`opt-demand-summary-params`	opt-demand-summary-params
+`opt-demand-summary-demands`	opt-demand-summary-demands
+`opt-demand-summary-strict-params`	opt-demand-summary-strict-params
+`opt-demand-summary-absent-params`	opt-demand-summary-absent-params
+`*opt-demand-summary-table*`	opt-demand-summary-table
+`opt-analyze-function-demand`	opt-analyze-function-demand
+`opt-analyze-program-demand`	opt-analyze-program-demand
+`opt-pass-demand-analysis`	opt-pass-demand-analysis
+optimizer-recognition-loop-idiom.lisp — loop idiom recognition	optimizer-recognition-loop-idiomlisp-loop-idiom-recognition
+`opt-pass-fill-recognition`	opt-pass-fill-recognition
+`opt-pass-copy-recognition`	opt-pass-copy-recognition
+optimizer-vectorize.lisp — auto-vectorization	optimizer-vectorizelisp-auto-vectorization
+`opt-pass-auto-vectorization`	opt-pass-auto-vectorization
+optimizer-vectorize-slp.lisp — SLP vectorization	optimizer-vectorize-slplisp-slp-vectorization
+`opt-pass-slp-vectorize`	opt-pass-slp-vectorize
+`vm-simd-vector-op`	vm-simd-vector-op
+`make-vm-simd-vector-op`	make-vm-simd-vector-op
+`vm-simd-vector-op-p`	vm-simd-vector-op-p
+optimizer-outlining.lisp — function outlining + safepoint polling	optimizer-outlininglisp-function-outlining-safepoint-polling
+`opt-pass-function-outlining`	opt-pass-function-outlining
+`opt-pass-safepoint-polling`	opt-pass-safepoint-polling
+optimizer-swp.lisp — software pipelining	optimizer-swplisp-software-pipelining
+`opt-pass-software-pipelining`	opt-pass-software-pipelining
+`opt-modulo-schedule-loop-body`	opt-modulo-schedule-loop-body
+optimizer-branch-weights.lisp — branch prediction metadata	optimizer-branch-weightslisp-branch-prediction-metadata
+`opt-analyze-branch-weights`	opt-analyze-branch-weights
+`opt-branch-weight`	opt-branch-weight
+`make-vm-branch-weighted-jump-zero`	make-vm-branch-weighted-jump-zero
+optimizer-flow-type-check-elim.lisp	optimizer-flow-type-check-elimlisp
+`opt-pass-dominated-type-check-elim`	opt-pass-dominated-type-check-elim
+optimizer-flow-loop-prefetch.lisp	optimizer-flow-loop-prefetchlisp
+`opt-pass-prefetch-insertion`	opt-pass-prefetch-insertion
+`opt-pass-loop-rotate`	opt-pass-loop-rotate
+`opt-pass-dead-loop-elimination`	opt-pass-dead-loop-elimination
+`opt-pass-loop-unroll`	opt-pass-loop-unroll
+`opt-pass-loop-unswitch`	opt-pass-loop-unswitch
+`opt-pass-dead-argument-elimination`	opt-pass-dead-argument-elimination
+`opt-pass-ipcp`	opt-pass-ipcp
+`opt-pass-tail-duplication`	opt-pass-tail-duplication
+`opt-pass-iv-strength-reduce`	opt-pass-iv-strength-reduce
+`opt-pass-div-by-const`	opt-pass-div-by-const
+`opt-pass-loop-peel`	opt-pass-loop-peel
+`opt-pass-idiom-recognition`	opt-pass-idiom-recognition
+`opt-pass-value-range-propagation`	opt-pass-value-range-propagation
+`opt-pass-overflow-check-elimination`	opt-pass-overflow-check-elimination
+`opt-pass-bitwidth-reduction`	opt-pass-bitwidth-reduction
+`opt-pass-cps-reduce`	opt-pass-cps-reduce
+`opt-pass-defunctionalize`	opt-pass-defunctionalize
+`opt-pass-delimited-continuations`	opt-pass-delimited-continuations
+`opt-pass-escape-analysis`	opt-pass-escape-analysis
+optimizer-path-profile.lisp — Ball-Larus path profiling	optimizer-path-profilelisp-ball-larus-path-profiling
+`opt-vm-path-profile-record`	opt-vm-path-profile-record
+`opt-path-profile-block`	opt-path-profile-block
+`make-opt-path-profile-block`	make-opt-path-profile-block
+`opt-path-profile-block-p`	opt-path-profile-block-p
+`opt-path-profile-block-block-id`	opt-path-profile-block-block-id
+`opt-path-profile-block-label`	opt-path-profile-block-label
+`opt-path-profile-block-path-id`	opt-path-profile-block-path-id
+`opt-path-profile-block-successor-count`	opt-path-profile-block-successor-count
+`opt-path-profile-block-execution-count`	opt-path-profile-block-execution-count
+`opt-path-profile-block-path-count`	opt-path-profile-block-path-count
+`opt-ball-larus-edge`	opt-ball-larus-edge
+`make-opt-ball-larus-edge`	make-opt-ball-larus-edge
+`opt-ball-larus-edge-p`	opt-ball-larus-edge-p
+`opt-ball-larus-edge-from`	opt-ball-larus-edge-from
+`opt-ball-larus-edge-to`	opt-ball-larus-edge-to
+`opt-ball-larus-edge-value`	opt-ball-larus-edge-value
+`opt-ball-larus-edge-backedge-p`	opt-ball-larus-edge-backedge-p
+`opt-ball-larus-edge-exit-p`	opt-ball-larus-edge-exit-p
+`opt-ball-larus-profile`	opt-ball-larus-profile
+`make-opt-ball-larus-profile`	make-opt-ball-larus-profile
+`opt-ball-larus-profile-p`	opt-ball-larus-profile-p
+`opt-ball-larus-profile-cfg`	opt-ball-larus-profile-cfg
+`opt-ball-larus-profile-blocks`	opt-ball-larus-profile-blocks
+`opt-ball-larus-profile-edges`	opt-ball-larus-profile-edges
+`opt-ball-larus-profile-paths`	opt-ball-larus-profile-paths
+`opt-ball-larus-profile-instrumented-instructions`	opt-ball-larus-profile-instrumented-instructions
+`opt-block-version-plan`	opt-block-version-plan
+`make-opt-block-version-plan`	make-opt-block-version-plan
+`opt-block-version-plan-p`	opt-block-version-plan-p
+`opt-block-version-plan-hot-threshold`	opt-block-version-plan-hot-threshold
+`opt-block-version-plan-versions`	opt-block-version-plan-versions
+`opt-compute-path-profile`	opt-compute-path-profile
+`opt-build-ball-larus-profile`	opt-build-ball-larus-profile
+`opt-instrument-path-profile`	opt-instrument-path-profile
+`opt-identify-hot-paths`	opt-identify-hot-paths
+`opt-build-block-version-plan`	opt-build-block-version-plan
+`opt-duplicate-hot-paths`	opt-duplicate-hot-paths
+`opt-pass-path-profiling`	opt-pass-path-profiling
+`opt-load-widening-candidate-p`	opt-load-widening-candidate-p
+`opt-pass-store-coalescing`	opt-pass-store-coalescing
+`opt-pass-load-widening-store-coalescing`	opt-pass-load-widening-store-coalescing
+`opt-pass-optimization-remarks`	opt-pass-optimization-remarks
+`opt-pass-loop-fusion`	opt-pass-loop-fusion
+`opt-pass-loop-fission`	opt-pass-loop-fission
+`opt-pass-loop-tile`	opt-pass-loop-tile
+`*autotune-simd-enabled*`	autotune-simd-enabled
+`autotune-simd-cache-info`	autotune-simd-cache-info
+`autotune-simd-tile-sizes`	autotune-simd-tile-sizes
+`opt-pass-autotune-simd`	opt-pass-autotune-simd
+`*abstract-interp-enabled*`	abstract-interp-enabled
+`*abstract-interp-last-state*`	abstract-interp-last-state
+`ai-alpha`	ai-alpha
+`ai-gamma`	ai-gamma
+`ai-compute-fixed-point`	ai-compute-fixed-point
+`opt-pass-abstract-interpretation`	opt-pass-abstract-interpretation
+`*translation-validation-enabled*`	translation-validation-enabled
+`tv-symbolic-execute-block`	tv-symbolic-execute-block
+`translation-validation-error`	translation-validation-error
+`validate-translation`	validate-translation
+`validate-optimizer-translation`	validate-optimizer-translation
+`opt-pass-translation-validation`	opt-pass-translation-validation
+`*polyhedral-enabled*`	polyhedral-enabled
+`polyhedral-domain`	polyhedral-domain
+`make-polyhedral-domain`	make-polyhedral-domain
+`polyhedral-domain-p`	polyhedral-domain-p
+`poly-domain-dimensions`	poly-domain-dimensions
+`poly-domain-constraints`	poly-domain-constraints
+`polyhedral-access`	polyhedral-access
+`make-polyhedral-access`	make-polyhedral-access
+`polyhedral-access-p`	polyhedral-access-p
+`poly-access-array-reg`	poly-access-array-reg
+`poly-access-write-p`	poly-access-write-p
+`poly-access-coefficients`	poly-access-coefficients
+`poly-access-offset`	poly-access-offset
+`polyhedral-statement`	polyhedral-statement
+`make-polyhedral-statement`	make-polyhedral-statement
+`polyhedral-statement-p`	polyhedral-statement-p
+`poly-stmt-loops`	poly-stmt-loops
+`poly-stmt-domain`	poly-stmt-domain
+`poly-stmt-accesses`	poly-stmt-accesses
+`poly-stmt-schedule`	poly-stmt-schedule
+`poly-stmt-body`	poly-stmt-body
+`polyhedral-build-domain`	polyhedral-build-domain
+`polyhedral-loop-interchange`	polyhedral-loop-interchange
+`polyhedral-tile`	polyhedral-tile
+`polyhedral-fuse`	polyhedral-fuse
+`opt-pass-polyhedral`	opt-pass-polyhedral
+`opt-run-compiler-fuzz`	opt-run-compiler-fuzz
+`*mlgo-enabled*`	mlgo-enabled
+`*mlgo-inline-weights*`	mlgo-inline-weights
+`opt-mlgo-function-features`	opt-mlgo-function-features
+`opt-mlgo-inline-benefit`	opt-mlgo-inline-benefit
+`opt-mlgo-inline-threshold`	opt-mlgo-inline-threshold
+`opt-ml-inline-score-plan`	opt-ml-inline-score-plan
+`opt-pass-mlgo-inline`	opt-pass-mlgo-inline
+optimizer-driver.lisp — top-level entry point	optimizer-driverlisp-top-level-entry-point
+`optimize-instructions`	optimize-instructions
+optimizer.lisp — forward fold pass	optimizerlisp-forward-fold-pass
+`opt-pass-fold`	opt-pass-fold
+FR-152: transitive function purity	fr-152-transitive-function-purity
+`*function-instruction-table*`	function-instruction-table
+`*user-function-purity-cache*`	user-function-purity-cache
+`compute-function-purity`	compute-function-purity
+`invalidate-function-purity`	invalidate-function-purity
+`register-function-instructions`	register-function-instructions
+`clear-all-purity-cache`	clear-all-purity-cache
+`call-site-effect-kind`	call-site-effect-kind
+`user-function-pure-p`	user-function-pure-p
+`user-function-cse-eligible-p`	user-function-cse-eligible-p
+`user-function-dce-eligible-p`	user-function-dce-eligible-p
+FR-276: optimization levels	fr-276-optimization-levels
+`*optimization-level-params*`	optimization-level-params
+`opt-level-params`	opt-level-params
+`apply-optimization-level`	apply-optimization-level
+`compiler-self-profiling-capabilities`	compiler-self-profiling-capabilities
+`build-analytics-summary`	build-analytics-summary
+`*optimization-report-stream*`	optimization-report-stream
+`*block-compile*`	block-compile
+`*max-inline-size*`	max-inline-size
+`*skip-optimizer-passes*`	skip-optimizer-passes
+`*verify-optimizer-instructions*`	verify-optimizer-instructions
+`*verify-ir*`	verify-ir
+`opt-verify-ir`	opt-verify-ir
+`*opt-bisect-limit*`	opt-bisect-limit
+`*opt-bisect-count*`	opt-bisect-count
+`*opt-enable-pure-call-optimization*`	opt-enable-pure-call-optimization
+`*opt-enable-sealed-gf-devirtualization*`	opt-enable-sealed-gf-devirtualization
+`opt-pass-schedule-local`	opt-pass-schedule-local
+`opt-configure-optimization-policy`	opt-configure-optimization-policy
+`optimize-roadmap-doc-features`	optimize-roadmap-doc-features
+`lookup-opt-roadmap-evidence`	lookup-opt-roadmap-evidence
+`optimize-backend-roadmap-doc-features`	optimize-backend-roadmap-doc-features
+`optimize-backend-roadmap-doc-fr-ids`	optimize-backend-roadmap-doc-fr-ids
+`optimize-backend-roadmap-status-summary`	optimize-backend-roadmap-status-summary
+`optimize-backend-roadmap-fr-ids-by-status`	optimize-backend-roadmap-fr-ids-by-status
+`optimize-backend-roadmap-register-doc-evidence`	optimize-backend-roadmap-register-doc-evidence
+`lookup-opt-backend-roadmap-evidence`	lookup-opt-backend-roadmap-evidence
+`optimize-roadmap-implementation-evidence-complete-p`	optimize-roadmap-implementation-evidence-complete-p
+`opt-roadmap-evidence-feature-id`	opt-roadmap-evidence-feature-id
+`opt-roadmap-evidence-status`	opt-roadmap-evidence-status
+`opt-roadmap-evidence-modules`	opt-roadmap-evidence-modules
+`opt-roadmap-evidence-api-symbols`	opt-roadmap-evidence-api-symbols
+`opt-roadmap-evidence-test-anchors`	opt-roadmap-evidence-test-anchors
+`make-opt-ic-site`	make-opt-ic-site
+`opt-ic-site-state`	opt-ic-site-state
+`opt-ic-site-misses`	opt-ic-site-misses
+`opt-ic-site-megamorphic-fallback`	opt-ic-site-megamorphic-fallback
+`opt-ic-transition`	opt-ic-transition
+`make-opt-megamorphic-cache`	make-opt-megamorphic-cache
+`opt-mega-cache-put`	opt-mega-cache-put
+`opt-mega-cache-get`	opt-mega-cache-get
+`opt-ic-resolve-target`	opt-ic-resolve-target
+`make-opt-ic-patch-plan`	make-opt-ic-patch-plan
+`opt-ic-make-patch-plan`	opt-ic-make-patch-plan
+`opt-build-inline-polymorphic-dispatch`	opt-build-inline-polymorphic-dispatch
+`*opt-speculative-inline-dominance-threshold*`	opt-speculative-inline-dominance-threshold
+`opt-ic-dominant-type`	opt-ic-dominant-type
+`opt-speculative-inline-eligible-p`	opt-speculative-inline-eligible-p
+`opt-annotate-speculative-inline`	opt-annotate-speculative-inline
+`opt-pass-speculative-inline`	opt-pass-speculative-inline
+`make-opt-speculation-log`	make-opt-speculation-log
+`*opt-speculation-log*`	opt-speculation-log
+`opt-record-speculation-failure`	opt-record-speculation-failure
+`opt-speculation-failed-p`	opt-speculation-failed-p
+`opt-speculation-allowed-p`	opt-speculation-allowed-p
+`opt-clear-speculation-log`	opt-clear-speculation-log
+`opt-save-speculation-log`	opt-save-speculation-log
+`opt-load-speculation-log`	opt-load-speculation-log
+`make-opt-profile-data`	make-opt-profile-data
+`opt-profile-record-edge`	opt-profile-record-edge
+`opt-profile-record-value`	opt-profile-record-value
+`opt-profile-top-values`	opt-profile-top-values
+`opt-profile-value-range`	opt-profile-value-range
+`opt-profile-record-call-chain`	opt-profile-record-call-chain
+`opt-profile-record-allocation`	opt-profile-record-allocation
+`opt-pgo-best-successor`	opt-pgo-best-successor
+`opt-pgo-build-hot-chain`	opt-pgo-build-hot-chain
+`opt-pgo-rotate-loop`	opt-pgo-rotate-loop
+`opt-pgo-build-counter-plan`	opt-pgo-build-counter-plan
+`opt-pgo-make-profile-template`	opt-pgo-make-profile-template
+`opt-lattice-bottom`	opt-lattice-bottom
+`opt-lattice-constant`	opt-lattice-constant
+`opt-lattice-overdefined`	opt-lattice-overdefined
+`opt-lattice-meet`	opt-lattice-meet
+`opt-lattice-value-kind`	opt-lattice-value-kind
+`opt-lattice-value-value`	opt-lattice-value-value
+`make-opt-function-summary`	make-opt-function-summary
+`opt-function-summary-safe-to-inline-p`	opt-function-summary-safe-to-inline-p
+`opt-thinlto-should-import-p`	opt-thinlto-should-import-p
+`make-opt-slab-pool`	make-opt-slab-pool
+`opt-slab-allocate`	opt-slab-allocate
+`opt-slab-free`	opt-slab-free
+`make-opt-bump-region`	make-opt-bump-region
+`opt-bump-region-cursor`	opt-bump-region-cursor
+`opt-bump-allocate`	opt-bump-allocate
+`opt-bump-mark`	opt-bump-mark
+`opt-bump-reset`	opt-bump-reset
+`make-opt-stack-map`	make-opt-stack-map
+`opt-stack-map-live-root-p`	opt-stack-map-live-root-p
+`make-opt-guard-state`	make-opt-guard-state
+`opt-guard-record`	opt-guard-record
+`opt-weaken-guard`	opt-weaken-guard
+`make-opt-jit-cache-entry`	make-opt-jit-cache-entry
+`opt-jit-cache-select-eviction`	opt-jit-cache-select-eviction
+`make-opt-module-summary`	make-opt-module-summary
+`opt-merge-module-summaries`	opt-merge-module-summaries
+`make-opt-sea-node`	make-opt-sea-node
+`opt-sea-node-schedulable-p`	opt-sea-node-schedulable-p
+`make-opt-deopt-frame`	make-opt-deopt-frame
+`opt-materialize-deopt-state`	opt-materialize-deopt-state
+`make-opt-osr-point`	make-opt-osr-point
+`opt-osr-trigger-p`	opt-osr-trigger-p
+`opt-osr-materialize-entry`	opt-osr-materialize-entry
+`make-opt-shape-descriptor-for-slots`	make-opt-shape-descriptor-for-slots
+`opt-shape-slot-offset`	opt-shape-slot-offset
+`make-opt-shape-transition-cache`	make-opt-shape-transition-cache
+`opt-shape-transition-put`	opt-shape-transition-put
+`opt-shape-transition-get`	opt-shape-transition-get
+`opt-adaptive-compilation-threshold`	opt-adaptive-compilation-threshold
+`opt-tier-transition`	opt-tier-transition
+`opt-tier-runtime-state`	opt-tier-runtime-state
+`make-opt-tier-runtime-state`	make-opt-tier-runtime-state
+`opt-tier-runtime-state-tier`	opt-tier-runtime-state-tier
+`opt-tier-runtime-state-call-count`	opt-tier-runtime-state-call-count
+`opt-tier-runtime-state-backedge-count`	opt-tier-runtime-state-backedge-count
+`opt-tier-runtime-state-pgo-handoff-p`	opt-tier-runtime-state-pgo-handoff-p
+`opt-tier-record-runtime-event`	opt-tier-record-runtime-event
+`opt-make-pure-function-runtime-memoizer`	opt-make-pure-function-runtime-memoizer
+`make-opt-async-state-machine`	make-opt-async-state-machine
+`opt-build-async-state-machine`	opt-build-async-state-machine
+`opt-choose-coroutine-lowering-strategy`	opt-choose-coroutine-lowering-strategy
+`make-opt-channel-site`	make-opt-channel-site
+`opt-channel-select-path`	opt-channel-select-path
+`opt-channel-should-jump-table-select-p`	opt-channel-should-jump-table-select-p
+`make-opt-stm-plan`	make-opt-stm-plan
+`opt-stm-build-plan`	opt-stm-build-plan
+`opt-stm-needs-log-p`	opt-stm-needs-log-p
+`make-opt-lockfree-plan`	make-opt-lockfree-plan
+`opt-lockfree-select-reclamation`	opt-lockfree-select-reclamation
+`opt-lockfree-build-plan`	opt-lockfree-build-plan
+`make-opt-cfi-plan`	make-opt-cfi-plan
+`opt-build-cfi-plan`	opt-build-cfi-plan
+`opt-cfi-entry-opcode`	opt-cfi-entry-opcode
+`opt-should-use-retpoline-p`	opt-should-use-retpoline-p
+`opt-retpoline-thunk-name`	opt-retpoline-thunk-name
+`opt-needs-stack-canary-p`	opt-needs-stack-canary-p
+`opt-stack-canary-emit-plan`	opt-stack-canary-emit-plan
+`opt-stack-canary-prologue-seq`	opt-stack-canary-prologue-seq
+`opt-stack-canary-epilogue-seq`	opt-stack-canary-epilogue-seq
+`make-opt-shadow-stack-plan`	make-opt-shadow-stack-plan
+`opt-shadow-stack-plan-enabled-p`	opt-shadow-stack-plan-enabled-p
+`opt-shadow-stack-plan-target`	opt-shadow-stack-plan-target
+`opt-shadow-stack-plan-needs-incsssp-p`	opt-shadow-stack-plan-needs-incsssp-p
+`opt-shadow-stack-plan-needs-save-restore-p`	opt-shadow-stack-plan-needs-save-restore-p
+`opt-build-shadow-stack-plan`	opt-build-shadow-stack-plan
+`make-opt-wasm-tailcall-plan`	make-opt-wasm-tailcall-plan
+`opt-wasm-select-tailcall-opcode`	opt-wasm-select-tailcall-opcode
+`opt-wasm-select-direct-tailcall-opcode`	opt-wasm-select-direct-tailcall-opcode
+`opt-build-wasm-tailcall-plan`	opt-build-wasm-tailcall-plan
+`make-opt-wasm-gc-layout`	make-opt-wasm-gc-layout
+`opt-build-wasm-gc-layout`	opt-build-wasm-gc-layout
+`opt-wasm-gc-layout-valid-p`	opt-wasm-gc-layout-valid-p
+`opt-wasm-gc-runtime-host-compatible-p`	opt-wasm-gc-runtime-host-compatible-p
+`opt-build-wasm-gc-optimization-plan`	opt-build-wasm-gc-optimization-plan
+`make-opt-debug-loc`	make-opt-debug-loc
+`opt-build-dwarf-line-row`	opt-build-dwarf-line-row
+`opt-build-wasm-source-map-entry`	opt-build-wasm-source-map-entry
+`opt-build-wasm-source-map-v3`	opt-build-wasm-source-map-v3
+`opt-format-diagnostic-reason`	opt-format-diagnostic-reason
+`opt-build-diagnostic-caret-line`	opt-build-diagnostic-caret-line
+`opt-diagnostic-did-you-mean`	opt-diagnostic-did-you-mean
+`opt-format-type-trace`	opt-format-type-trace
+`make-opt-tls-plan`	make-opt-tls-plan
+`opt-tls-plan-target`	opt-tls-plan-target
+`opt-tls-plan-base-register`	opt-tls-plan-base-register
+`opt-tls-plan-model`	opt-tls-plan-model
+`opt-tls-plan-notes`	opt-tls-plan-notes
+`opt-build-tls-plan`	opt-build-tls-plan
+`make-opt-atomic-plan`	make-opt-atomic-plan
+`opt-atomic-plan-target`	opt-atomic-plan-target
+`opt-atomic-plan-operation`	opt-atomic-plan-operation
+`opt-atomic-plan-memory-order`	opt-atomic-plan-memory-order
+`opt-atomic-plan-opcode`	opt-atomic-plan-opcode
+`opt-select-atomic-opcode`	opt-select-atomic-opcode
+`opt-build-atomic-plan`	opt-build-atomic-plan
+`make-opt-htm-plan`	make-opt-htm-plan
+`opt-build-htm-plan`	opt-build-htm-plan
+`make-opt-concurrent-gc-plan`	make-opt-concurrent-gc-plan
+`opt-build-concurrent-gc-plan`	opt-build-concurrent-gc-plan
+`make-opt-partial-specialization`	make-opt-partial-specialization
+`opt-partial-spec-original-name`	opt-partial-spec-original-name
+`opt-partial-spec-specialized-name`	opt-partial-spec-specialized-name
+`opt-partial-spec-signature`	opt-partial-spec-signature
+`opt-partial-spec-static-args`	opt-partial-spec-static-args
+`opt-partial-spec-dynamic-args`	opt-partial-spec-dynamic-args
+`opt-partial-spec-residual-body`	opt-partial-spec-residual-body
+`make-opt-partial-eval-result`	make-opt-partial-eval-result
+`opt-partial-eval-function-name`	opt-partial-eval-function-name
+`opt-partial-eval-parameters`	opt-partial-eval-parameters
+`opt-partial-eval-signature`	opt-partial-eval-signature
+`opt-partial-eval-binding-times`	opt-partial-eval-binding-times
+`opt-partial-eval-form-kinds`	opt-partial-eval-form-kinds
+`opt-partial-eval-residual-body`	opt-partial-eval-residual-body
+`opt-partial-eval-dynamic-body`	opt-partial-eval-dynamic-body
+`opt-partial-eval-specialization`	opt-partial-eval-specialization
+`make-opt-partial-program-result`	make-opt-partial-program-result
+`opt-partial-program-function-results`	opt-partial-program-function-results
+`opt-specialize-constant-args`	opt-specialize-constant-args
+`opt-partial-evaluate-function`	opt-partial-evaluate-function
+`opt-partial-evaluate-program`	opt-partial-evaluate-program
+`opt-partial-evaluate-modules`	opt-partial-evaluate-modules
+`opt-partial-evaluate-modules-cached`	opt-partial-evaluate-modules-cached
+`opt-partial-evaluate-modules-incremental`	opt-partial-evaluate-modules-incremental
+`opt-partial-evaluate-functions-incremental`	opt-partial-evaluate-functions-incremental
+`make-opt-binding-time`	make-opt-binding-time
+`opt-binding-time-parameter`	opt-binding-time-parameter
+`opt-binding-time-kind`	opt-binding-time-kind
+`opt-binding-time-value`	opt-binding-time-value
+`opt-binding-time-lattice`	opt-binding-time-lattice
+`opt-sccp-analyze-binding-times`	opt-sccp-analyze-binding-times
+`opt-run-binding-time-analysis`	opt-run-binding-time-analysis
+`opt-offline-bta-classify-form`	opt-offline-bta-classify-form
+`opt-offline-bta-analyze-body`	opt-offline-bta-analyze-body
+`make-opt-specialization-plan`	make-opt-specialization-plan
+`opt-specialization-plan-callee-label`	opt-specialization-plan-callee-label
+`opt-specialization-plan-specialized-name`	opt-specialization-plan-specialized-name
+`opt-specialization-plan-signature`	opt-specialization-plan-signature
+`opt-specialization-plan-static-args`	opt-specialization-plan-static-args
+`opt-specialization-plan-dynamic-args`	opt-specialization-plan-dynamic-args
+`opt-specialization-plan-clone-needed-p`	opt-specialization-plan-clone-needed-p
+`opt-specialization-plan-cache-hit-p`	opt-specialization-plan-cache-hit-p
+`opt-build-specialization-plan`	opt-build-specialization-plan
+`opt-pass-specialize-known-args`	opt-pass-specialize-known-args
+`opt-pass-partial-evaluation`	opt-pass-partial-evaluation
+`make-opt-cow-object`	make-opt-cow-object
+`opt-cow-object-payload`	opt-cow-object-payload
+`opt-cow-object-refcount`	opt-cow-object-refcount
+`opt-cow-copy`	opt-cow-copy
+`opt-cow-write`	opt-cow-write
+`schedule-pre-ra`	schedule-pre-ra
+`opt-verify-instructions`	opt-verify-instructions
+`tokenize-php-source`	tokenize-php-source
+`parse-php-source`	parse-php-source
+`parse-php-source-to-cst`	parse-php-source-to-cst
+`php-check-supported-forms`	php-check-supported-forms
+`run-tests`	run-tests
+The heap is a word vector, not an object graph	the-heap-is-a-word-vector-not-an-object-graph
+Roots are explicit, and the collector rewrites them	roots-are-explicit-and-the-collector-rewrites-them
+`make-rt-heap`	make-rt-heap
+`rt-heap-ref`	rt-heap-ref
+`rt-heap-set`	rt-heap-set
+`rt-heap-object-header`	rt-heap-object-header
+`rt-heap-set-header`	rt-heap-set-header
+`make-rt-header`	make-rt-header
+`rt-header-size`	rt-header-size
+`rt-header-type-tag`	rt-header-type-tag
+`rt-header-age`	rt-header-age
+`rt-young-addr-p`	rt-young-addr-p
+`rt-old-addr-p`	rt-old-addr-p
+`*gc-young-size-words*`	gc-young-size-words
+`*gc-old-size-words*`	gc-old-size-words
+`*gc-tenuring-threshold*`	gc-tenuring-threshold
+`+gc-card-size-words+`	gc-card-size-words
+`rt-gc-alloc`	rt-gc-alloc
+`rt-gc-add-root`	rt-gc-add-root
+`rt-gc-remove-root`	rt-gc-remove-root
+`rt-gc-write-barrier`	rt-gc-write-barrier
+`rt-gc-minor-collect`	rt-gc-minor-collect
+`rt-gc-major-collect`	rt-gc-major-collect
+`rt-gc-stats`	rt-gc-stats
+`rt-gc-configure-concurrent-mode`	rt-gc-configure-concurrent-mode
+`rt-gc-concurrent-assist`	rt-gc-concurrent-assist
+`rt-gc-concurrent-sweep`	rt-gc-concurrent-sweep
+`*concurrent-gc-enabled*`	concurrent-gc-enabled
+`*compacting-gc-enabled*`	compacting-gc-enabled
+`encode-fixnum`	encode-fixnum
+`decode-fixnum`	decode-fixnum
+`encode-double`	encode-double
+`decode-double`	decode-double
+`encode-pointer`	encode-pointer
+`decode-pointer`	decode-pointer
+`pointer-tag`	pointer-tag
+`encode-char`	encode-char
+`decode-char`	decode-char
+`encode-bool`	encode-bool
+`val-fixnum-p`	val-fixnum-p
+`+val-nil+`	val-nil
+`+fixnum-tag+`	fixnum-tag
+`rt-native-integer->value`	rt-native-integer-value
+`rt-native-bignum-add`	rt-native-bignum-add
+`vm-frame`	vm-frame
+`frame-pool-acquire`	frame-pool-acquire
+`frame-pool-release`	frame-pool-release
+`initialize-frame-pool`	initialize-frame-pool
+`frame-reg-get`	frame-reg-get
+`frame-reg-set`	frame-reg-set
+`+frame-register-count+`	frame-register-count
+`rt-alloc-call-frame`	rt-alloc-call-frame
+`rt-cons`	rt-cons
+`rt-make-array`	rt-make-array
+`rt-typep`	rt-typep
+`rt-make-hash-table`	rt-make-hash-table
+`rt-boundp`	rt-boundp
+`rt-signal`	rt-signal
+`rt-signal-error`	rt-signal-error
+`rt-cerror`	rt-cerror
+`rt-establish-handler`	rt-establish-handler
+`rt-establish-restart`	rt-establish-restart
+`rt-find-restart`	rt-find-restart
+`rt-invoke-restart`	rt-invoke-restart
+`rt-restart-case`	rt-restart-case
+`rt-make-mutex`	rt-make-mutex
+`rt-with-remaining-timeout`	rt-with-remaining-timeout
+`rt-make-rwlock`	rt-make-rwlock
+`rt-make-semaphore`	rt-make-semaphore
+`rt-make-barrier`	rt-make-barrier
+`rt-make-condition-variable`	rt-make-condition-variable
+`rt-make-once`	rt-make-once
+`rt-scheduler-init`	rt-scheduler-init
+`rt-make-scheduler`	rt-make-scheduler
+`rt-spawn`	rt-spawn
+`rt-scheduler-run`	rt-scheduler-run
+`rt-yield`	rt-yield
+`rt-sleep-task`	rt-sleep-task
+`rt-current-thread-id`	rt-current-thread-id
+`rt-make-work-stealing-scheduler`	rt-make-work-stealing-scheduler
+Channels, actors, futures	channels-actors-futures
+`rt-make-channel`	rt-make-channel
+`rt-channel-send`	rt-channel-send
+`rt-channel-recv`	rt-channel-recv
+`rt-channel-close`	rt-channel-close
+`rt-make-actor`	rt-make-actor
+`rt-make-future`	rt-make-future
+`rt-make-tvar`	rt-make-tvar
+`rt-read-tvar`	rt-read-tvar
+`rt-write-tvar`	rt-write-tvar
+`rt-atomically`	rt-atomically
+`rt-retry`	rt-retry
+`rt-make-fiber`	rt-make-fiber
+`rt-fiber-resume`	rt-fiber-resume
+`rt-run-fibers`	rt-run-fibers
+`rt-fiber-local`	rt-fiber-local
+`rt-with-handler`	rt-with-handler
+`rt-make-lfstack`	rt-make-lfstack
+`rt-make-lfqueue`	rt-make-lfqueue
+`rt-make-lfhash-map`	rt-make-lfhash-map
+`rt-make-spsc-queue`	rt-make-spsc-queue
+`rt-ebr-enter`	rt-ebr-enter
+`rt-hp-protect`	rt-hp-protect
+`rt-rcu-read-lock`	rt-rcu-read-lock
+`rt-qsbr-quiescent`	rt-qsbr-quiescent
+`make-arena`	make-arena
+`make-object-pool`	make-object-pool
+`rt-alloc`	rt-alloc
+`rt-make-counter`	rt-make-counter
+`rt-make-gauge`	rt-make-gauge
+`rt-make-histogram`	rt-make-histogram
+`rt-register-metric`	rt-register-metric
+`rt-metrics-format-prometheus`	rt-metrics-format-prometheus
+`rt-perf-read-counter`	rt-perf-read-counter
+`rt-otel-start-span`	rt-otel-start-span
+`rt-start-continuous-profile`	rt-start-continuous-profile
+`rt-deadlock-detect`	rt-deadlock-detect
+`rt-with-context`	rt-with-context
+`rt-context-cancel`	rt-context-cancel
+`rt-context-get-deadline`	rt-context-get-deadline
+`rt-context-value`	rt-context-value
+`rt-context-spawn`	rt-context-spawn
+`rt-getenv`	rt-getenv
+`rt-platform`	rt-platform
+`rt-set-signal-handler`	rt-set-signal-handler
+`mmap-file`	mmap-file
+`rt-socket`	rt-socket
+`rt-ffi-load-library`	rt-ffi-load-library
+`rt-pin-object`	rt-pin-object
+`detect-cpu-cores`	detect-cpu-cores
+`rt-capture-image-state`	rt-capture-image-state
+`rt-save-image`	rt-save-image
+`rt-restore-image-state`	rt-restore-image-state
+`rt-image-register-global`	rt-image-register-global
+`rt-runtime-condition`	rt-runtime-condition
+`rt-runtime-error`	rt-runtime-error
+`rt-stack-overflow`	rt-stack-overflow
+`rt-oom-condition`	rt-oom-condition
+`rt-gc-pressure-warning`	rt-gc-pressure-warning
+`rt-stm-conflict`	rt-stm-conflict
+`rt-stm-retry`	rt-stm-retry
+`rt-effect-condition`	rt-effect-condition
+`rt-os-signal-condition`	rt-os-signal-condition
+`rt-segmentation-violation`	rt-segmentation-violation
+`rt-floating-point-exception`	rt-floating-point-exception
+`rt-interrupt`	rt-interrupt
+`keyboard-interrupt`	keyboard-interrupt
+`perf-counters-unsupported`	perf-counters-unsupported
+Depending on it from an .asd	depending-on-it-from-an-asd
+1. Parse a specifier into a type node	1-parse-a-specifier-into-a-type-node
+2. Print it back	2-print-it-back
+3. Make a fresh type variable	3-make-a-fresh-type-variable
+4. Unify	4-unify
+5. Apply the substitution	5-apply-the-substitution
+`parse-type-specifier`	parse-type-specifier
+`unparse-type`	unparse-type
+`parse-primitive-type`, `parse-compound-type`	parse-primitive-type-parse-compound-type
+`parse-typed-defun`, `parse-typed-lambda`, `parse-lambda-list-with-types`, `parse-typed-parameter`, `parse-typed-optional-parameter`, `extract-return-type`, `looks-like-type-specifier-p`	parse-typed-defun-parse-typed-lambda-parse-lambda-list-with-types-parse-typed-parameter-parse-typed-optional-parameter-extract-return-type-looks-like-type-specifier-p
+`type-unify`	type-unify
+`type-unify-lists`	type-unify-lists
+`apply-unification`, `zonk`, `zonk-env`	apply-unification-zonk-zonk-env
+`subst-lookup`, `subst-extend`, `subst-extend!`, `subst-compose`, `make-substitution`, `substitution-bindings`, `substitution-generation`	subst-lookup-subst-extend-subst-extend-subst-compose-make-substitution-substitution-bindings-substitution-generation
+`type-occurs-p`	type-occurs-p
+`fresh-type-var`, `reset-type-vars!`, `type-var-equal-p`	fresh-type-var-reset-type-vars-type-var-equal-p
+`infer`	infer
+`infer-with-env`	infer-with-env
+`synthesize` / `check`	synthesize-check
+`infer-binop`, `infer-if`, `infer-let`, `infer-lambda`, `infer-call`, `infer-progn`, `infer-args`, `check-body`, `annotate-type`, `narrow-union-type`, `extract-type-guard`, `syntactic-value-p`	infer-binop-infer-if-infer-let-infer-lambda-infer-call-infer-progn-infer-args-check-body-annotate-type-narrow-union-type-extract-type-guard-syntactic-value-p
+`check-skolem-escape`, `skolem-appears-in-type-p`	check-skolem-escape-skolem-appears-in-type-p
+`collect-constraints`	collect-constraints
+`solve-constraints`	solve-constraints
+`make-equal-constraint`, `make-subtype-constraint`, `make-typeclass-constraint`, `make-implication-constraint`, `make-effect-subset-constraint`, `make-mult-leq-constraint`, `make-row-lacks-constraint`, `make-kind-equal-constraint`	make-equal-constraint-make-subtype-constraint-make-typeclass-constraint-make-implication-constraint-make-effect-subset-constraint-make-mult-leq-constraint-make-row-lacks-constraint-make-kind-equal-constraint
+`subtypep`	subtypep
+`type-join` / `type-meet`	type-join-type-meet
+`is-subtype-p`, `type-name-subtype-p`, `find-common-supertype`, `*subtype-table*`, `upgraded-array-element-type`, `upgraded-complex-part-type`	is-subtype-p-type-name-subtype-p-find-common-supertype-subtype-table-upgraded-array-element-type-upgraded-complex-part-type
+`check-typecase-exhaustiveness`	check-typecase-exhaustiveness
+`check-etypecase-completeness`, `useful-typecase-arms`, `typecase-arm-subsumed-p`	check-etypecase-completeness-useful-typecase-arms-typecase-arm-subsumed-p
+`vm-program`	vm-program
+`make-vm-program`	make-vm-program
+`vm-program-instructions`	vm-program-instructions
+`vm-program-result-register`	vm-program-result-register
+`vm-program-calling-convention`	vm-program-calling-convention
+`run-compiled`	run-compiled
+`run-program-slice`	run-program-slice
+`run-compiled-with-io`	run-compiled-with-io
+`execute-instruction`	execute-instruction
+`vm-print-backtrace`	vm-print-backtrace
+`vm-state`	vm-state
+`make-vm-state`	make-vm-state
+`make-vm-instance`	make-vm-instance
+`vm-parent-environment`	vm-parent-environment
+`vm-state-registers`	vm-state-registers
+`vm-state-heap`	vm-state-heap
+`vm-reg-get`	vm-reg-get
+`vm-reg-set`	vm-reg-set
+`vm-heap-alloc`	vm-heap-alloc
+`vm-heap-get`	vm-heap-get
+`vm-heap-set`	vm-heap-set
+`vm-call-stack`	vm-call-stack
+`vm-closure-env`	vm-closure-env
+`instruction->sexp`	instruction-sexp
+`sexp->instruction`	sexp-instruction
+`define-vm-instruction`	define-vm-instruction
+`vm-instruction`	vm-instruction
+`vm-const`	vm-const
+`vm-move`	vm-move
+`vm-add`	vm-add
+`vm-binop`	vm-binop
+`vm-call`	vm-call
+`vm-jump-zero`	vm-jump-zero
+`vm-label`	vm-label
+`vm-halt`	vm-halt
+`vm-cons`	vm-cons
+`vm-car`	vm-car
+`vm-rplaca`	vm-rplaca
+`vm-make-closure`	vm-make-closure
+`vm-dst`	vm-dst
+`vm-lhs`	vm-lhs
+`vm-float-precision`	vm-float-precision
+`vm-slot-read-dst`	vm-slot-read-dst
+`vm-get-global-name`	vm-get-global-name
+`+op2-*+`	op2-
+`+vm-register-count+`	vm-register-count
+`*opcode-dispatch-table*`	opcode-dispatch-table
+`make-vm2-state`	make-vm2-state
+`vm-deopt-info`	vm-deopt-info
+`vm-deopt-frame`	vm-deopt-frame
+`vm-capture-deopt-frame`	vm-capture-deopt-frame
+`vm-trigger-deopt`	vm-trigger-deopt
+`vm-reconstruct-interpreter-frame`	vm-reconstruct-interpreter-frame
+`vm-register-tier1-osr-entry`	vm-register-tier1-osr-entry
+`*deopt-enabled*`	deopt-enabled
+`vm-forward-reference-cell`	vm-forward-reference-cell
+`vm-declare-forward-reference`	vm-declare-forward-reference
+`vm-resolve-forward-references`	vm-resolve-forward-references
+`vm-condition`	vm-condition
+`vm-define-condition`	vm-define-condition
+`vm-handler-case`	vm-handler-case
+`vm-signal-condition`	vm-signal-condition
+`vm-find-handler`	vm-find-handler
+`vm-add-restart`	vm-add-restart
+`format-rich-condition`	format-rich-condition
+`vm-did-you-mean`	vm-did-you-mean
+`*debugger-hook*`	debugger-hook
+`library-version`	library-version
+`call-with-foreign-object`	call-with-foreign-object
+`with-foreign-object`	with-foreign-object
+`call-with-foreign-objects`	call-with-foreign-objects
+`with-foreign-objects`	with-foreign-objects
+`foreign-alloc`	foreign-alloc
+`foreign-free`	foreign-free
+`foreign-slot-value`	foreign-slot-value
+`call-with-foreign-string`	call-with-foreign-string
+`with-foreign-string`	with-foreign-string
+`foreign-string-to-lisp`	foreign-string-to-lisp
+`foreign-string-free`	foreign-string-free
+`check-foreign-error`	check-foreign-error
+`with-checked-foreign-call`	with-checked-foreign-call
+Execution and I/O	execution-and-io
+Configuration, logs, metrics, and CLI	configuration-logs-metrics-and-cli
+Colored, width-aware help	colored-width-aware-help
+The `docs` command	the-docs-command
+`private-trade-fx`	private-trade-fx
+Handler I/O	handler-io
+As a library, without Nix	as-a-library-without-nix
+`--workers` and the width gate	-workers-and-the-width-gate
+Glyph sets, and what `-c` actually draws	glyph-sets-and-what-c-actually-draws
+`run-matrix`	run-matrix
+`matrix-state`	matrix-state
+`make-matrix-state`	make-matrix-state
+`matrix-advance`	matrix-advance
+`matrix-resize`	matrix-resize
+`render-context`	render-context
+`matrix-draw`	matrix-draw
+`matrix-cell-style`	matrix-cell-style
+`list-color-schemes`	list-color-schemes
+`color-scheme-p`	color-scheme-p
+`color-choice-p`	color-choice-p
+`list-charsets`	list-charsets
+`charset-p`	charset-p
+`charset-glyphs`	charset-glyphs
+`+default-fps+`	default-fps
+`+default-update-delay+`	default-update-delay
+`+default-workers+`	default-workers
+`cl-cmatrix-error`	cl-cmatrix-error
+`invalid-argument-type`	invalid-argument-type
+`invalid-dimensions`	invalid-dimensions
+`invalid-glyphs`	invalid-glyphs
+`invalid-speed`	invalid-speed
+`invalid-fps`	invalid-fps
+`invalid-update-delay`	invalid-update-delay
+`unknown-color-scheme`	unknown-color-scheme
+`unknown-charset`	unknown-charset
+Migrating from 0.2.0	migrating-from-020
+Two packages, one binary	two-packages-one-binary
+Why a column is a buffer of cells, not a falling head	why-a-column-is-a-buffer-of-cells-not-a-falling-head
+Why `matrix-state` and `run-state` are separate structs	why-matrix-state-and-run-state-are-separate-structs
+Why `run-matrix`, `main`, and `image-entry-point` are tested out of process	why-run-matrix-main-and-image-entry-point-are-tested-out-of-process
+`-c` is upstream's `-c`, and katakana is ours	-c-is-upstreams-c-and-katakana-is-ours
+`cl-cmatrix-error`	cl-cmatrix-error
+`invalid-argument-type`	invalid-argument-type
+`invalid-dimensions`	invalid-dimensions
+`invalid-glyphs`	invalid-glyphs
+`invalid-speed`	invalid-speed
+`invalid-fps`	invalid-fps
+`invalid-update-delay`	invalid-update-delay
+`unknown-color-scheme`	unknown-color-scheme
+`unknown-charset`	unknown-charset
+Why not just wrap `sb-ext:octets-to-string`?	why-not-just-wrap-sb-extoctets-to-string
+Planned follow-up work (outside this repository)	planned-follow-up-work-outside-this-repository
+`octets-to-string`	octets-to-string
+`string-to-octets`	string-to-octets
+`string-size-in-octets`	string-size-in-octets
+`decode-prefix`	decode-prefix
+`lenient-decode-prefix`	lenient-decode-prefix
+`character-encoding-default-replacement`	character-encoding-default-replacement
+`*default-encoding*`	default-encoding
+`list-character-encodings`	list-character-encodings
+`find-character-encoding`	find-character-encoding
+Channels: buffered vs. unbuffered	channels-buffered-vs-unbuffered
+Select doesn't poll	select-doesnt-poll
+Executors vs. futures	executors-vs-futures
+Structured concurrency: scopes own their children	structured-concurrency-scopes-own-their-children
+Reactive streams: stages over channels	reactive-streams-stages-over-channels
+Fan-out / fan-in with an executor	fan-out-fan-in-with-an-executor
+Waiting for every result, failures included	waiting-for-every-result-failures-included
+Waiting for the first success, or every failure	waiting-for-the-first-success-or-every-failure
+Coordinating start with a latch, phases with a barrier	coordinating-start-with-a-latch-phases-with-a-barrier
+As a library, without Nix	as-a-library-without-nix
+Speech vs. thought bubbles	speech-vs-thought-bubbles
+Word-wrap vs. `--no-wrap`	word-wrap-vs-no-wrap
+What's here	whats-here
+`write-say`	write-say
+`+default-timeout-seconds+`	default-timeout-seconds
+`with-operation-timeout`	with-operation-timeout
+`list-characters`	list-characters
+`character-known-p`	character-known-p
+`list-eye-presets`	list-eye-presets
+`eyes-preset-string`	eyes-preset-string
+`cl-cowsay-error`	cl-cowsay-error
+`unknown-character`	unknown-character
+`unknown-eyes-preset`	unknown-eyes-preset
+`invalid-message`	invalid-message
+`invalid-timeout`	invalid-timeout
+`operation-timeout`	operation-timeout
+`stdin-too-large`	stdin-too-large
+`mapping-handler`	mapping-handler
+`compose-handlers`	compose-handlers
+`retrying-handler`	retrying-handler
+`fallback-handler`	fallback-handler
+`memoizing-handler`	memoizing-handler
+`tapping-handler`	tapping-handler
+`wrap-node`	wrap-node
+`node-with-retry`, `node-with-fallback`, `node-with-memoization`, `node-with-tap`	node-with-retry-node-with-fallback-node-with-memoization-node-with-tap
+`contract-handler`	contract-handler
+`node-with-contract`	node-with-contract
+Worked example: retry and fallback in a pipeline	worked-example-retry-and-fallback-in-a-pipeline
+Choosing a combinator vs. a node wrapper	choosing-a-combinator-vs-a-node-wrapper
+Nodes, edges, and graphs	nodes-edges-and-graphs
+Events, effects, and state machines	events-effects-and-state-machines
+Batch emission with `emit-events`	batch-emission-with-emit-events
+`event-of-type-p`	event-of-type-p
+Batch execution with `perform-effects`	batch-execution-with-perform-effects
+Inspecting results: `effect-of-type-p`, `context-effect-results`	inspecting-results-effect-of-type-p-context-effect-results
+Scoping handlers with `with-effect-handler-scope`	scoping-handlers-with-with-effect-handler-scope
+Reading `graph-analysis.lisp`	reading-graph-analysislisp
+Introspection: merging, filtering, and describing	introspection-merging-filtering-and-describing
+A uniform structural view: flow-describe / flow-children	a-uniform-structural-view-flow-describe-flow-children
+The flow-name / flow-metadata / flow-kind protocol	the-flow-name-flow-metadata-flow-kind-protocol
+Serialization: contexts, events, and effects	serialization-contexts-events-and-effects
+Building pipelines with `make-pipeline`	building-pipelines-with-make-pipeline
+The `define-pipeline` DSL	the-define-pipeline-dsl
+Running independent stages concurrently with `:parallel`	running-independent-stages-concurrently-with-parallel
+`define-workflow`: pipelines and state machines together	define-workflow-pipelines-and-state-machines-together
+Reactive Subjects (Push)	reactive-subjects-push
+A running total with `subject-scan`	a-running-total-with-subject-scan
+Combining two sources with `subject-combine-latest`	combining-two-sources-with-subject-combine-latest
+Builders: serialization, completeness, and mutation	builders-serialization-completeness-and-mutation
+Lifecycle: copying, resetting, and history	lifecycle-copying-resetting-and-history
+Streams (Pull)	streams-pull
+Graph APIs — see [Graphs](../guide/graphs.md)	graph-apis-see-graphsguidegraphsmd
+Event and effect APIs — see [Events and Effects](../guide/events-and-effects.md)	event-and-effect-apis-see-events-and-effectsguideevents-and-effectsmd
+State machine APIs — see [State Machines](../guide/state-machines.md) and [State Machine Analysis](../guide/state-machine-analysis.md)	state-machine-apis-see-state-machinesguidestate-machinesmd-and-state-machine-analysisguidestate-machine-analysismd
+Pipeline APIs — see [Pipelines and Workflows](../guide/pipelines.md)	pipeline-apis-see-pipelines-and-workflowsguidepipelinesmd
+Observability APIs — see [Observability and Serialization](../guide/observability.md)	observability-apis-see-observability-and-serializationguideobservabilitymd
+Combinator and contract APIs — see [Combinators and Resilience](../guide/combinators.md)	combinator-and-contract-apis-see-combinators-and-resilienceguidecombinatorsmd
+Stream APIs — see [Streams (Pull)](../guide/streams.md)	stream-apis-see-streams-pullguidestreamsmd
+Reactive subject APIs — see [Reactive Subjects (Push)](../guide/reactive.md)	reactive-subject-apis-see-reactive-subjects-pushguidereactivemd
+Elapsed time vs. calendar time	elapsed-time-vs-calendar-time
+Naive vs. zone-aware values	naive-vs-zone-aware-values
+Exact time vs. calendar time	exact-time-vs-calendar-time
+ZoneOffset vs. TimeZone	zoneoffset-vs-timezone
+Duration (`src/duration.lisp`)	duration-srcdurationlisp
+Period (`src/period.lisp`)	period-srcperiodlisp
+LocalDate (`src/local-date.lisp`, `src/local-date-arithmetic.lisp`, `src/local-date-week.lisp`)	localdate-srclocal-datelisp-srclocal-date-arithmeticlisp-srclocal-date-weeklisp
+Month (`src/month.lisp`)	month-srcmonthlisp
+YearMonth (`src/year-month.lisp`)	yearmonth-srcyear-monthlisp
+MonthDay (`src/month-day.lisp`)	monthday-srcmonth-daylisp
+Year (`src/year.lisp`)	year-srcyearlisp
+LocalTime (`src/local-time.lisp`)	localtime-srclocal-timelisp
+LocalDateTime (`src/local-date-time.lisp`)	localdatetime-srclocal-date-timelisp
+Instant (`src/instant.lisp`)	instant-srcinstantlisp
+Interval (`src/interval.lisp`)	interval-srcintervallisp
+Local-Date Interval (`src/interval.lisp`)	local-date-interval-srcintervallisp
+Clock (`src/clock.lisp`)	clock-srcclocklisp
+Zone (`src/zone.lisp`, `src/zone-version.lisp`, `src/zone-local.lisp`)	zone-srczonelisp-srczone-versionlisp-srczone-locallisp
+ZonedDateTime (`src/zoned-date-time.lisp`, `src/zoned-date-time-arithmetic.lisp`)	zoneddatetime-srczoned-date-timelisp-srczoned-date-time-arithmeticlisp
+RFC 5545 RRULE (`src/rrule.lisp`, `src/rrule-codec.lisp`, `src/rrule-date-selection.lisp`, `src/rrule-candidates.lisp`, `src/rrule-occurrences.lisp`)	rfc-5545-rrule-srcrrulelisp-srcrrule-codeclisp-srcrrule-date-selectionlisp-srcrrule-candidateslisp-srcrrule-occurrenceslisp
+RFC 5545 Recurrence Sets (`src/rrule-set.lisp`)	rfc-5545-recurrence-sets-srcrrule-setlisp
+OffsetDateTime (`src/offset-date-time.lisp`)	offsetdatetime-srcoffset-date-timelisp
+OffsetTime (`src/offset-time.lisp`)	offsettime-srcoffset-timelisp
+ISO8601 (`src/iso8601-date.lisp`, `src/iso8601.lisp`, `src/iso8601-offset.lisp`)	iso8601-srciso8601-datelisp-srciso8601lisp-srciso8601-offsetlisp
+Pattern Formatting (`src/pattern.lisp`)	pattern-formatting-srcpatternlisp
+Date math: Howard Hinnant's days_from_civil / civil_from_days	date-math-howard-hinnants-days_from_civil-civil_from_days
+Continuation-passing style, used where it separates generation from selection	continuation-passing-style-used-where-it-separates-generation-from-selection
+Explicit transitions vs. the POSIX-TZ footer	explicit-transitions-vs-the-posix-tz-footer
+`quantitative-error`	quantitative-error
+`invalid-argument`	invalid-argument
+`invalid-argument-name`	invalid-argument-name
+`invalid-argument-value`	invalid-argument-value
+`invalid-shape`	invalid-shape
+`invalid-shape-expected`	invalid-shape-expected
+`invalid-shape-actual`	invalid-shape-actual
+`insufficient-data`	insufficient-data
+`insufficient-data-required`	insufficient-data-required
+`insufficient-data-actual`	insufficient-data-actual
+`numerical-error`	numerical-error
+`numerical-error-operation`	numerical-error-operation
+`domain-error`	domain-error
+`domain-error-operation`	domain-error-operation
+`domain-error-value`	domain-error-value
+`ensure-real`	ensure-real
+`ensure-finite`	ensure-finite
+`ensure-positive`	ensure-positive
+`ensure-non-negative`	ensure-non-negative
+`ensure-probability`	ensure-probability
+`approx=`	approx
+`define-value-record`	define-value-record
+`define-cps-wrapper`	define-cps-wrapper
+`define-cps-wrappers`	define-cps-wrappers
+`mean/k`	meank
+`weighted-mean/k`	weighted-meank
+`variance/k`	variancek
+`standard-deviation/k`	standard-deviationk
+`covariance/k`	covariancek
+`correlation/k`	correlationk
+`sum-of-squares/k`	sum-of-squaresk
+`simple-returns/k`	simple-returnsk
+`log-returns/k`	log-returnsk
+`cumulative-return/k`	cumulative-returnk
+`quantile/k`	quantilek
+`median/k`	mediank
+`normal-pdf/k`	normal-pdfk
+`normal-cdf/k`	normal-cdfk
+`inverse-normal-cdf/k`	inverse-normal-cdfk
+`skewness/k`	skewnessk
+`excess-kurtosis/k`	excess-kurtosisk
+`sharpe-ratio/k`	sharpe-ratiok
+`sortino-ratio/k`	sortino-ratiok
+`beta/k`	betak
+`tracking-error/k`	tracking-errork
+`information-ratio/k`	information-ratiok
+`covariance-matrix/k`	covariance-matrixk
+`correlation-matrix/k`	correlation-matrixk
+`fx-forward-rate/k`	fx-forward-ratek
+`fx-forward-points/k`	fx-forward-pointsk
+`fx-cross-rate/k`	fx-cross-ratek
+`fx-pip-distance/k`	fx-pip-distancek
+`fx-pnl/k`	fx-pnlk
+`pip-value/k`	pip-valuek
+`sma/k`	smak
+`ema/k`	emak
+`wilder-average/k`	wilder-averagek
+`rsi/k`	rsik
+`macd/k`	macdk
+`bollinger-bands/k`	bollinger-bandsk
+`true-range/k`	true-rangek
+`atr/k`	atrk
+`hurst-exponent/k`	hurst-exponentk
+`garch11-variance/k`	garch11-variancek
+`garch11-forecast/k`	garch11-forecastk
+`realized-volatility/k`	realized-volatilityk
+`black-scholes-price/k`	black-scholes-pricek
+`black-scholes-greeks/k`	black-scholes-greeksk
+`implied-volatility/k`	implied-volatilityk
+`rng-uniform/k`	rng-uniformk
+`rng-normal/k`	rng-normalk
+`simulate-geometric-brownian-motion/k`	simulate-geometric-brownian-motionk
+`simulate-ornstein-uhlenbeck/k`	simulate-ornstein-uhlenbeckk
+`monte-carlo-estimate/k`	monte-carlo-estimatek
+`historical-var/k`	historical-vark
+`historical-expected-shortfall/k`	historical-expected-shortfallk
+`parametric-var/k`	parametric-vark
+`parametric-expected-shortfall/k`	parametric-expected-shortfallk
+`kelly-fraction/k`	kelly-fractionk
+`volatility-target-position/k`	volatility-target-positionk
+`drawdown-series/k`	drawdown-seriesk
+`max-drawdown/k`	max-drawdownk
+`portfolio-variance/k`	portfolio-variancek
+`portfolio-volatility/k`	portfolio-volatilityk
+`portfolio-risk-contributions/k`	portfolio-risk-contributionsk
+`stress-loss/k`	stress-lossk
+`risk-decision/k`	risk-decisionk
+`mean`	mean
+`weighted-mean`	weighted-mean
+`variance`	variance
+`standard-deviation`	standard-deviation
+`covariance`	covariance
+`correlation`	correlation
+`sum-of-squares`	sum-of-squares
+`simple-returns`	simple-returns
+`log-returns`	log-returns
+`cumulative-return`	cumulative-return
+`quantile`	quantile
+`median`	median
+`normal-pdf`	normal-pdf
+`normal-cdf`	normal-cdf
+`inverse-normal-cdf`	inverse-normal-cdf
+`skewness`	skewness
+`excess-kurtosis`	excess-kurtosis
+`sharpe-ratio`	sharpe-ratio
+`sortino-ratio`	sortino-ratio
+`beta`	beta
+`tracking-error`	tracking-error
+`information-ratio`	information-ratio
+`covariance-matrix`	covariance-matrix
+`correlation-matrix`	correlation-matrix
+`market-quote`	market-quote
+`market-quote-p`	market-quote-p
+`make-market-quote`	make-market-quote
+`market-quote-timestamp`	market-quote-timestamp
+`market-quote-bid`	market-quote-bid
+`market-quote-ask`	market-quote-ask
+`market-quote-mid`	market-quote-mid
+`market-quote-spread`	market-quote-spread
+`tick-data`	tick-data
+`tick-data-p`	tick-data-p
+`make-tick-data`	make-tick-data
+`tick-data-timestamp`	tick-data-timestamp
+`tick-data-bid`	tick-data-bid
+`tick-data-ask`	tick-data-ask
+`tick-data-bid-size`	tick-data-bid-size
+`tick-data-ask-size`	tick-data-ask-size
+`tick-data-mid`	tick-data-mid
+`tick-data-spread`	tick-data-spread
+`tick-data-total-size`	tick-data-total-size
+`tick-data-imbalance`	tick-data-imbalance
+`ohlcv-bar`	ohlcv-bar
+`ohlcv-bar-p`	ohlcv-bar-p
+`make-ohlcv-bar`	make-ohlcv-bar
+`ohlcv-bar-timestamp`	ohlcv-bar-timestamp
+`ohlcv-bar-open`	ohlcv-bar-open
+`ohlcv-bar-high`	ohlcv-bar-high
+`ohlcv-bar-low`	ohlcv-bar-low
+`ohlcv-bar-close`	ohlcv-bar-close
+`ohlcv-bar-volume`	ohlcv-bar-volume
+`timestamp->instant`	timestamp-instant
+`instant->timestamp`	instant-timestamp
+`timestamp->iso8601`	timestamp-iso8601
+`iso8601->timestamp`	iso8601-timestamp
+`currency`	currency
+`currency-p`	currency-p
+`make-currency`	make-currency
+`currency-code`	currency-code
+`currency-pair`	currency-pair
+`currency-pair-p`	currency-pair-p
+`make-currency-pair`	make-currency-pair
+`currency-pair-base`	currency-pair-base
+`currency-pair-quote`	currency-pair-quote
+`currency-pair-pip-size`	currency-pair-pip-size
+`fx-forward-rate`	fx-forward-rate
+`fx-forward-points`	fx-forward-points
+`fx-cross-rate`	fx-cross-rate
+`fx-pip-distance`	fx-pip-distance
+`fx-pnl`	fx-pnl
+`pip-value`	pip-value
+`market-quote->json`	market-quote-json
+`json->market-quote`	json-market-quote
+`tick-data->json`	tick-data-json
+`json->tick-data`	json-tick-data
+`ohlcv-bar->json`	ohlcv-bar-json
+`json->ohlcv-bar`	json-ohlcv-bar
+`currency->json`	currency-json
+`json->currency`	json-currency
+`currency-pair->json`	currency-pair-json
+`json->currency-pair`	json-currency-pair
+`sma`	sma
+`ema`	ema
+`wilder-average`	wilder-average
+`rsi`	rsi
+`macd-result`	macd-result
+`macd-result-p`	macd-result-p
+`make-macd-result`	make-macd-result
+`macd-result-line`	macd-result-line
+`macd-result-signal`	macd-result-signal
+`macd-result-histogram`	macd-result-histogram
+`macd`	macd
+`bollinger-result`	bollinger-result
+`bollinger-result-p`	bollinger-result-p
+`make-bollinger-result`	make-bollinger-result
+`bollinger-result-middle`	bollinger-result-middle
+`bollinger-result-upper`	bollinger-result-upper
+`bollinger-result-lower`	bollinger-result-lower
+`bollinger-bands`	bollinger-bands
+`true-range`	true-range
+`atr`	atr
+`hurst-exponent`	hurst-exponent
+`garch11-variance`	garch11-variance
+`garch11-forecast`	garch11-forecast
+`realized-volatility`	realized-volatility
+`black-scholes-price`	black-scholes-price
+`option-contract`	option-contract
+`option-contract-p`	option-contract-p
+`make-option-contract`	make-option-contract
+`option-contract-option-type`	option-contract-option-type
+`option-contract-strike`	option-contract-strike
+`option-contract-time-to-expiry`	option-contract-time-to-expiry
+`option-contract-payoff`	option-contract-payoff
+`option-contract-price`	option-contract-price
+`option-contract-greeks`	option-contract-greeks
+`discount-factor`	discount-factor
+`present-value`	present-value
+`forward-price`	forward-price
+`black-scholes-greeks`	black-scholes-greeks
+`black-scholes-greeks-p`	black-scholes-greeks-p
+`make-black-scholes-greeks`	make-black-scholes-greeks
+`greeks-price`	greeks-price
+`greeks-delta`	greeks-delta
+`greeks-gamma`	greeks-gamma
+`greeks-vega`	greeks-vega
+`greeks-theta`	greeks-theta
+`greeks-rho`	greeks-rho
+`implied-volatility`	implied-volatility
+`simulation-rng`	simulation-rng
+`simulation-rng-p`	simulation-rng-p
+`make-simulation-rng`	make-simulation-rng
+`simulation-rng-seed`	simulation-rng-seed
+`rng-uniform`	rng-uniform
+`rng-normal`	rng-normal
+`simulate-geometric-brownian-motion`	simulate-geometric-brownian-motion
+`simulate-ornstein-uhlenbeck`	simulate-ornstein-uhlenbeck
+`monte-carlo-estimate`	monte-carlo-estimate
+`historical-var`	historical-var
+`historical-expected-shortfall`	historical-expected-shortfall
+`parametric-var`	parametric-var
+`parametric-expected-shortfall`	parametric-expected-shortfall
+`kelly-fraction`	kelly-fraction
+`volatility-target-position`	volatility-target-position
+`drawdown-series`	drawdown-series
+`max-drawdown`	max-drawdown
+`portfolio-variance`	portfolio-variance
+`portfolio-volatility`	portfolio-volatility
+`portfolio-risk-contributions`	portfolio-risk-contributions
+`stress-loss`	stress-loss
+`risk-decision-state`	risk-decision-state
+`risk-decision-state-p`	risk-decision-state-p
+`make-risk-decision-state`	make-risk-decision-state
+`risk-decision-state-blackout-p`	risk-decision-state-blackout-p
+`risk-decision-state-drawdown`	risk-decision-state-drawdown
+`risk-decision-state-max-drawdown`	risk-decision-state-max-drawdown
+`risk-decision-state-volatility`	risk-decision-state-volatility
+`risk-decision-state-max-volatility`	risk-decision-state-max-volatility
+`risk-decision-result`	risk-decision-result
+`risk-decision-result-p`	risk-decision-result-p
+`make-risk-decision-result`	make-risk-decision-result
+`risk-decision-result-action`	risk-decision-result-action
+`risk-decision-result-reason`	risk-decision-result-reason
+`risk-decision-result-state`	risk-decision-result-state
+`risk-decision`	risk-decision
+`quantitative-error`	quantitative-error
+`invalid-argument`	invalid-argument
+`invalid-shape`	invalid-shape
+`insufficient-data`	insufficient-data
+`numerical-error`	numerical-error
+`domain-error`	domain-error
+`ensure-real`	ensure-real
+`ensure-finite`	ensure-finite
+`ensure-positive`	ensure-positive
+`ensure-non-negative`	ensure-non-negative
+`ensure-probability`	ensure-probability
+`approx=`	approx
+Why sb-alien, not cffi	why-sb-alien-not-cffi
+`library-version`	library-version
+Init/terminate	initterminate
+`call-with-glfw`	call-with-glfw
+`with-glfw`	with-glfw
+`glfw-version`, `glfw-version-string`	glfw-version-glfw-version-string
+`glfw-time`, `glfw-proc-address`	glfw-time-glfw-proc-address
+`*init-function*`, `*terminate-function*`	init-function-terminate-function
+`glfw-window`, `glfw-window-p`	glfw-window-glfw-window-p
+`with-glfw-window`	with-glfw-window
+`call-with-glfw-window`	call-with-glfw-window
+`default-window-hints`	default-window-hints
+`window-should-close-p`, `set-window-should-close`	window-should-close-p-set-window-should-close
+`window-size`, `framebuffer-size`	window-size-framebuffer-size
+`window-title`, `set-window-title`	window-title-set-window-title
+`*create-window-function*`, `*destroy-window-function*`	create-window-function-destroy-window-function
+`call-with-glfw-callbacks`	call-with-glfw-callbacks
+`with-glfw-callbacks`	with-glfw-callbacks
+`call-with-each-frame`	call-with-each-frame
+`make-context-current`, `swap-interval`, `swap-buffers`	make-context-current-swap-interval-swap-buffers
+`poll-events`, `wait-events`, `wait-events-timeout`	poll-events-wait-events-wait-events-timeout
+`for-each-frame`	for-each-frame
+`key-pressed-p`, `mouse-button-pressed-p`	key-pressed-p-mouse-button-pressed-p
+`key-code`	key-code
+`cursor-position`	cursor-position
+`primary-monitor`, `list-monitors`	primary-monitor-list-monitors
+`video-mode`	video-mode
+`joystick-present-p`, `joystick-gamepad-p`	joystick-present-p-joystick-gamepad-p
+`gamepad-state`	gamepad-state
+`update-gamepad-mappings`	update-gamepad-mappings
+`history-entry`	history-entry
+`history`	history
+`make-history-entry`	make-history-entry
+`history-entry-p`	history-entry-p
+`history-entry-text`	history-entry-text
+`history-entry-timestamp`	history-entry-timestamp
+`history-entry-exit-code`	history-entry-exit-code
+`history-entry-cwd`	history-entry-cwd
+`history-entry-duration-ms`	history-entry-duration-ms
+`history-entry-origin`	history-entry-origin
+`history-entry-session`	history-entry-session
+`history-entry-plist`	history-entry-plist
+`history-entry-from-plist`	history-entry-from-plist
+`history-entry-texts`	history-entry-texts
+`make-history`	make-history
+`history-p`	history-p
+`history-entries`	history-entries
+`history-entry-at`	history-entry-at
+`history-newest`	history-newest
+`map-history`	map-history
+`history-count`	history-count
+`history-capacity`	history-capacity
+`history-empty-p`	history-empty-p
+`history-duplicate-policy`	history-duplicate-policy
+`history-add`	history-add
+`history-clear`	history-clear
+`history-delete`	history-delete
+`history-delete-if`	history-delete-if
+`history-dedup`	history-dedup
+`history-merge`	history-merge
+`history-search`	history-search
+`history-entry-match-p`	history-entry-match-p
+`history-entry-fuzzy-score`	history-entry-fuzzy-score
+`history-fuzzy-search`	history-fuzzy-search
+`history-entry-line-suffix`	history-entry-line-suffix
+`history-previous`	history-previous
+`history-next`	history-next
+`history-navigating-p`	history-navigating-p
+`history-reset-navigation`	history-reset-navigation
+Mutating a history during `map-history`	mutating-a-history-during-map-history
+What is *not* an error	what-is-not-an-error
+Why not just depend on uiop directly?	why-not-just-depend-on-uiop-directly
+Why does `quit` exist when `sb-ext:exit` already does the same thing?	why-does-quit-exist-when-sb-extexit-already-does-the-same-thing
+Why does `move-path` use `sb-posix:rename` instead of `cl:rename-file`?	why-does-move-path-use-sb-posixrename-instead-of-clrename-file
+Why doesn't `delete-directory-tree` or `read-file-string` accept every uiop keyword argument?	why-doesnt-delete-directory-tree-or-read-file-string-accept-every-uiop-keyword-argument
+0.5.0 - 2026-10-29	050-2026-10-29
+HTTP/2	http2
+0.4.1 (historical)	041-historical
+0.4.0 (historical)	040-historical
+Client boundary carried from 0.3.x into 0.4.0	client-boundary-carried-from-03x-into-040
+0.4.0 changes	040-changes
+0.5.0 changes	050-changes
+HTTP/3 decoding and blocked streams	http3-decoding-and-blocked-streams
+HTTP/3 client QPACK exports	http3-client-qpack-exports
+Encoder and decoder APIs, limits, and acknowledgments	encoder-and-decoder-apis-limits-and-acknowledgments
+HTTP/3 decoder and blocked streams	http3-decoder-and-blocked-streams
+Checklist for the 0.4.0 integration	checklist-for-the-040-integration
+Checklist for the 0.5.0 QPACK API change	checklist-for-the-050-qpack-api-change
+`http-uri`	http-uri
+`http-uri-p`	http-uri-p
+`make-http-uri`	make-http-uri
+`parse-http-uri`	parse-http-uri
+`http-uri-scheme`	http-uri-scheme
+`http-uri-authority`	http-uri-authority
+`http-uri-host`	http-uri-host
+`http-uri-port`	http-uri-port
+`http-uri-path`	http-uri-path
+`http-uri-query`	http-uri-query
+`http-uri-string`	http-uri-string
+`http-header`	http-header
+`http-header-p`	http-header-p
+`make-http-header`	make-http-header
+`http-header-name`	http-header-name
+`http-header-content`	http-header-content
+`http-header-values`	http-header-values
+`http-header-value`	http-header-value
+`http-header-present-p`	http-header-present-p
+`http-request`	http-request
+`http-request-p`	http-request-p
+`make-http-request`	make-http-request
+`http-request-protocol-version`	http-request-protocol-version
+`http-request-method`	http-request-method
+`http-request-protocol`	http-request-protocol
+`http-request-uri`	http-request-uri
+`http-request-target`	http-request-target
+`http-request-headers`	http-request-headers
+`http-request-trailers`	http-request-trailers
+`http-request-body`	http-request-body
+`http-request-authority`	http-request-authority
+`http-request-path`	http-request-path
+`http-request-query`	http-request-query
+`http-response`	http-response
+`http-response-p`	http-response-p
+`make-http-response`	make-http-response
+`http-response-protocol-version`	http-response-protocol-version
+`http-response-status`	http-response-status
+`http-response-reason`	http-response-reason
+`http-response-headers`	http-response-headers
+`http-response-trailers`	http-response-trailers
+`http-response-body`	http-response-body
+`http-response-stream`	http-response-stream
+`http-response-stream-p`	http-response-stream-p
+`make-http-response-stream`	make-http-response-stream
+`http-response-stream-protocol-version`	http-response-stream-protocol-version
+`http-response-stream-status`	http-response-stream-status
+`http-response-stream-reason`	http-response-stream-reason
+`http-response-stream-headers`	http-response-stream-headers
+`http-response-stream-trailers`	http-response-stream-trailers
+`http-response-stream-body-function`	http-response-stream-body-function
+`http-response-stream-body-length`	http-response-stream-body-length
+`serialize-http-request`	serialize-http-request
+`parse-http-request`	parse-http-request
+`parse-http-response`	parse-http-response
+`send-http-request-over-stream`	send-http-request-over-stream
+`send-http-request-over-stream/cps`	send-http-request-over-streamcps
+`recording-session`	recording-session
+`recording-session-p`	recording-session-p
+`make-recording-session`	make-recording-session
+`recording-session-requests`	recording-session-requests
+`recording-session-responses`	recording-session-responses
+`send-recorded-http-request`	send-recorded-http-request
+`send-recorded-http-request/cps`	send-recorded-http-requestcps
+`http-deadline`	http-deadline
+`with-http-deadline`	with-http-deadline
+`http-size-limit-exceeded`	http-size-limit-exceeded
+`http-size-limit-exceeded-limit`	http-size-limit-exceeded-limit
+`http-size-limit-exceeded-observed`	http-size-limit-exceeded-observed
+`http-size-limit-exceeded-kind`	http-size-limit-exceeded-kind
+`http-error`	http-error
+`http-error-message`	http-error-message
+`http-error-operation`	http-error-operation
+`http-protocol-error`	http-protocol-error
+`http-protocol-error-detail`	http-protocol-error-detail
+`http-invalid-uri`	http-invalid-uri
+`http-invalid-uri-input`	http-invalid-uri-input
+`http-invalid-header`	http-invalid-header
+`http-invalid-header-name`	http-invalid-header-name
+`http-invalid-header-reason`	http-invalid-header-reason
+`http-invalid-status`	http-invalid-status
+`http-invalid-status-line`	http-invalid-status-line
+`http-invalid-status-code`	http-invalid-status-code
+`http-connection-error`	http-connection-error
+`http-connection-error-cause`	http-connection-error-cause
+`http-connection-error-request-sent-p`	http-connection-error-request-sent-p
+`http-timeout`	http-timeout
+`http-timeout-kind`	http-timeout-kind
+`http-unsupported-feature`	http-unsupported-feature
+`http-unsupported-feature-name`	http-unsupported-feature-name
+HTTP/2 package	http2-package
+`http2-client`	http2-client
+`http2-client-p`	http2-client-p
+`make-http2-client`	make-http2-client
+`send-http2-request`	send-http2-request
+`send-http2-request/cps`	send-http2-requestcps
+Reusable HTTP/2 connections	reusable-http2-connections
+HTTP/2 connection manager	http2-connection-manager
+HTTP/3 package	http3-package
+HTTP/3 codecs	http3-codecs
+HTTP/3 client	http3-client
+`http-metrics`	http-metrics
+`http-metrics-p`	http-metrics-p
+`make-http-metrics`	make-http-metrics
+`http-metrics-registry`	http-metrics-registry
+`http-metrics-request-counter`	http-metrics-request-counter
+`http-metrics-error-counter`	http-metrics-error-counter
+`call-with-http-observability/cps`	call-with-http-observabilitycps
+`http-client-error`	http-client-error
+`http-client-error-detail`	http-client-error-detail
+`http-client-request-cancelled`	http-client-request-cancelled
+`http-redirect-limit-exceeded`	http-redirect-limit-exceeded
+`http-redirect-limit-exceeded-uri`	http-redirect-limit-exceeded-uri
+`http-redirect-limit-exceeded-redirects`	http-redirect-limit-exceeded-redirects
+`http-retry-exhausted`	http-retry-exhausted
+`http-retry-exhausted-attempts`	http-retry-exhausted-attempts
+`http-retry-exhausted-last-condition`	http-retry-exhausted-last-condition
+`http-retry-exhausted-last-response`	http-retry-exhausted-last-response
+`http-cookie-error`	http-cookie-error
+`http-cache-error`	http-cache-error
+`http-proxy-error`	http-proxy-error
+`resolve-http-uri`	resolve-http-uri
+`http-uri-origin`	http-uri-origin
+`http-same-origin-p`	http-same-origin-p
+`http-percent-encode`	http-percent-encode
+`http-form-urlencode`	http-form-urlencode
+`http-form-urlencoded-octets`	http-form-urlencoded-octets
+`make-http-content-decoders`	make-http-content-decoders
+`decode-http-response-content`	decode-http-response-content
+`http-multipart-part`	http-multipart-part
+`http-multipart-part-p`	http-multipart-part-p
+`make-http-multipart-part`	make-http-multipart-part
+`http-multipart-part-name`	http-multipart-part-name
+`http-multipart-part-value`	http-multipart-part-value
+`http-multipart-part-filename`	http-multipart-part-filename
+`http-multipart-part-content-type`	http-multipart-part-content-type
+`make-http-multipart-body`	make-http-multipart-body
+`parse-http-multipart-body`	parse-http-multipart-body
+`http-parse-date`	http-parse-date
+`http-authentication-challenge`	http-authentication-challenge
+`http-parse-authentication-challenges`	http-parse-authentication-challenges
+`http-authentication-challenge-parameter`	http-authentication-challenge-parameter
+`http-basic-authorization`	http-basic-authorization
+`http-bearer-authorization`	http-bearer-authorization
+`http-digest-authorization`	http-digest-authorization
+`http-content-digest`	http-content-digest
+`http-content-digest-valid-p`	http-content-digest-valid-p
+`http-cookie`	http-cookie
+`make-http-cookie`	make-http-cookie
+`http-cookie-name`	http-cookie-name
+`http-cookie-value`	http-cookie-value
+`http-cookie-domain`	http-cookie-domain
+`http-cookie-path`	http-cookie-path
+`http-cookie-expires`	http-cookie-expires
+`http-cookie-max-age`	http-cookie-max-age
+`http-cookie-secure-p`	http-cookie-secure-p
+`http-cookie-http-only-p`	http-cookie-http-only-p
+`http-cookie-same-site`	http-cookie-same-site
+`http-cookie-partition-key`	http-cookie-partition-key
+`http-cookie-host-only-p`	http-cookie-host-only-p
+`http-cookie-creation-time`	http-cookie-creation-time
+`http-cookie-expiry-time`	http-cookie-expiry-time
+`http-cookie-last-access-time`	http-cookie-last-access-time
+`http-cookie-jar`	http-cookie-jar
+`make-http-cookie-jar`	make-http-cookie-jar
+`http-cookie-jar-cookies`	http-cookie-jar-cookies
+`http-cookie-jar-accept-response`	http-cookie-jar-accept-response
+`http-cookie-jar-cookie-header`	http-cookie-jar-cookie-header
+`http-cookie-jar-clear`	http-cookie-jar-clear
+`http-redirect-policy`	http-redirect-policy
+`make-http-redirect-policy`	make-http-redirect-policy
+`http-redirect-policy-max-redirects`	http-redirect-policy-max-redirects
+`http-redirect-policy-statuses`	http-redirect-policy-statuses
+`http-redirect-policy-allow-downgrade-p`	http-redirect-policy-allow-downgrade-p
+`http-redirect-policy-preserve-authorization-p`	http-redirect-policy-preserve-authorization-p
+`http-retry-policy`	http-retry-policy
+`make-http-retry-policy`	make-http-retry-policy
+`http-retry-policy-max-attempts`	http-retry-policy-max-attempts
+`http-retry-policy-methods`	http-retry-policy-methods
+`http-retry-policy-statuses`	http-retry-policy-statuses
+`http-retry-policy-base-delay`	http-retry-policy-base-delay
+`http-retry-policy-max-delay`	http-retry-policy-max-delay
+`http-retry-policy-jitter-ratio`	http-retry-policy-jitter-ratio
+`http-retry-policy-respect-retry-after-p`	http-retry-policy-respect-retry-after-p
+`http-retry-policy-retry-on-timeout-p`	http-retry-policy-retry-on-timeout-p
+`http-retry-policy-retry-on-connection-error-p`	http-retry-policy-retry-on-connection-error-p
+`http-strict-transport-store`	http-strict-transport-store
+`make-http-strict-transport-store`	make-http-strict-transport-store
+`http-strict-transport-store-policies`	http-strict-transport-store-policies
+`http-strict-transport-store-known-host-p`	http-strict-transport-store-known-host-p
+`http-strict-transport-store-note-response`	http-strict-transport-store-note-response
+`http-strict-transport-store-upgrade-uri`	http-strict-transport-store-upgrade-uri
+`http-strict-transport-store-clear`	http-strict-transport-store-clear
+`http-alternative-service`	http-alternative-service
+`http-alternative-service-p`	http-alternative-service-p
+`http-alternative-service-store`	http-alternative-service-store
+`http-alternative-service-store-p`	http-alternative-service-store-p
+`make-http-alternative-service-store`	make-http-alternative-service-store
+`http-alternative-service-store-services`	http-alternative-service-store-services
+`http-alternative-service-store-note-response`	http-alternative-service-store-note-response
+`http-alternative-service-store-remove`	http-alternative-service-store-remove
+`http-alternative-service-store-network-changed`	http-alternative-service-store-network-changed
+`http-alternative-service-store-clear`	http-alternative-service-store-clear
+`http-cache`	http-cache
+`make-http-cache`	make-http-cache
+`http-cache-status-identifier`	http-cache-status-identifier
+`http-cache-entries`	http-cache-entries
+`http-cache-entry`	http-cache-entry
+`http-cache-entry-p`	http-cache-entry-p
+`http-cache-entry-key`	http-cache-entry-key
+`http-cache-entry-method`	http-cache-entry-method
+`http-cache-entry-uri`	http-cache-entry-uri
+`http-cache-entry-response`	http-cache-entry-response
+`http-cache-entry-stored-at`	http-cache-entry-stored-at
+`http-cache-entry-expires-at`	http-cache-entry-expires-at
+`http-cache-entry-etag`	http-cache-entry-etag
+`http-cache-entry-last-modified`	http-cache-entry-last-modified
+`http-cache-entry-vary`	http-cache-entry-vary
+`http-cache-entry-request-vary-values`	http-cache-entry-request-vary-values
+`http-cache-entry-accessed-at`	http-cache-entry-accessed-at
+`http-cache-max-entries`	http-cache-max-entries
+`http-cache-clock-function`	http-cache-clock-function
+`http-cache-key`	http-cache-key
+`http-cache-lookup`	http-cache-lookup
+`http-cache-store`	http-cache-store
+`http-cache-invalidate`	http-cache-invalidate
+`http-cache-clear`	http-cache-clear
+`http-proxy`	http-proxy
+`make-http-proxy`	make-http-proxy
+`http-proxy-scheme`	http-proxy-scheme
+`http-proxy-host`	http-proxy-host
+`http-proxy-port`	http-proxy-port
+`http-proxy-username`	http-proxy-username
+`http-proxy-no-proxy`	http-proxy-no-proxy
+`http-proxy-for-uri`	http-proxy-for-uri
+`http-proxy-no-proxy-p`	http-proxy-no-proxy-p
+`http-proxy-plan`	http-proxy-plan
+HTTP/1.1 connection pools	http11-connection-pools
+`http-client`	http-client
+`http-client-p`	http-client-p
+`make-http-client`	make-http-client
+`http-client-cancel-request`	http-client-cancel-request
+`http-client-clear-connections`	http-client-clear-connections
+Client and HTTP/1.1 defaults	client-and-http11-defaults
+`http-client-transport-function`	http-client-transport-function
+`http-client-default-headers`	http-client-default-headers
+`http-client-cookie-jar`	http-client-cookie-jar
+`http-client-cache`	http-client-cache
+`http-client-strict-transport-store`	http-client-strict-transport-store
+`http-client-alternative-service-store`	http-client-alternative-service-store
+`http-client-content-decoders`	http-client-content-decoders
+`http-client-redirect-policy`	http-client-redirect-policy
+`http-client-retry-policy`	http-client-retry-policy
+`http-client-proxy`	http-client-proxy
+`http-client-auth-provider`	http-client-auth-provider
+`http-client-challenge-auth-provider`	http-client-challenge-auth-provider
+`http-client-proxy-challenge-auth-provider`	http-client-proxy-challenge-auth-provider
+`http-client-stale-while-revalidate-scheduler`	http-client-stale-while-revalidate-scheduler
+`http-client-clock-function`	http-client-clock-function
+`http-client-wall-clock-function`	http-client-wall-clock-function
+`http-client-sleep-function`	http-client-sleep-function
+`http-client-random-function`	http-client-random-function
+`http-client-max-header-bytes`	http-client-max-header-bytes
+`http-client-max-fields`	http-client-max-fields
+`http-client-max-http2-concurrent-streams`	http-client-max-http2-concurrent-streams
+`http-client-max-body-bytes`	http-client-max-body-bytes
+`http-client-on-request`	http-client-on-request
+`http-client-on-response`	http-client-on-response
+`http-client-request`	http-client-request
+`http-client-send`	http-client-send
+HTTP/1.1 boundary	http11-boundary
+Optional HTTP/2 system	optional-http2-system
+Optional HTTP/3 system	optional-http3-system
+HTTP/1.1	http11
+HTTP/2	http2
+HTTP/3	http3
+`alist->json-object`	alist-json-object
+`make-json-object`, `json-object-p`, `json-object-members`	make-json-object-json-object-p-json-object-members
+`json-object->alist`	json-object-alist
+Opaque `null` and `false`	opaque-null-and-false
+Why `nil` is an empty array	why-nil-is-an-empty-array
+Characters, not octets	characters-not-octets
+`parse`	parse
+`key-decoder`	key-decoder
+`number-decoder`	number-decoder
+`object-hook` and `array-hook`	object-hook-and-array-hook
+`parse-prefix`	parse-prefix
+`read-json`	read-json
+`read-json-line`	read-json-line
+The `context` label	the-context-label
+Read newline-delimited JSON (NDJSON)	read-newline-delimited-json-ndjson
+Map JSON `null` to your own marker	map-json-null-to-your-own-marker
+Does the reader accept a UTF-8 byte-order mark (BOM)?	does-the-reader-accept-a-utf-8-byte-order-mark-bom
+Can I parse a huge file without materializing the whole value in memory?	can-i-parse-a-huge-file-without-materializing-the-whole-value-in-memory
+How does this compare to Jzon, Jonathan, JSOWN, or Yason?	how-does-this-compare-to-jzon-jonathan-jsown-or-yason
+Will `(use-package :json-kit)` clash with `common-lisp` or another JSON library?	will-use-package-json-kit-clash-with-common-lisp-or-another-json-library
+Why doesn't my parsed float print exactly like the JSON literal I wrote?	why-doesnt-my-parsed-float-print-exactly-like-the-json-literal-i-wrote
+`stringify`	stringify
+`write-json`	write-json
+Deterministic ordering with `sort-keys`	deterministic-ordering-with-sort-keys
+`number-encoder`	number-encoder
+Lisp ↔ JSON mapping	lisp-json-mapping
+`parse`	parse
+`parse-prefix`	parse-prefix
+`read-json`	read-json
+`read-json-line`	read-json-line
+`stringify`	stringify
+`write-json`	write-json
+Characters, not octets	characters-not-octets
+`logger-with`	logger-with
+`derive-logger`	derive-logger
+`logger-child`	logger-child
+`with-log-context`	with-log-context
+`log-record`	log-record
+`multi-handler`	multi-handler
+`filter-handler`	filter-handler
+`function-handler`	function-handler
+`null-handler`	null-handler
+`processor-handler`	processor-handler
+`rotating-file-handler`	rotating-file-handler
+`buffered-handler`	buffered-handler
+`handler-open-p`	handler-open-p
+`with-handler` and `flush-logger`	with-handler-and-flush-logger
+`condition-fields`	condition-fields
+I/O boundary	io-boundary
+`simple-library/`	simple-library
+`multi-system-repo/`	multi-system-repo
+`native-library-consumer/`	native-library-consumer
+`asd-search-path/`	asd-search-path
+`check-only-dependencies/`	check-only-dependencies
+`multi-lisp-matrix/`	multi-lisp-matrix
+`checks-and-coverage/`	checks-and-coverage
+`flake-outputs/`	flake-outputs
+`org-preset/`	org-preset
+Cargo/poetry-style lockfile version unification	cargopoetry-style-lockfile-version-unification
+Quicklisp/Ultralisp dist fetching	quicklispultralisp-dist-fetching
+The consequence, stated plainly	the-consequence-stated-plainly
+Reading a `.asd`	reading-a-asd
+`lispDerivation`	lispderivation
+`lispMultiDerivation`	lispmultiderivation
+`mkLispSource`	mklispsource
+`lispWithSystems`	lispwithsystems
+`lispScript`	lispscript
+`mkFeatureLintCheck`	mkfeaturelintcheck
+`mkOrphanTestCheck`	mkorphantestcheck
+`mkTestCheck`	mktestcheck
+`mkScriptCheck`	mkscriptcheck
+Why this is not just `doCheck`	why-this-is-not-just-docheck
+`mkCommandCheck`	mkcommandcheck
+`mkCheckMatrix`	mkcheckmatrix
+`mkCoverageReport`	mkcoveragereport
+`fromDerivation`	fromderivation
+`fromNixpkgsLisp`	fromnixpkgslisp
+`markNativeLibrary`	marknativelibrary
+`nativeLibraryPath`	nativelibrarypath
+`nativeLibraryEnv`	nativelibraryenv
+`nativeLibraryWrapperArgs`	nativelibrarywrapperargs
+`libraryPathVar`	librarypathvar
+`ancestryWalker`	ancestrywalker
+How `lispDerivation` keys it	how-lispderivation-keys-it
+`unionAttrsBy`	unionattrsby
+`mkExecutable`	mkexecutable
+What `$out` contains, and what an image may assume	what-out-contains-and-what-an-image-may-assume
+What Nix owns and what the `.asd` owns	what-nix-owns-and-what-the-asd-owns
+Darwin, and why no code-signing step is needed	darwin-and-why-no-code-signing-step-is-needed
+`mkApp`	mkapp
+`mkTestApp`	mktestapp
+`mkOverlay`	mkoverlay
+`mkDevShell`	mkdevshell
+`mkDocsSite`	mkdocssite
+`collect`	collect
+`mkPackageFlake`	mkpackageflake
+Two escape hatches, not one	two-escape-hatches-not-one
+Reading a `.asd`	reading-a-asd
+`fromAsdSystem`	fromasdsystem
+`asdSystemVersions`	asdsystemversions
+`asdSystemDependencies`	asdsystemdependencies
+`features` has no default	features-has-no-default
+A system with no dependencies is kept, not dropped	a-system-with-no-dependencies-is-kept-not-dropped
+The value is a list, not a set	the-value-is-a-list-not-a-set
+`(:require ...)` contributes no name	require-contributes-no-name
+The key set is not the same as `asdSystemVersions`'	the-key-set-is-not-the-same-as-asdsystemversions
+v0.1.0 -- shipped	v010-shipped
+`run &key width height seed colorp fps duration frames counterp titlep clearp introp min-rows max-rows min-cols max-cols viewport-width viewport-height stream`	run-key-width-height-seed-colorp-fps-duration-frames-counterp-titlep-clearp-introp-min-rows-max-rows-min-cols-max-cols-viewport-width-viewport-height-stream
+`*app*`	app
+`main`, `image-entry-point`	main-image-entry-point
+`world`, `world-p`	world-world-p
+`make-world &key width height seed colorp max-ticks`	make-world-key-width-height-seed-colorp-max-ticks
+`world-resize world width height`	world-resize-world-width-height
+`world-advance world`	world-advance-world
+`world-finished-p world`	world-finished-p-world
+`world-cat-frame world`	world-cat-frame-world
+`quit-key-event-p event`	quit-key-event-p-event
+`world-apply-key-event world event`, `world-apply-key-events world events`	world-apply-key-event-world-event-world-apply-key-events-world-events
+`draw-world screen world &key min-cols max-cols min-rows max-rows`	draw-world-screen-world-key-min-cols-max-cols-min-rows-max-rows
+`draw-stars screen world &key x-offset y-offset viewport-width viewport-height`	draw-stars-screen-world-key-x-offset-y-offset-viewport-width-viewport-height
+`draw-rainbow screen world &key x-offset y-offset viewport-width viewport-height`	draw-rainbow-screen-world-key-x-offset-y-offset-viewport-width-viewport-height
+`draw-cat screen world &key x-offset y-offset`	draw-cat-screen-world-key-x-offset-y-offset
+`world-to-string world`	world-to-string-world
+`render-frame renderer world &key counterp fps clearp min-cols max-cols min-rows max-rows`	render-frame-renderer-world-key-counterp-fps-clearp-min-cols-max-cols-min-rows-max-rows
+`star-hash seed column row`	star-hash-seed-column-row
+`star-present-p seed column row`	star-present-p-seed-column-row
+`star-char-at seed screen-column row tick`	star-char-at-seed-screen-column-row-tick
+`rainbow-wave-offset column tick`	rainbow-wave-offset-column-tick
+`+rainbow-wave-amplitude+`	rainbow-wave-amplitude
+`rainbow-band-at column row cat-x cat-y tick`	rainbow-band-at-column-row-cat-x-cat-y-tick
+`+rainbow-band-count+`	rainbow-band-count
+`rainbow-band-style index colorp`	rainbow-band-style-index-colorp
+`rainbow-band-char index colorp`	rainbow-band-char-index-colorp
+`star-style phase colorp`, `cat-style part colorp`	star-style-phase-colorp-cat-style-part-colorp
+`+cat-frame-count+`	cat-frame-count
+`cat-frame index`	cat-frame-index
+`cat-frame-for-tick tick`	cat-frame-for-tick-tick
+`cat-frame-part text part`	cat-frame-part-text-part
+`cat-art-width`, `cat-art-height`	cat-art-width-cat-art-height
+`clamp value low high`	clamp-value-low-high
+`split-sprite-lines text`	split-sprite-lines-text
+`sprite-dimensions text`	sprite-dimensions-text
+`sprite-width text`, `sprite-height text`	sprite-width-text-sprite-height-text
+`sprite-row-span line`	sprite-row-span-line
+Pure state, thin I/O	pure-state-thin-io
+observability-kit/prometheus	observability-kitprometheus
+observability-kit/otlp	observability-kitotlp
+observability-kit/log-kit	observability-kitlog-kit
+Export, configuration, and security boundaries	export-configuration-and-security-boundaries
+Generation, chat, and embeddings	generation-chat-and-embeddings
+Migrating from 2.x	migrating-from-2x
+`make-client`	make-client
+`perform-request`	perform-request
+`request-json`	request-json
+`request-raw`	request-raw
+`+json-unspecified+`	json-unspecified
+`json-object`	json-object
+`make-message`	make-message
+Static `:var` values	static-var-values
+Capture, Refile, Archive, and Attachments	capture-refile-archive-and-attachments
+Backend keywords, options, and tables of contents	backend-keywords-options-and-tables-of-contents
+Format, insert, and sort	format-insert-and-sort
+Agenda and query APIs already public in 0.1.0	agenda-and-query-apis-already-public-in-010
+Version 0.2.0	version-020
+Agenda APIs added in 0.3.0	agenda-apis-added-in-030
+Other APIs added in 0.3.0	other-apis-added-in-030
+What's next	whats-next
+AST / CST Helpers	ast-cst-helpers
+Parse Left- And Right-Associative Operator Chains	parse-left-and-right-associative-operator-chains
+Strings, comments, and DSL-style identifier boundaries	strings-comments-and-dsl-style-identifier-boundaries
+Naming grammar terms with `label`	naming-grammar-terms-with-label
+Operand/operator chains with `chainl1` / `chainr1`	operandoperator-chains-with-chainl1-chainr1
+What v1.0.0 Freezes	what-v100-freezes
+Notifications, COPY, and replication	notifications-copy-and-replication
+Threads, saved images, and fork	threads-saved-images-and-fork
+`process-handle` operations	process-handle-operations
+`run-command-async`	run-command-async
+Choosing between `run` and `run-command`	choosing-between-run-and-run-command
+`wait-for-input`	wait-for-input
+`select-fds`	select-fds
+Interruption (EINTR)	interruption-eintr
+Inspecting a `pty-process`	inspecting-a-pty-process
+I/O and control operations	io-and-control-operations
+ASDF / local checkout	asdf-local-checkout
+`process-result`	process-result
+`pipeline-result`	pipeline-result
+Evaluating expressions with `is/2`	evaluating-expressions-with-is2
+Term and stream I/O	term-and-stream-io
+Run `append/3` backwards	run-append3-backwards
+Bound (streaming) search over a large space	bound-streaming-search-over-a-large-space
+`quick-start.lisp` — the smallest useful program	quick-startlisp-the-smallest-useful-program
+`family-tree.lisp` — three ways to query	family-treelisp-three-ways-to-query
+`relational-lists.lisp` — list relations without any clauses	relational-listslisp-list-relations-without-any-clauses
+A worked example: `twice/2`	a-worked-example-twice2
+The `unify` contract	the-unify-contract
+1. Load and enter the package	1-load-and-enter-the-package
+2. State the facts	2-state-the-facts
+3. Derive a new relation with rules	3-derive-a-new-relation-with-rules
+4. Ask for every solution	4-ask-for-every-solution
+5. Ask for just the first solution	5-ask-for-just-the-first-solution
+6. Ask a yes/no question	6-ask-a-yesno-question
+7. Run goals as they are proven	7-run-goals-as-they-are-proven
+Guards with `:when`	guards-with-when
+Dynamic vs. functional construction	dynamic-vs-functional-construction
+`query-prolog` returned `(nil)`	query-prolog-returned-nil
+`query-prolog-first` returned `nil`	query-prolog-first-returned-nil
+`solution-binding` returned `nil`	solution-binding-returned-nil
+`unify` returned `nil`, `nil`	unify-returned-nil-nil
+`:max-depth 0` rejected a derived rule	max-depth-0-rejected-a-derived-rule
+`phrase` returned `nil`	phrase-returned-nil
+Parsing signalled `prolog-parser-resource-error`	parsing-signalled-prolog-parser-resource-error
+What `nix flake check` runs	what-nix-flake-check-runs
+Track new files before trusting `nix flake check`	track-new-files-before-trusting-nix-flake-check
+Parser, Writer, and Loader	parser-writer-and-loader
+Direct readers vs. inside the engine	direct-readers-vs-inside-the-engine
+What `:max-depth` counts	what-max-depth-counts
+library(assoc) representation	libraryassoc-representation
+1. Parsing (`src/regex-tokenizer.lisp`, `src/regex-grammar.lisp`, `src/regex-grammar-support.lisp`, `src/regex-grammar-classes.lisp`, `src/ast.lisp`)	1-parsing-srcregex-tokenizerlisp-srcregex-grammarlisp-srcregex-grammar-supportlisp-srcregex-grammar-classeslisp-srcastlisp
+2. Thompson construction (`src/nfa.lisp`)	2-thompson-construction-srcnfalisp
+3. Pike's VM (`src/pike-vm-instructions.lisp`, `src/pike-vm-closure.lisp`, `src/pike-vm-capture.lisp`, `src/pike-vm-set.lisp`)	3-pikes-vm-srcpike-vm-instructionslisp-srcpike-vm-closurelisp-srcpike-vm-capturelisp-srcpike-vm-setlisp
+Why another regex engine?	why-another-regex-engine
+`compile-regex`	compile-regex
+`compile-byte-regex`	compile-byte-regex
+`byte-regex`	byte-regex
+`escape`	escape
+`regex`	regex
+`byte-regex-p`	byte-regex-p
+`regex-advanced-p`	regex-advanced-p
+`regex-advanced-step-limit`	regex-advanced-step-limit
+`regex-advanced-nest-limit`	regex-advanced-nest-limit
+`regex-never-newline-p`	regex-never-newline-p
+`regex-callout`	regex-callout
+`regex-required-literals`	regex-required-literals
+`regex-capture-locations`	regex-capture-locations
+`scan-captures-into`	scan-captures-into
+`scan-captures-into-at`	scan-captures-into-at
+`capture-locations-count`	capture-locations-count
+`capture-location-start`	capture-location-start
+`capture-location-end`	capture-location-end
+`regex` macro	regex-macro
+`compile-regex-set`, `compile-byte-regex-set`, and set macros	compile-regex-set-compile-byte-regex-set-and-set-macros
+`scan`	scan
+`shortest-match`	shortest-match
+`shortest-match-at`	shortest-match-at
+`longest-match`	longest-match
+`is-match-p`	is-match-p
+`is-match-at`	is-match-at
+`captures` and `captures-at`	captures-and-captures-at
+`scan` and `scan-at`	scan-and-scan-at
+`full-match` and `full-match-p`	full-match-and-full-match-p
+`match`	match
+`byte-match`	byte-match
+`run-advanced-regex`	run-advanced-regex
+`capture-locations-p`	capture-locations-p
+`all-matches`, `do-matches`, and `do-captures`	all-matches-do-matches-and-do-captures
+`all-matches-overlapping`, `do-matches-overlapping`, and `do-captures-overlapping`	all-matches-overlapping-do-matches-overlapping-and-do-captures-overlapping
+`regex-set-matches`	regex-set-matches
+`regex-set-matches-at`	regex-set-matches-at
+`regex-set-search` and `regex-set-search-at`	regex-set-search-and-regex-set-search-at
+`regex-set-matches-into`	regex-set-matches-into
+`regex-set-match-p`	regex-set-match-p
+`regex-set-match-at-p`	regex-set-match-at-p
+`split`	split
+`replace-first`, `replace-all`, and `replace-n`	replace-first-replace-all-and-replace-n
+`match-result`	match-result
+`match-result-p`	match-result-p
+`match-start`, `match-end`	match-start-match-end
+`match-string`	match-string
+`match-captures`	match-captures
+`match-group-start`, `match-group-end`, `match-group-string`	match-group-start-match-group-end-match-group-string
+`match-mark`	match-mark
+`match-edit-distance`	match-edit-distance
+Implemented RE2/Rust-style syntax	implemented-re2rust-style-syntax
+`cl-regex-kit-error`	cl-regex-kit-error
+`regex-syntax-error`	regex-syntax-error
+`regex-timeout`	regex-timeout
+`fuzzy-match-unsupported`	fuzzy-match-unsupported
+`fuzzy-match-limit-error`	fuzzy-match-limit-error
+`advanced-regex-limit-error`	advanced-regex-limit-error
+Events are observations, not control flow	events-are-observations-not-control-flow
+Context, events, and lifecycle	context-events-and-lifecycle
+Real I/O boundary	real-io-boundary
+What the gate checks about Lisp style: nothing	what-the-gate-checks-about-lisp-style-nothing
+Migrating to v1.0.0	migrating-to-v100
+Flying is a flag, not a variant	flying-is-a-flag-not-a-variant
+Geometry is derived, not stored	geometry-is-derived-not-stored
+What `sl-error` does not cover	what-sl-error-does-not-cover
+`nix flake check` runtime	nix-flake-check-runtime
+Attach first-frame latency (NFR-2)	attach-first-frame-latency-nfr-2
+Keys shared by `repolist` and `status`	keys-shared-by-repolist-and-status
+`repolist` only	repolist-only
+`status` only	status-only
+The `w` submenu	the-w-submenu
+The `:` command line (FR-207)	the-command-line-fr-207
+The `C-q` prefix	the-c-q-prefix
+Scrollback (`C-q [`)	scrollback-c-q
+Retired: do not reintroduce	retired-do-not-reintroduce
+CI gates Linux; macOS is checked by hand	ci-gates-linux-macos-is-checked-by-hand
+Two timeout vocabularies, and which takes which	two-timeout-vocabularies-and-which-takes-which
+TOML 1.1.0 coverage	toml-110-coverage
+`parse`	parse
+`parse-file`	parse-file
+`encode`	encode
+`write-toml`	write-toml
+`edit-toml`	edit-toml
+`delete-toml`	delete-toml
+`+toml-false+`	toml-false
+`toml-false-p`	toml-false-p
+`toml-value`	toml-value
+`toml-value-p`	toml-value-p
+`toml-value-kind`	toml-value-kind
+`toml-value-typecase`	toml-value-typecase
+`toml-table`	toml-table
+`toml-table-p`	toml-table-p
+`toml-array`	toml-array
+`toml-array-p`	toml-array-p
+`toml-integer`	toml-integer
+`toml-integer-p`	toml-integer-p
+`toml-float`	toml-float
+`toml-float-p`	toml-float-p
+`toml-kit-error`	toml-kit-error
+`toml-value-model-error`	toml-value-model-error
+`toml-value-model-error-message`	toml-value-model-error-message
+`toml-parse-error`	toml-parse-error
+`toml-parse-error-source-name`	toml-parse-error-source-name
+`toml-parse-error-position`	toml-parse-error-position
+`toml-parse-error-line`	toml-parse-error-line
+`toml-parse-error-column`	toml-parse-error-column
+`toml-parse-error-path`	toml-parse-error-path
+`toml-parse-error-expected`	toml-parse-error-expected
+`toml-parse-error-context`	toml-parse-error-context
+`toml-parse-error-text`	toml-parse-error-text
+`toml-encoding-error`	toml-encoding-error
+`toml-encoding-error-message`	toml-encoding-error-message
+`toml-encoding-error-path`	toml-encoding-error-path
+`toml-format-preservation-error`	toml-format-preservation-error
+`toml-format-preservation-error-message`	toml-format-preservation-error-message
+`toml-format-preservation-error-path`	toml-format-preservation-error-path
+`toml-comment-spans`	toml-comment-spans
+`toml-format-preservation-error`	toml-format-preservation-error
+The pure/impure split	the-pureimpure-split
+Bounded mode: deterministic ticks	bounded-mode-deterministic-ticks
+Real-time mode: paced output	real-time-mode-paced-output
+Bell, reset, and synchronized updates	bell-reset-and-synchronized-updates
+Reverse parsing: recovering text and style	reverse-parsing-recovering-text-and-style
+`decode-sgr`	decode-sgr
+`parse-styled-string`	parse-styled-string
+Example: a color report panel	example-a-color-report-panel
+Example: HSL hue sweep	example-hsl-hue-sweep
+Optional Integrations (`contrib/`)	optional-integrations-contrib
+`cl-tty-kit-cl-prolog-kit-csi-grammar` — DCG grammar via `nerima-lisp/cl-prolog-kit`	cl-tty-kit-cl-prolog-kit-csi-grammar-dcg-grammar-via-nerima-lispcl-prolog-kit
+`contrib/literate/tty-relations.clw` — literate source via `clweb`	contribliteratetty-relationsclw-literate-source-via-clweb
+Layout, boxes, and dashboards	layout-boxes-and-dashboards
+The `key-event` struct	the-key-event-struct
+One-shot: `decode-input`	one-shot-decode-input
+Arrows, SS3, and modified CSI	arrows-ss3-and-modified-csi
+CSI `~` keys	csi-keys
+Kitty CSI `u` keys	kitty-csi-u-keys
+Press / repeat / release and associated text	press-repeat-release-and-associated-text
+`key-event->string`	key-event-string
+Streaming: `decode-input-chunk`	streaming-decode-input-chunk
+Worked example: two bordered panels	worked-example-two-bordered-panels
+Constraint-based layout: `layout-split`	constraint-based-layout-layout-split
+Worked example: a header / sidebar / main / footer dashboard	worked-example-a-header-sidebar-main-footer-dashboard
+Logic Engine (Prolog)	logic-engine-prolog
+A real example: the SGR oracle	a-real-example-the-sgr-oracle
+The `mouse-event` struct	the-mouse-event-struct
+`decode-mouse-sequence`	decode-mouse-sequence
+Actions: press, release, drag, move, wheel	actions-press-release-drag-move-wheel
+Reading and writing (stream layer)	reading-and-writing-stream-layer
+Failure reporting: pty-operation-failed	failure-reporting-pty-operation-failed
+The fd layer: multiplexer-style I/O	the-fd-layer-multiplexer-style-io
+Byte-transparent octet I/O	byte-transparent-octet-io
+Frame helpers: content plus cursor	frame-helpers-content-plus-cursor
+A render loop, step by step	a-render-loop-step-by-step
+Example: a scoped session	example-a-scoped-session
+Why a cell is a column, not a character	why-a-cell-is-a-column-not-a-character
+Width-aware truncation, padding, and wrapping	width-aware-truncation-padding-and-wrapping
+expand-tabs, chop-string, and strip-ansi	expand-tabs-chop-string-and-strip-ansi
+Example: grapheme clusters and width	example-grapheme-clusters-and-width
+Worked example: a progress dashboard	worked-example-a-progress-dashboard
+What requires a 2.0	what-requires-a-20
+Related nerima-lisp projects, and why these particular ones aren't dependencies	related-nerima-lisp-projects-and-why-these-particular-ones-arent-dependencies
+The `unsupported-feature` contract	the-unsupported-feature-contract
+`tty-kit-error`	tty-kit-error
+`unsupported-feature`	unsupported-feature
+`invalid-utf8-sequence`	invalid-utf8-sequence
+`unsupported-code-point`	unsupported-code-point
+`screen-index-out-of-bounds`	screen-index-out-of-bounds
+`screen-dimensions-invalid`	screen-dimensions-invalid
+`cursor-parameter-invalid`	cursor-parameter-invalid
+`raw-mode-operation-failed`	raw-mode-operation-failed
+`terminal-size-set-failed`	terminal-size-set-failed
+`pty-operation-failed`	pty-operation-failed
+Root: `cl-tui-kit-error`	root-cl-tui-kit-error
+`invalid-argument-error`	invalid-argument-error
+`invalid-type-error`	invalid-type-error
+`invalid-range-error`	invalid-range-error
+`invalid-option-error`	invalid-option-error
+`index-out-of-bounds-error`	index-out-of-bounds-error
+`protocol-error`	protocol-error
+`focus-error`	focus-error
+`surface-error`	surface-error
+`callback-contract-error`	callback-contract-error
+`lifecycle-error`	lifecycle-error
+`bounded-datum` and unbounded payloads	bounded-datum-and-unbounded-payloads
+Why this reconciles with "no hidden event loop"	why-this-reconciles-with-no-hidden-event-loop
+The `event-loop` struct	the-event-loop-struct
+The `event-loop-task` struct	the-event-loop-task-struct
+Deadlines, pending work, and the wakeup mechanism	deadlines-pending-work-and-the-wakeup-mechanism
+`vcs-error`	vcs-error
+`vcs-argument-error`	vcs-argument-error
+`git-error`	git-error
+`git-exit-error`	git-exit-error
+`git-timeout-error`	git-timeout-error
+`git-cancelled-error`	git-cancelled-error
+`git-launch-error`	git-launch-error
+`git-io-error`	git-io-error
+`git-parse-error`	git-parse-error
+`ghq-error`	ghq-error
+`ghq-exit-error`	ghq-exit-error
+`ghq-timeout-error`	ghq-timeout-error
+`ghq-cancelled-error`	ghq-cancelled-error
+`ghq-launch-error`	ghq-launch-error
+`ghq-io-error`	ghq-io-error
+`vcs-command-error`	vcs-command-error
+`vcs-command-exit-error`	vcs-command-exit-error
+`vcs-command-timeout-error`	vcs-command-timeout-error
+`vcs-command-cancelled-error`	vcs-command-cancelled-error
+`vcs-command-launch-error`	vcs-command-launch-error
+`vcs-command-io-error`	vcs-command-io-error
+`vcs-backend-error`	vcs-backend-error
+`vcs-unknown-backend-error`	vcs-unknown-backend-error
+`vcs-backend-registration-error`	vcs-backend-registration-error
+`vcs-backend-detection-error`	vcs-backend-detection-error
+`vcs-unsupported-operation-error`	vcs-unsupported-operation-error
+Macros: prefer a DSL where the binding itself is repetitive, not by default	macros-prefer-a-dsl-where-the-binding-itself-is-repetitive-not-by-default
+CPS: apply it to genuinely continuation-shaped Vulkan operations	cps-apply-it-to-genuinely-continuation-shaped-vulkan-operations
+Dependencies: use nerima-lisp packages directly, no adapter layer	dependencies-use-nerima-lisp-packages-directly-no-adapter-layer
+The external dependency: cffi	the-external-dependency-cffi
+Environment: flake.nix and .asd	environment-flakenix-and-asd
+`library-version`	library-version
+`cl-vulkan-kit-error`	cl-vulkan-kit-error
+`vulkan-call-failed`	vulkan-call-failed
+`create-instance`	create-instance
+`destroy-instance`	destroy-instance
+`with-instance`	with-instance
+`instance-api-version`	instance-api-version
+`vk-make-api-version`	vk-make-api-version
+`instance-extension-properties`	instance-extension-properties
+`instance-layer-properties`	instance-layer-properties
+`physical-devices`	physical-devices
+`physical-device-properties`	physical-device-properties
+`physical-device-queue-family-properties`	physical-device-queue-family-properties
+`vk-extension-properties`	vk-extension-properties
+`vk-layer-properties`	vk-layer-properties
+`vk-extent-3d`	vk-extent-3d
+`vk-queue-family-properties`	vk-queue-family-properties
+`vk-physical-device-properties`	vk-physical-device-properties
+`benchmark` and `measure`	benchmark-and-measure
+When (not) to gate on timings	when-not-to-gate-on-timings
+Facts, relations, and variables	facts-relations-and-variables
+Querying: `logic-run`, `logic-where`, `logic-query`	querying-logic-run-logic-where-logic-query
+Fuzzing with `it-fuzz`	fuzzing-with-it-fuzz
+What `nix flake check` covers	what-nix-flake-check-covers
+Results, traces and limits	results-traces-and-limits
+Retries, timeouts and control flow	retries-timeouts-and-control-flow
+`runtime`	runtime
+`cl-weave-system`	cl-weave-system
+`requested-system`	requested-system
+`workspace-asd-files`	workspace-asd-files
+`output-target`	output-target
+`command-metadata`	command-metadata
+`parse-xml`	parse-xml
+`make-xml-parser`	make-xml-parser
+`next-xml-event`	next-xml-event
+`xml-parser-eof-p`	xml-parser-eof-p
+`map-xml-events`	map-xml-events
+`do-xml-events`	do-xml-events
+`xml-event`	xml-event
+`make-xml-event`	make-xml-event
+`xml-event-p`	xml-event-p
+`*default-xml-resource-limits*`	default-xml-resource-limits
+`make-xml-resource-limits`	make-xml-resource-limits
+`xml-resource-limits-p`	xml-resource-limits-p
+`xml-position`	xml-position
+`make-xml-position`	make-xml-position
+`xml-name`	xml-name
+`make-xml-name`	make-xml-name
+`xml-namespace-binding`	xml-namespace-binding
+`make-xml-namespace-binding`	make-xml-namespace-binding
+`xml-namespace-binding-p`	xml-namespace-binding-p
+`xml-document`	xml-document
+`make-xml-document`	make-xml-document
+`xml-element`	xml-element
+`make-xml-element`	make-xml-element
+`xml-attribute`	xml-attribute
+`make-xml-attribute`	make-xml-attribute
+`xml-text`	xml-text
+`make-xml-text`	make-xml-text
+`xml-comment`	xml-comment
+`make-xml-comment`	make-xml-comment
+`xml-processing-instruction`	xml-processing-instruction
+`make-xml-processing-instruction`	make-xml-processing-instruction
+`xml-doctype`	xml-doctype
+`make-xml-doctype`	make-xml-doctype
+`xml->string`	xml-string
+`xml->canonical-string`	xml-canonical-string
+`write-xml`	write-xml
+`write-xml-canonical`	write-xml-canonical
+`select-xml`	select-xml
+`xml-match`	xml-match
+`xml-match-p`	xml-match-p
+`edit-xml-set`	edit-xml-set
+`edit-xml-delete`	edit-xml-delete
+`edit-xml-append`	edit-xml-append
+`format-xml`	format-xml
+1. Scope and processing model	1-scope-and-processing-model
+2. XML and namespace conformance boundary	2-xml-and-namespace-conformance-boundary
+3. Security and resource limits	3-security-and-resource-limits
+4. Data model and conditions	4-data-model-and-conditions
+5. Dependencies and project structure	5-dependencies-and-project-structure
+Migration to 2.0.0	migration-to-200
+`select-xml`	select-xml
+2.0.0 target example	200-target-example
+`edit-xml-set`	edit-xml-set
+2.0.0 target example	200-target-example
+`edit-xml-delete`	edit-xml-delete
+2.0.0 target example	200-target-example
+`edit-xml-append`	edit-xml-append
+2.0.0 target example	200-target-example
+`format-xml`	format-xml
+2.0.0 target example	200-target-example
+Migration from v0.2.1 to v0.3.0	migration-from-v021-to-v030
+Condition types remain, but their data changed	condition-types-remain-but-their-data-changed
+Search, kill ring, and clipboard	search-kill-ring-and-clipboard
+Git status, staging, and diff	git-status-staging-and-diff
+Adding R1–R3 command-path E2E scenarios	adding-r1r3-command-path-e2e-scenarios
+R1: command entries	r1-command-entries
+R2: command prompts	r2-command-prompts
+R3: mutations	r3-mutations
+欠陥原因の調査	
+D1: 矢印、Home、End、Delete、PgDn	d1-homeenddeletepgdn
+原因	
+観測	
+修正候補と影響	
+D2: C-x C-uとM-x undo	d2-c-x-c-um-x-undo
+原因	
+観測	
+修正候補と影響	
+D3: 先頭行でのC-vとM-x scroll-up-command	d3-c-vm-x-scroll-up-command
+原因	
+観測	
+修正候補と影響	
+D13: 描画経路の行数比例コスト	d13
+原因	
+観測	
+修正候補と影響	
+端末リサイズ後の再描画	
+原因	
+観測	
+修正候補と影響	
+W1/W2 core分割とslice-state設計	w1w2-coreslice-state
+仕様11.2、11.6からの担当変更	112116
+1. core packageの境界	1-core-package
+2. slice-stateとhook契約	2-slice-statehook
+3. command登録API	3-commandapi
+4. slice別ASDF system	4-sliceasdf-system
+5. W2a〜W2dの移設順	5-w2aw2d
+6. W3のpathとexport境界	6-w3pathexport
+W3 laneの依存DAG	w3-lanedag
+指摘事項の解決状況	
+付録 調査根拠表	
+1. core分割と循環の現状	1-core
+2. editor-stateとslice-stateの現状	2-editor-stateslice-state
+3. コマンドカタログの現状	3
+4. スライスごとのASDFと依存検査	4-asdf
+5. W2移設と逐次作業の現状	5-w2
+6. W3レーンの現行分担	6-w3
+読む順	
+守ること（全タスク共通）	
+検証コマンド	
+Claude Code への依頼文	claude-code
+依頼文の型	
+タスクごとの開始条件と置き場所	
+依頼するときに添えること	
+v0.2「日常使い版」の合格基準と作業計画	v02
+定義	
+合格基準（v0.1.0 時点の判定）	v010
+1日のシナリオ（受け入れ用の通し E2E）	1-e2e
+タスクと順番	
+v0.2 の合格ゲート	v02
+決定と未決事項	
+決定済み（v0.2 実行計画書）	v02
+未決事項（作者が決める）	
+v0.3〜v0.5 の提案（設計メモ・未着手）	v03v05
+v0.3 見える・迷わない	v03
+v0.4 道具をそろえる	v04
+v0.5 Rich モード	v05-rich
+WP0 手動チェック5行	wp0-5
+目的	
+手順	
+実装者（Claude Code）がすること	claude-code
+補足（キャンバスより）	
+WP1 退避からの復元	wp1
+現状（根拠）	
+仕様	
+1. 退避のメタ（lifecycle）	1-lifecycle
+2. ファイルを開いた後のフック	2
+3. 開いたときに知らせる	3
+4. ロック	4
+5. コマンド	5
+6. 退避と一時ファイルの削除	6
+7. 起動時の知らせ	7
+9. キットの固定先	9
+性能	
+受け入れ導線（先に書く）	
+テスト	
+非目標	
+WP2 評価の中断	wp2
+現状（根拠）	
+仕様（D1）	d1
+性能	
+既知の制約	
+受け入れ導線（先に書く）	
+非目標	
+WP3 file-tree のスクロール	wp3-file-tree
+現状（根拠）	
+仕様	
+性能	
+受け入れ導線（先に書く）	
+テスト	
+WP4 C-x C-b（list-buffers）と C-x s（save-some-buffers）	wp4-c-x-c-blist-buffers-c-x-ssave-some-buffers
+現状（根拠）	
+WP4a buffer-menu と確認つき保存	wp4a-buffer-menu
+list-buffers（`C-x C-b`）	list-buffersc-x-c-b
+確認つき保存（files）	files
+参照表	
+性能	
+受け入れ導線（先に書く）	
+save-some-buffers（`C-x s`）	save-some-buffersc-x-s
+参照表	
+受け入れ導線（先に書く）	
+非目標	
+WP5 Emacs 基本編集（WP5a 基本編集5種、WP5b M-z）	wp5-emacs-wp5a-5wp5b-m-z
+現状	
+共通の規則	
+WP5a 基本編集5種	wp5a-5
+仕様	
+性能	
+受け入れ導線（先に書く）	
+テスト	
+仕様	
+受け入れ導線（先に書く）	
+テスト	
+WP6 CL の複数行ハイライト	wp6-cl
+現状（根拠）	
+仕様	
+性能	
+受け入れ導線（先に書く）	
+テスト	
+WP7 LSP サーバ要求への応答	wp7-lsp
+現状（根拠）	
+仕様	
+1. 要求の判別	1
+2. 応答の表	2
+3. 広告をそろえる	3
+4. 未知の要求の記録	4
+5. サーバから届いた文字列	5
+テストの期待値	
+受け入れ導線（先に書く）	
+非目標	
+1. 判断基準	1
+2. 現在の機能要件	2
+FR-000: multiple-cursors の撤去	fr-000-multiple-cursors
+FR-001: 全角文字を含む行のカーソル位置	fr-001
+FR-002: 横スクロール	fr-002
+FR-003: 行折り返し	fr-003
+FR-004: 表示方式の切り替え	fr-004
+FR-005: major-mode	fr-005-major-mode
+FR-006: インクリメンタルサーチ	fr-006
+FR-007: S 式移動と対応括弧	fr-007-s
+FR-008: 構造編集	fr-008
+FR-009: SWANK 接続	fr-009-swank
+FR-010: LSP 補完と定義ジャンプ	fr-010-lsp
+3. 実機検証で記録した配線切れ	3
+4. 非機能上の判断	4
+5. 今後の境界	5
+1. 目的	1
+2. 現状	2
+2.1 実機で観測した欠陥	21
+2.2 実機で問題がなかったもの	22
+2.3 アーキテクチャ（静的）	23
+2.4 検証の現状	24
+3. 決定事項	3
+4. アーキテクチャ方針	4
+4.1 層と依存の向き	41
+4.2 スライス構成	42
+4.3 slice-stateとフック	43-slice-state
+4.4 コマンドとキーの登録	44
+5. 機能要件	5
+5.1 FR-A アーキテクチャ	51-fr-a
+5.2 FR-E `$EDITOR`契約	52-fr-e-editor
+5.3 FR-K キーと入力	53-fr-k
+5.4 FR-B 編集の正しさ	54-fr-b
+5.5 FR-F ファイルとデータの安全	55-fr-f
+5.6 FR-D 表示	56-fr-d
+5.7 FR-S 検索とナビゲーション	57-fr-s
+5.8 FR-M ミニバッファ、補完、ヘルプ	58-fr-m
+5.9 FR-G 言語サポート	59-fr-g
+5.10 FR-C クリップボード、ペースト、マウス	510-fr-c
+5.11 FR-L LSP	511-fr-l-lsp
+5.12 FR-V 検証	512-fr-v
+6. 非機能要件	6
+7. 導線台帳	7
+7.1 導線の定義	71
+7.2 生成規則	72
+7.3 合格条件	73
+7.4 導線台帳とトレースの形式	74
+7.5 導線の担当	75
+8. 技術判断	8
+9. 制約	9
+10. 未解決事項	10
+11. タスク分解	11
+11.1 進め方	111
+11.2 共有ファイルの担当	112
+11.3 W0 基線と検証基盤	113-w0
+11.4 W1 循環の解消	114-w1
+11.5 W2 自己登録とスライスの分割	115-w2
+11.6 W3 並列レーン	116-w3
+11.7 W4 統合	117-w4
+11.8 実装時に前提にしてはいけないこと	118
+付録A 機能の棚卸し（静的）	a
+A.1 状態の一覧	a1
+A.2 キーの割り当て	a2
+A.3 major mode	a3-major-mode
+付録B `$EDITOR`の実機プローブ	b-editor
+付録C 導線網羅の監査	c
+C.1 E2Eシナリオのassertionの強さ	c1-e2eassertion
+C.2 一度も押されていないキー	c2
+C.3 横断的な次元	c3
+C.4 in-processテストの品質	c4-in-process
+付録D DDDとpackage by featureの監査	d-dddpackage-by-feature
+D.1 循環	d1
+D.2 層の違反	d2
+D.3 状態の共有	d3
+D.4 集約と不変条件	d4
+D.5 コマンドカタログ	d5
+D.6 機械的な強制	d6
+検証台帳	
+1. 基線（P0）	1-p0
+1.1 in-process スイート（sandbox 外）	11-in-process-sandbox
+1.2 `nix flake check`	12-nix-flake-check
+1.3 PTY E2E（P2 基線）	13-pty-e2ep2
+1.4 slop grep	14-slop-grep
+1.5 Part 2 着手前の再測定	15-part-2
+1.6 Part 2 完了時の再測定	16-part-2
+2. 処置台帳（P3 以降）	2-p3
+3. 過去の進捗	3
+4. Development verification and open criteria	4-development-verification-and-open-criteria
+5. W0-1 仕様書コミット後の基線	5-w0-1
+ビルドと自動テスト	
+D1〜D17の実機観測	d1d17
+`docs/src/notes/requirements-modern-editor.md` の2.2にある維持項目	docssrcnotesrequirements-modern-editormd-22
+W0-2: PTY E2E harness	w0-2-pty-e2e-harness
+v0.1.0 manual acceptance status	v010-manual-acceptance-status
+検証計画: 端末操作、外部プロセス、手動確認	
+1. 要約と現状	1
+1.1 確認済みの事実	11
+1.2 検証の三層	12
+2. 要件	2
+2.1 機能要件	21
+2.2 非機能要件	22
+2.3 技術判断	23
+2.4 制約	24
+2.5 テスト要件（受け入れ判定に使う観測）	25
+3. タスク分解	3
+4. 前提にしてはいけないこと	4
+W2c 移設計画	w2c
+目的と前提	
+1. 移設表	1
+1.1 `src/`と`t/`の全Lispファイル	11-srctlisp
+1.2 `packages/` 配下にすでにあるproduction source	12-packages-production-source
+2. ASDFの所有権と依存	2-asdf
+2.1 production systemの直接依存	21-production-system
+2.2 test systemの依存と共有support	22-test-systemsupport
+3. 依存DAGと循環の解消	3-dag
+3.1 W2c移設バッチ	31-w2c
+4. 並列分割と競合の扱い	4
+5. W3 laneの開始条件	5-w3-lane
+5.1 W2dとW3の重ね方	51-w2dw3
+6. commit gateとbatch gate	6-commit-gatebatch-gate
+7. 要件と設計との差分と未確定点	7
+要件・設計との差分	
+8. source inventoryとASDF所有権の再現	8-source-inventoryasdf
+`with-prompts`	with-prompts
+`command-spec`	command-spec
+`define-command-specs`, `define-command-spec-catalog`	define-command-specs-define-command-spec-catalog
+`command-completion-candidates`	command-completion-candidates
+`find-extended-command-spec`	find-extended-command-spec
+`defkeys-chord`, `defkeys-key-sequence`	defkeys-chord-defkeys-key-sequence
+`install-default-keybindings`	install-default-keybindings
+`register-command-spec`	register-command-spec
+`invoke-command`	invoke-command
+`command-specs`, `find-command-spec`	command-specs-find-command-spec
+`make-buffer`	make-buffer
+`buffer-p`	buffer-p
+`buffer-name`	buffer-name
+`buffer-path`	buffer-path
+`buffer-major-mode`	buffer-major-mode
+`buffer-set-major-mode`	buffer-set-major-mode
+`buffer-truncate-lines`	buffer-truncate-lines
+`buffer-set-truncate-lines`	buffer-set-truncate-lines
+`buffer-text`	buffer-text
+`buffer-line-count`	buffer-line-count
+`buffer-line`	buffer-line
+`buffer-point-line`	buffer-point-line
+`buffer-point-column`	buffer-point-column
+`buffer-set-point`	buffer-set-point
+`buffer-mark`	buffer-mark
+`buffer-set-mark`	buffer-set-mark
+`buffer-insert-string`	buffer-insert-string
+`buffer-delete-char`	buffer-delete-char
+`buffer-delete-region`	buffer-delete-region
+`buffer-region-string`	buffer-region-string
+`buffer-modified-p`	buffer-modified-p
+`buffer-read-only-p`	buffer-read-only-p
+`buffer-set-read-only`	buffer-set-read-only
+`buffer-mark-saved`	buffer-mark-saved
+`buffer-mark-modified`	buffer-mark-modified
+`buffer-offset`	buffer-offset
+`buffer-position-line`	buffer-position-line
+`buffer-position-column`	buffer-position-column
+`make-buffer-span`	make-buffer-span
+`buffer-span-start`	buffer-span-start
+`buffer-span-end`	buffer-span-end
+`buffer-point-offset`	buffer-point-offset
+`buffer-offset-position`	buffer-offset-position
+`buffer-undo`	buffer-undo
+`buffer-redo`	buffer-redo
+`buffer-record-undo-boundary`	buffer-record-undo-boundary
+`buffer-load`	buffer-load
+`buffer-save`	buffer-save
+`make-loom-renderer`	make-loom-renderer
+`loom-renderer-width`	loom-renderer-width
+`loom-renderer-height`	loom-renderer-height
+`loom-renderer-string-width`	loom-renderer-string-width
+`loom-renderer-truncate-string`	loom-renderer-truncate-string
+`loom-renderer-clip-index`	loom-renderer-clip-index
+`loom-renderer-wrap-segments`	loom-renderer-wrap-segments
+`loom-renderer-segment-cells`	loom-renderer-segment-cells
+`loom-renderer-segment-column`	loom-renderer-segment-column
+`loom-renderer-write-string`	loom-renderer-write-string
+`loom-renderer-draw-horizontal-line`	loom-renderer-draw-horizontal-line
+`loom-renderer-draw-vertical-line`	loom-renderer-draw-vertical-line
+`loom-renderer-clear`	loom-renderer-clear
+`loom-renderer-draw-buffer`	loom-renderer-draw-buffer
+`loom-renderer-present`	loom-renderer-present
+`loom-renderer-resize`	loom-renderer-resize
+`make-keymap`	make-keymap
+`keymap-define-key`	keymap-define-key
+`keymap-lookup`	keymap-lookup
+`make-keymap-state`	make-keymap-state
+`keymap-state-sequence`	keymap-state-sequence
+`keymap-state-dispatch`	keymap-state-dispatch
+`make-minibuffer`	make-minibuffer
+`minibuffer-active-p`	minibuffer-active-p
+`minibuffer-prompt-string`	minibuffer-prompt-string
+`minibuffer-input-string`	minibuffer-input-string
+`minibuffer-activate`	minibuffer-activate
+`minibuffer-set-prompt`	minibuffer-set-prompt
+`minibuffer-complete`	minibuffer-complete
+`minibuffer-handle-key`	minibuffer-handle-key
+`minibuffer-message`	minibuffer-message
+`minibuffer-message-string`	minibuffer-message-string
+`minibuffer-history-entries`	minibuffer-history-entries
+`minibuffer-set-history-entries`	minibuffer-set-history-entries
+`make-window-tree`	make-window-tree
+`window-tree-windows`	window-tree-windows
+`window-tree-selected-window`	window-tree-selected-window
+`window-tree-layout`	window-tree-layout
+`make-window-tree-from-layout`	make-window-tree-from-layout
+`window-tree-selected-index`	window-tree-selected-index
+`window-tree-select-index`	window-tree-select-index
+`window-tree-width`	window-tree-width
+`window-tree-height`	window-tree-height
+`window-split`	window-split
+`window-select-next`	window-select-next
+`window-delete`	window-delete
+`window-delete-other-windows`	window-delete-other-windows
+`window-buffer`	window-buffer
+`window-set-buffer`	window-set-buffer
+`window-x`	window-x
+`window-y`	window-y
+`window-width`	window-width
+`window-height`	window-height
+`window-scroll-line`	window-scroll-line
+`window-scroll-column`	window-scroll-column
+`window-scroll-sub-row`	window-scroll-sub-row
+`window-tree-resize`	window-tree-resize
+`split-window-below`	split-window-below
+`split-window-right`	split-window-right
+`other-window`	other-window
+`delete-window`	delete-window
+`delete-other-windows`	delete-other-windows
+`make-file-tree`	make-file-tree
+`file-tree-child-lister`	file-tree-child-lister
+`file-tree-install-child-lister`	file-tree-install-child-lister
+`file-tree-prefetch-paths`	file-tree-prefetch-paths
+`file-tree-visible-p`	file-tree-visible-p
+`file-tree-toggle`	file-tree-toggle
+`file-tree-entries`	file-tree-entries
+`file-tree-entry-kind`	file-tree-entry-kind
+`file-tree-selected-path`	file-tree-selected-path
+`file-tree-move-selection`	file-tree-move-selection
+`file-tree-toggle-expand`	file-tree-toggle-expand
+`file-tree-create-file`	file-tree-create-file
+`file-tree-create-directory`	file-tree-create-directory
+`file-tree-rename`	file-tree-rename
+`file-tree-delete`	file-tree-delete
+`loom-fs-list-directory`	loom-fs-list-directory
+`toggle-file-tree`	toggle-file-tree
+`file-tree-select-next`	file-tree-select-next
+`file-tree-select-previous`	file-tree-select-previous
+`file-tree-open-selected`	file-tree-open-selected
+`file-tree-create-file-command`	file-tree-create-file-command
+`file-tree-create-directory-command`	file-tree-create-directory-command
+`file-tree-rename-command`	file-tree-rename-command
+`file-tree-delete-command`	file-tree-delete-command
+`auto-save-path`	auto-save-path
+`auto-save-eligible-p`	auto-save-eligible-p
+`write-auto-save-file`	write-auto-save-file
+`auto-save-buffer-to-file`	auto-save-buffer-to-file
+`auto-save-mode`, `toggle-auto-save`	auto-save-mode-toggle-auto-save
+`delete-auto-save-file`	delete-auto-save-file
+`auto-save-current-buffer`, `maybe-auto-save`	auto-save-current-buffer-maybe-auto-save
+`make-editor-session`, `register-slice-state`	make-editor-session-register-slice-state
+`editor-session-slice`, `editor-session-slice-names`	editor-session-slice-editor-session-slice-names
+`*editor-state*`	editor-state
+`editor-state`	editor-state
+`make-editor-state`	make-editor-state
+`editor-state-session`	editor-state-session
+`editor-state-window-tree`	editor-state-window-tree
+`editor-state-workspaces`	editor-state-workspaces
+`editor-state-minibuffer`	editor-state-minibuffer
+`editor-state-keymap`	editor-state-keymap
+`editor-state-file-tree`	editor-state-file-tree
+`editor-state-concurrent-runtime`	editor-state-concurrent-runtime
+`editor-state-renderer`	editor-state-renderer
+`register-session-hook`, `run-session-hooks`	register-session-hook-run-session-hooks
+`editor-state-terminal-sessions`	editor-state-terminal-sessions
+`editor-state-kill-ring`	editor-state-kill-ring
+`editor-state-recent-files`	editor-state-recent-files
+`editor-state-bookmarks`	editor-state-bookmarks
+`editor-path-string`	editor-path-string
+`remember-recent-file`	remember-recent-file
+`editor-state-lsp-session`	editor-state-lsp-session
+`editor-state-registers`	editor-state-registers
+`editor-state-keyboard-macro`	editor-state-keyboard-macro
+`editor-state-isearch`	editor-state-isearch
+`editor-state-prefix-argument`	editor-state-prefix-argument
+`self-insert-command`	self-insert-command
+`*current-prefix-argument*`	current-prefix-argument
+`prefix-argument-for-editor`	prefix-argument-for-editor
+`prefix-argument-action`	prefix-argument-action
+`apply-prefix-argument-action`	apply-prefix-argument-action
+`prefix-argument-value-for-editor`	prefix-argument-value-for-editor
+`consume-prefix-argument-for-editor`	consume-prefix-argument-for-editor
+`record-undo-boundary-for-command`	record-undo-boundary-for-command
+`prefix-argument`	prefix-argument
+`make-prefix-argument`	make-prefix-argument
+`prefix-argument-active-p`	prefix-argument-active-p
+`prefix-argument-explicit-p`	prefix-argument-explicit-p
+`prefix-argument-value`	prefix-argument-value
+`prefix-argument-universal`	prefix-argument-universal
+`prefix-argument-digit`	prefix-argument-digit
+`prefix-argument-negative`	prefix-argument-negative
+`prefix-argument-consume`	prefix-argument-consume
+`prefix-argument-reset`	prefix-argument-reset
+`make-loom-concurrent-runtime`	make-loom-concurrent-runtime
+`loom-concurrent-runtime-directory-entries`	loom-concurrent-runtime-directory-entries
+`loom-concurrent-runtime-directory-error`	loom-concurrent-runtime-directory-error
+`loom-concurrent-runtime-prime-directory`	loom-concurrent-runtime-prime-directory
+`loom-concurrent-runtime-invalidate-directory`	loom-concurrent-runtime-invalidate-directory
+`loom-concurrent-runtime-invalidate-path`	loom-concurrent-runtime-invalidate-path
+`loom-concurrent-runtime-prefetch`	loom-concurrent-runtime-prefetch
+`loom-concurrent-runtime-drain`	loom-concurrent-runtime-drain
+`loom-concurrent-runtime-shutdown`	loom-concurrent-runtime-shutdown
+`main`	main
+`major-mode-known-p`	major-mode-known-p
+`major-mode-from-name`	major-mode-from-name
+`major-mode-name`	major-mode-name
+`major-mode-comment-prefix`	major-mode-comment-prefix
+`major-mode-indentation-width`	major-mode-indentation-width
+`major-mode-language-id`	major-mode-language-id
+`major-mode-keywords`	major-mode-keywords
+`major-mode-truncate-lines-p`	major-mode-truncate-lines-p
+`buffer-truncate-lines-p`	buffer-truncate-lines-p
+`major-mode-parent`	major-mode-parent
+`major-mode-keybindings`	major-mode-keybindings
+`major-mode-definition`	major-mode-definition
+`major-mode-names`	major-mode-names
+`major-mode-for-path`	major-mode-for-path
+`register-major-mode`	register-major-mode
+`unregister-major-mode`	unregister-major-mode
+`major-mode-keymap`	major-mode-keymap
+`current-major-mode`	current-major-mode
+`set-major-mode`	set-major-mode
+`toggle-truncate-lines`	toggle-truncate-lines
+`indent-for-tab-command`	indent-for-tab-command
+`comment-line`	comment-line
+`syntax-highlight-line`	syntax-highlight-line
+`syntax-highlight-line-for-mode`	syntax-highlight-line-for-mode
+`syntax-draw-highlighted-line`	syntax-draw-highlighted-line
+`syntax-draw-buffer`	syntax-draw-buffer
+`project-marker-names`	project-marker-names
+`project-ignored-directory-names`	project-ignored-directory-names
+`project-marker-name-p`	project-marker-name-p
+`project-directory-path`	project-directory-path
+`project-parent-directory`	project-parent-directory
+`project-root-for-path`	project-root-for-path
+`project-relative-path`	project-relative-path
+`project-search-lines`	project-search-lines
+`project-find-root`	project-find-root
+`project-list-files`	project-list-files
+`project-search-files`	project-search-files
+`project-find-file`	project-find-file
+`project-search`	project-search
+`project-root`	project-root
+`buffer-search-forward`	buffer-search-forward
+`buffer-search-backward`	buffer-search-backward
+`buffer-search-spans`	buffer-search-spans
+`make-isearch-session`	make-isearch-session
+`isearch-apply-pattern`	isearch-apply-pattern
+`isearch-repeat`	isearch-repeat
+`isearch-session-match` / `isearch-session-matches`	isearch-session-match-isearch-session-matches
+`isearch-session-buffer` / `isearch-session-origin-offset` / `isearch-session-direction` / `isearch-session-pattern` / `isearch-session-failed-p`	isearch-session-buffer-isearch-session-origin-offset-isearch-session-direction-isearch-session-pattern-isearch-session-failed-p
+`replace-string`	replace-string
+`isearch-forward`	isearch-forward
+`isearch-backward`	isearch-backward
+`search-forward`	search-forward
+`search-backward`	search-backward
+`evaluation-result`	evaluation-result
+`make-evaluation-result`	make-evaluation-result
+`evaluation-result-p`	evaluation-result-p
+`evaluation-result-form-count`	evaluation-result-form-count
+`evaluation-result-value-lines`	evaluation-result-value-lines
+`evaluation-result-output`	evaluation-result-output
+`evaluation-result-error-output`	evaluation-result-error-output
+`evaluation-result-error-message`	evaluation-result-error-message
+`evaluation-result-success-p`	evaluation-result-success-p
+`evaluation-result-text`	evaluation-result-text
+`evaluate-lisp-source`	evaluate-lisp-source
+`eval-expression`	eval-expression
+`eval-buffer`	eval-buffer
+`shell-command-result`	shell-command-result
+`shell-command-result-p`	shell-command-result-p
+`make-shell-command-result`	make-shell-command-result
+`shell-command-result-command`, `shell-command-result-directory`	shell-command-result-command-shell-command-result-directory
+`shell-command-result-output`, `shell-command-result-error-output`	shell-command-result-output-shell-command-result-error-output
+`shell-command-result-exit-code`	shell-command-result-exit-code
+`shell-command-result-success-p`	shell-command-result-success-p
+`shell-command-result-text`	shell-command-result-text
+`run-shell-command`	run-shell-command
+`*shell-command-timeout-seconds*`	shell-command-timeout-seconds
+`pipe-command`	pipe-command
+`format-buffer-with-command`	format-buffer-with-command
+`format-current-buffer`	format-current-buffer
+`set-format-command`	set-format-command
+`format-on-save-mode`	format-on-save-mode
+`format-before-save`	format-before-save
+`set-format-command-command`	set-format-command-command
+`*git-command-timeout-seconds*`	git-command-timeout-seconds
+`run-git-status`	run-git-status
+`git-status`	git-status
+`run-git-diff`	run-git-diff
+`git-diff`, `git-diff-staged`	git-diff-git-diff-staged
+`run-git-stage`, `run-git-unstage`	run-git-stage-run-git-unstage
+`git-stage-file`, `git-unstage-file`	git-stage-file-git-unstage-file
+`terminal-session`	terminal-session
+`terminal-session-p`	terminal-session-p
+`terminal-session-output`	terminal-session-output
+`terminal-session-feed-output`	terminal-session-feed-output
+`terminal-session-for-buffer`	terminal-session-for-buffer
+`terminal-screen-p`	terminal-screen-p
+`poll-terminal-sessions`, `resize-terminal-sessions`	poll-terminal-sessions-resize-terminal-sessions
+`terminal-input-event-p`, `terminal-handle-key-event`	terminal-input-event-p-terminal-handle-key-event
+`terminal`, `terminal-stop`	terminal-terminal-stop
+`keyboard-macro-event`	keyboard-macro-event
+`keyboard-macro-event-p`	keyboard-macro-event-p
+`make-keyboard-macro-event`	make-keyboard-macro-event
+`keyboard-macro-event-kind`	keyboard-macro-event-kind
+`keyboard-macro-event-value`	keyboard-macro-event-value
+`keyboard-macro`	keyboard-macro
+`keyboard-macro-p`	keyboard-macro-p
+`make-keyboard-macro`	make-keyboard-macro
+`keyboard-macro-events`	keyboard-macro-events
+`keyboard-macro-recording-p`	keyboard-macro-recording-p
+`keyboard-macro-replaying-p`	keyboard-macro-replaying-p
+`keyboard-macro-start-recording`	keyboard-macro-start-recording
+`keyboard-macro-stop-recording`	keyboard-macro-stop-recording
+`keyboard-macro-drop`	keyboard-macro-drop
+`keyboard-macro-record-event`	keyboard-macro-record-event
+`keyboard-macro-remove-last-event`	keyboard-macro-remove-last-event
+`keyboard-macro-begin-replay`	keyboard-macro-begin-replay
+`keyboard-macro-end-replay`	keyboard-macro-end-replay
+`start-kbd-macro`	start-kbd-macro
+`end-kbd-macro`	end-kbd-macro
+`call-last-kbd-macro`	call-last-kbd-macro
+`register-value`	register-value
+`register-value-p`	register-value-p
+`register-value-kind`	register-value-kind
+`register-value-value`	register-value-value
+`register-bank`	register-bank
+`register-bank-p`	register-bank-p
+`make-register-bank`	make-register-bank
+`register-bank-put-text`	register-bank-put-text
+`register-bank-text`	register-bank-text
+`register-bank-put-position`	register-bank-put-position
+`register-bank-position`	register-bank-position
+`copy-to-register`	copy-to-register
+`insert-register`	insert-register
+`point-to-register`	point-to-register
+`jump-to-register`	jump-to-register
+`workspace`	workspace
+`workspace-p`	workspace-p
+`make-workspace`	make-workspace
+`workspace-name`	workspace-name
+`workspace-window-tree`	workspace-window-tree
+`workspace-manager`	workspace-manager
+`workspace-manager-p`	workspace-manager-p
+`make-workspace-manager`	make-workspace-manager
+`make-workspace-manager-from-workspaces`	make-workspace-manager-from-workspaces
+`workspace-manager-workspaces`	workspace-manager-workspaces
+`workspace-manager-current-index`	workspace-manager-current-index
+`workspace-manager-current`	workspace-manager-current
+`workspace-manager-current-name`	workspace-manager-current-name
+`workspace-manager-create`	workspace-manager-create
+`workspace-manager-switch-index`	workspace-manager-switch-index
+`workspace-manager-switch-name`	workspace-manager-switch-name
+`workspace-manager-next` / `workspace-manager-previous`	workspace-manager-next-workspace-manager-previous
+`workspace-manager-delete`	workspace-manager-delete
+`session-buffer-snapshot`	session-buffer-snapshot
+`make-session-buffer-snapshot`	make-session-buffer-snapshot
+`session-buffer-snapshot-name`	session-buffer-snapshot-name
+`session-buffer-snapshot-path`	session-buffer-snapshot-path
+`session-buffer-snapshot-text`	session-buffer-snapshot-text
+`session-buffer-snapshot-point-line`	session-buffer-snapshot-point-line
+`session-buffer-snapshot-point-column`	session-buffer-snapshot-point-column
+`session-buffer-snapshot-mark-line`	session-buffer-snapshot-mark-line
+`session-buffer-snapshot-mark-column`	session-buffer-snapshot-mark-column
+`session-buffer-snapshot-modified-p`	session-buffer-snapshot-modified-p
+`session-bookmark-snapshot`	session-bookmark-snapshot
+`make-session-bookmark-snapshot`	make-session-bookmark-snapshot
+`session-workspace-snapshot`	session-workspace-snapshot
+`make-session-workspace-snapshot`	make-session-workspace-snapshot
+`session-workspace-snapshot-name`	session-workspace-snapshot-name
+`session-workspace-snapshot-layout`	session-workspace-snapshot-layout
+`session-workspace-snapshot-selected-window-index`	session-workspace-snapshot-selected-window-index
+`session-snapshot-recent-files`	session-snapshot-recent-files
+`session-snapshot-bookmarks`	session-snapshot-bookmarks
+`session-snapshot-command-history`	session-snapshot-command-history
+`session-snapshot`	session-snapshot
+`make-session-snapshot`	make-session-snapshot
+`session-snapshot-buffers`	session-snapshot-buffers
+`session-snapshot-workspaces`	session-snapshot-workspaces
+`session-snapshot-current-workspace-index`	session-snapshot-current-workspace-index
+`validate-session-snapshot`	validate-session-snapshot
+`session-store-read`	session-store-read
+`session-store-write`	session-store-write
+`save-session`	save-session
+`load-session`	load-session
+`define-command`	define-command
+`bind-key`	bind-key
+`load-user-init`	load-user-init
+`lsp-column-to-character`	lsp-column-to-character
+`lsp-character-to-column`	lsp-character-to-column
+`lsp-position`	lsp-position
+`make-lsp-position`	make-lsp-position
+`lsp-position-p`	lsp-position-p
+`lsp-position-line`	lsp-position-line
+`lsp-position-character`	lsp-position-character
+`lsp-range`	lsp-range
+`make-lsp-range`	make-lsp-range
+`lsp-range-p`	lsp-range-p
+`lsp-range-start`	lsp-range-start
+`lsp-range-end`	lsp-range-end
+`lsp-diagnostic`	lsp-diagnostic
+`make-lsp-diagnostic`	make-lsp-diagnostic
+`lsp-diagnostic-p`	lsp-diagnostic-p
+`lsp-diagnostic-range`	lsp-diagnostic-range
+`lsp-diagnostic-message`	lsp-diagnostic-message
+`lsp-diagnostic-severity`	lsp-diagnostic-severity
+`lsp-diagnostic-source`	lsp-diagnostic-source
+`lsp-diagnostic-code`	lsp-diagnostic-code
+`lsp-diagnostic-severity-name`	lsp-diagnostic-severity-name
+`lsp-document`	lsp-document
+`make-lsp-document`	make-lsp-document
+`lsp-document-p`	lsp-document-p
+`lsp-document-uri`	lsp-document-uri
+`lsp-document-language-id`	lsp-document-language-id
+`lsp-document-version`	lsp-document-version
+`lsp-document-text`	lsp-document-text
+`make-lsp-session`	make-lsp-session
+`lsp-session-p`	lsp-session-p
+`lsp-session-start`	lsp-session-start
+`lsp-session-drain`	lsp-session-drain
+`lsp-session-refresh`	lsp-session-refresh
+`lsp-session-sync-buffer`	lsp-session-sync-buffer
+`lsp-session-diagnostics`	lsp-session-diagnostics
+`lsp-session-stop`	lsp-session-stop
+`lsp-session-initialized-p`	lsp-session-initialized-p
+`lsp-session-last-error`	lsp-session-last-error
+`lsp-session-server-capabilities`	lsp-session-server-capabilities
+`lsp-session-capability`	lsp-session-capability
+`lsp-session-server-info`	lsp-session-server-info
+`lsp-path-uri`	lsp-path-uri
+`lsp-uri-path`	lsp-uri-path
+`lsp-discover-command`	lsp-discover-command
+`lsp-start`	lsp-start
+`lsp-stop`	lsp-stop
+`lsp-diagnostics`	lsp-diagnostics
+`lsp-request-completion`	lsp-request-completion
+`lsp-request-definition`	lsp-request-definition
+`lsp-request-hover`	lsp-request-hover
+`lsp-request-references`	lsp-request-references
+`lsp-request-rename`	lsp-request-rename
+`lsp-request-formatting`	lsp-request-formatting
+`lsp-completion-item`	lsp-completion-item
+`make-lsp-completion-item`	make-lsp-completion-item
+`lsp-completion-item-p`	lsp-completion-item-p
+`lsp-completion-item-text`	lsp-completion-item-text
+`lsp-location`	lsp-location
+`make-lsp-location`	make-lsp-location
+`lsp-location-p`	lsp-location-p
+`lsp-location-uri`, `lsp-location-range`	lsp-location-uri-lsp-location-range
+`lsp-completion-at-point`	lsp-completion-at-point
+`lsp-hover-at-point`	lsp-hover-at-point
+`lsp-find-references`	lsp-find-references
+`lsp-rename`	lsp-rename
+`lsp-format-buffer`	lsp-format-buffer
+`lsp-find-definition`	lsp-find-definition
+`lsp-pop-definition`	lsp-pop-definition
+決定	
+根拠	
+却下した代替案	
+Phase 1 レーンが前提にしてよいこと / してはいけないこと	phase-1
+Frames, calls, and exits	frames-calls-and-exits
+CLOS/MOP dispatch: runtime, domain model, and proposed caching	closmop-dispatch-runtime-domain-model-and-proposed-caching
+Lisp, GC, and OS boundary	lisp-gc-and-os-boundary
+Tests, benchmarks, and lanes	tests-benchmarks-and-lanes
+SBCL 2.6.10 source comparison	sbcl-2610-source-comparison
+Baseline on `6aa6639d`	baseline-on-6aa6639d
+Signaling, non-local exits, and restarts	signaling-non-local-exits-and-restarts
+決定	
+根拠	
+却下した代替案	
+検証対象	
+Typed adapters, multiple values, and type errors	typed-adapters-multiple-values-and-type-errors
+Compiler, image, and cache compatibility	compiler-image-and-cache-compatibility
+TLA+ model and runtime trace	tla-model-and-runtime-trace
+Current implementation at baseline `6aa6639d`	current-implementation-at-baseline-6aa6639d
+Locks, lookup, and storage retention	locks-lookup-and-storage-retention
+Collection, roots, and safepoints	collection-roots-and-safepoints
+Weak references, finalizers, movement, and Lisp API	weak-references-finalizers-movement-and-lisp-api
+Storage and identity (FR-I03)	storage-and-identity-fr-i03
+Variables, functions, and control flow	variables-functions-and-control-flow
+Values, buffers, and execution	values-buffers-and-execution
+契約の範囲	
+決定	
+物理呼び出し規約	
+metadata と object	metadata-object
+根拠	
+却下した代替案	
+Phase 1 レーンが前提にしてよいこと / してはいけないこと	phase-1
+JIT, diagnostics, and rejected designs	jit-diagnostics-and-rejected-designs
+決定	
+根拠	
+却下した代替案	
+Phase 1 レーンが前提にしてよいこと / してはいけないこと	phase-1
+決定	
+根拠	
+却下した代替案	
+Phase 1 レーンが前提にしてよいこと / してはいけないこと	phase-1
+Native tiering, deoptimization, and OSR	native-tiering-deoptimization-and-osr
+結果	
+試作 API と unsafe	api-unsafe
+契約文書への修正案	
+L1 の最初の落とし穴	l1
+検証	
+Language, compiler, and runtime requirements	language-compiler-and-runtime-requirements
+Recovery, contracts, and implementation	recovery-contracts-and-implementation
+Language, runtime, and compiler	language-runtime-and-compiler
+SBCL compatibility (FR-X)	sbcl-compatibility-fr-x
+nerima-lisp migration (FR-N)	nerima-lisp-migration-fr-n
+Compiler and runtime features (FR-M)	compiler-and-runtime-features-fr-m
+Product tooling (FR-TL)	product-tooling-fr-tl
+Features adopted from other implementations (FR-O)	features-adopted-from-other-implementations-fr-o
+Rust and design (FR-RS, FR-Q)	rust-and-design-fr-rs-fr-q
+Tests, performance, and security (FR-T, FR-P, FR-S)	tests-performance-and-security-fr-t-fr-p-fr-s
+Publication evidence (FR-V)	publication-evidence-fr-v
+`nix flake check` runtime	nix-flake-check-runtime
+M1: attach to first visible tree row	m1-attach-to-first-visible-tree-row
+M2: complete status pass	m2-complete-status-pass
+M3: key receive to changed frame send	m3-key-receive-to-changed-frame-send
+M4: picker frame construction	m4-picker-frame-construction
+M5: Git invocation with `:directory`	m5-git-invocation-with-directory
+Keys shared by `repolist` and `status`	keys-shared-by-repolist-and-status
+`repolist` only	repolist-only
+`status` only	status-only
+The `w` submenu	the-w-submenu
+The `:` command line	the-command-line
+The `C-q` prefix	the-c-q-prefix
+Scrollback (`C-q [`)	scrollback-c-q
+CI gates Linux; macOS is checked by hand	ci-gates-linux-macos-is-checked-by-hand
+Two timeout vocabularies, and which takes which	two-timeout-vocabularies-and-which-takes-which
+Color is a theme, not a pile of escape codes	color-is-a-theme-not-a-pile-of-escape-codes
+Completion is a knowledge base, not a table	completion-is-a-knowledge-base-not-a-table
+Layers, and what is allowed to do I/O	layers-and-what-is-allowed-to-do-io
+Convert JSON, TSV, and lines	convert-json-tsv-and-lines
+Historical release evidence (v0.6.4)	historical-release-evidence-v064
+Local verification for v0.6.5	local-verification-for-v065
+Historical capability matrix (v0.6.2)	historical-capability-matrix-v062
+Historical release evidence (v0.6.4)	historical-release-evidence-v064
+Domain-driven design (DDD) layers and coordination	domain-driven-design-ddd-layers-and-coordination
+[Difference acceptance tests](differences.md)	difference-acceptance-testsdifferencesmd
+Run without installing (Nix)	run-without-installing-nix
+Editors: `paredit lsp`	editors-paredit-lsp
+A resident analysis server: `paredit serve`	a-resident-analysis-server-paredit-serve
+Robustness: corpora and fuzzing	robustness-corpora-and-fuzzing
+Historical v1.3.0 planning snapshot	historical-v130-planning-snapshot
+0. 前版との差分 — 何が変わったか	0
+区分の連番対応表（旧字 → 新字）	
+A. 意味解析層の方言パリティ（12 件）	a-12
+深掘り: A5 — `inspect effects` の非 CL 対応	a5-inspect-effects-cl
+B. 残る structural edit / refactor 変換（20 件）	b-structural-edit-refactor-20
+深掘り: B5 — クローンクラスからの自動パラメータ化抽出	b5
+C. 新しい分析カテゴリ（22 件）	c-22
+深掘り: C4 — 未テスト関数のリスク順ランキング	c4
+D. エージェント体験の深化（11 件）	d-11
+深掘り: D2 — `--explain` フラグ	d2-explain
+E. lint ルール機構のさらなる拡張（11 件）	e-lint-11
+深掘り: E4 — `defrule` パターン言語と `--query` の統合	e4-defrule-query
+F. パフォーマンス・スケール（9 件）	f-9
+深掘り: F7 — クローン検出のインクリメンタル計算	f7
+G. このリポジトリ自身の開発体験（10 件）	g-10
+深掘り: G1 — 新規 `inspect` レポート追加のスキャフォールディング	g1-inspect
+H. 未着手の周辺領域（13 件）	h-13
+深掘り: H4 — `paredit history`	h4-paredit-history
+I. マクロ作成支援（9 件）	i-9
+深掘り: I1 — once-only/gensym 適用漏れの自動修正生成	i1-once-onlygensym
+J. format / 印字系のさらなる拡張（9 件）	j-format-9
+深掘り: J7 — カラム幅計算の全角文字監査（監査済み）	j7
+K. データ用途の S 式検証（7 件）	k-s-7
+深掘り: K4 — ツール自身の S 式設定ファイルの構文検証	k4-s
+L. 出力全体のアクセシビリティ（7 件）	l-7
+深掘り: L1 — `NO_COLOR` 一貫性の監査・契約テスト化	l1-no_color
+M. 実行時プロファイラ連携（6 件）	m-6
+深掘り: M1 — SBCL statistical profiler 出力の取り込み	m1-sbcl-statistical-profiler
+What `query replace` refuses	what-query-replace-refuses
+Layers, as names inside a slice	layers-as-names-inside-a-slice
+Domain: typed values, not primitives	domain-typed-values-not-primitives
+Lint rules: one trait, one registry line, forty packages	lint-rules-one-trait-one-registry-line-forty-packages
+Semantics: read-only tables beside the tree	semantics-read-only-tables-beside-the-tree
+Application: use cases behind source ports	application-use-cases-behind-source-ports
+Infrastructure: discovery adapters	infrastructure-discovery-adapters
+Presentation: adapters, rendering, exit codes	presentation-adapters-rendering-exit-codes
+`--cache-dir` effectiveness	-cache-dir-effectiveness
+Memory, and why it is not a benchmark	memory-and-why-it-is-not-a-benchmark
+`--all` edits, and what a match costs	-all-edits-and-what-a-match-costs
+`similarity` and the clone reports	similarity-and-the-clone-reports
+Why the base eight, and not 256-color or truecolor	why-the-base-eight-and-not-256-color-or-truecolor
+What `1.x` guarantees	what-1x-guarantees
+`.editorconfig`	editorconfig
+Inheriting between files: `extends`	inheriting-between-files-extends
+`argument.no-input` { #argument.no-input }	argumentno-input-argumentno-input
+`argument.target-required` { #argument.target-required }	argumenttarget-required-argumenttarget-required
+`argument.target-ambiguous` { #argument.target-ambiguous }	argumenttarget-ambiguous-argumenttarget-ambiguous
+`argument.write-requires-file` { #argument.write-requires-file }	argumentwrite-requires-file-argumentwrite-requires-file
+`argument.conflicting-inputs` { #argument.conflicting-inputs }	argumentconflicting-inputs-argumentconflicting-inputs
+`argument.invalid-glob` { #argument.invalid-glob }	argumentinvalid-glob-argumentinvalid-glob
+`argument.needs-repository` { #argument.needs-repository }	argumentneeds-repository-argumentneeds-repository
+`argument.no-inputs-produced` { #argument.no-inputs-produced }	argumentno-inputs-produced-argumentno-inputs-produced
+`argument.archive-destination` { #argument.archive-destination }	argumentarchive-destination-argumentarchive-destination
+`argument.flag-combination` { #argument.flag-combination }	argumentflag-combination-argumentflag-combination
+`argument.kill-ring-index` { #argument.kill-ring-index }	argumentkill-ring-index-argumentkill-ring-index
+`argument.unknown-name` { #argument.unknown-name }	argumentunknown-name-argumentunknown-name
+`selection.path-not-reachable` { #selection.path-not-reachable }	selectionpath-not-reachable-selectionpath-not-reachable
+`selection.path-invalid` { #selection.path-invalid }	selectionpath-invalid-selectionpath-invalid
+`selection.offset-not-found` { #selection.offset-not-found }	selectionoffset-not-found-selectionoffset-not-found
+`selection.stale` { #selection.stale }	selectionstale-selectionstale
+`selection.span-invalid` { #selection.span-invalid }	selectionspan-invalid-selectionspan-invalid
+`selection.no-match` { #selection.no-match }	selectionno-match-selectionno-match
+`selection.ambiguous` { #selection.ambiguous }	selectionambiguous-selectionambiguous
+`selection.pattern-invalid` { #selection.pattern-invalid }	selectionpattern-invalid-selectionpattern-invalid
+`selection.malformed` { #selection.malformed }	selectionmalformed-selectionmalformed
+`input.unparsable` { #input.unparsable }	inputunparsable-inputunparsable
+`input.not-utf8` { #input.not-utf8 }	inputnot-utf8-inputnot-utf8
+`input.shape-refused` { #input.shape-refused }	inputshape-refused-inputshape-refused
+`input.symbol-invalid` { #input.symbol-invalid }	inputsymbol-invalid-inputsymbol-invalid
+`input.dialect-unsupported` { #input.dialect-unsupported }	inputdialect-unsupported-inputdialect-unsupported
+`refusal.input-too-large` { #refusal.input-too-large }	refusalinput-too-large-refusalinput-too-large
+`refusal.write-target` { #refusal.write-target }	refusalwrite-target-refusalwrite-target
+`refusal.target-changed` { #refusal.target-changed }	refusaltarget-changed-refusaltarget-changed
+`refusal.rewrite-does-not-reparse` { #refusal.rewrite-does-not-reparse }	refusalrewrite-does-not-reparse-refusalrewrite-does-not-reparse
+`refusal.overlapping-spans` { #refusal.overlapping-spans }	refusaloverlapping-spans-refusaloverlapping-spans
+`refusal.span-out-of-bounds` { #refusal.span-out-of-bounds }	refusalspan-out-of-bounds-refusalspan-out-of-bounds
+`refusal.workspace` { #refusal.workspace }	refusalworkspace-refusalworkspace
+`refusal.dry-run` { #refusal.dry-run }	refusaldry-run-refusaldry-run
+`refusal.match-shifted` { #refusal.match-shifted }	refusalmatch-shifted-refusalmatch-shifted
+`refusal.encoding-write` { #refusal.encoding-write }	refusalencoding-write-refusalencoding-write
+`environment.workspace-limit` { #environment.workspace-limit }	environmentworkspace-limit-environmentworkspace-limit
+`environment.unavailable` { #environment.unavailable }	environmentunavailable-environmentunavailable
+`environment.rollback-failed` { #environment.rollback-failed }	environmentrollback-failed-environmentrollback-failed
+`environment.cleanup-after-commit` { #environment.cleanup-after-commit }	environmentcleanup-after-commit-environmentcleanup-after-commit
+`environment.timeout` { #environment.timeout }	environmenttimeout-environmenttimeout
+`gate.failed` { #gate.failed }	gatefailed-gatefailed
+`internal.unclassified` { #internal.unclassified }	internalunclassified-internalunclassified
+Tree paths: `--path`	tree-paths-path
+Byte offsets: `--at`	byte-offsets-at
+Editor coordinates: `--line-column`	editor-coordinates-line-column
+Definition names: `--name`	definition-names-name
+Patterns: `--query`	patterns-query
+Stable ids: `--id`	stable-ids-id
+Ranges: `--from` / `--to`	ranges-from-to
+One flag for all of it: `--select`	one-flag-for-all-of-it-select
+Relative moves: `--parent`, `--child`, `--sibling`	relative-moves-parent-child-sibling
+Acting on every match: `--all`	acting-on-every-match-all
+Seeing what a selector names: `inspect resolve`	seeing-what-a-selector-names-inspect-resolve
+Browsing interactively: `paredit tui`	browsing-interactively-paredit-tui
+Walking the roots (default)	walking-the-roots-default
+`--since <git-ref>`	-since-git-ref
+`--from-git`	-from-git
+`--from-manifest`	-from-manifest
+`--paths-from <FILE|->`	-paths-from-file-
+`--from-archive <ARCHIVE|-> --extract-to <DIR>`	-from-archive-archive-extract-to-dir
+Reusing a scan: `--cache-dir`	reusing-a-scan-cache-dir
+`inspect similarity` also caches the report	inspect-similarity-also-caches-the-report
