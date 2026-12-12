@@ -501,17 +501,17 @@
         "treefmt-nix": "treefmt-nix_16"
       },
       "locked": {
-        "lastModified": 1795403894,
-        "narHash": "sha256-z+bDrtaGWa03Lx42b4Cj7kt9ZrKjhs9Gtp9T4IiKbt4=",
+        "lastModified": 1797098242,
+        "narHash": "sha256-qt3JEJUaB7tkIA0iTR6LanDMPpevYZilFWcZhkevurc=",
         "owner": "nerima-lisp",
         "repo": "cl-org-kit",
-        "rev": "6767bf31b8a28cffc4ab3a172212f2ea89d67055",
+        "rev": "38cf7fe6889006b0ffc3fe9e81734babf4c82445",
         "type": "github"
       },
       "original": {
         "owner": "nerima-lisp",
         "repo": "cl-org-kit",
-        "rev": "6767bf31b8a28cffc4ab3a172212f2ea89d67055",
+        "rev": "38cf7fe6889006b0ffc3fe9e81734babf4c82445",
         "type": "github"
       }
     },

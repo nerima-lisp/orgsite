@@ -7,7 +7,7 @@
   :depends-on ("cl-org-kit" "cl-cli" "cl-json-kit" "cl-http-kit/network")
   :pathname "src"
   :serial t
-  :components ((:file "package") (:file "config") (:file "links") (:file "slug")
+  :components ((:file "package") (:file "model") (:file "config") (:file "links") (:file "slug")
                (:file "render") (:file "theme")
                (:module "highlight" :serial t :components ((:file "lisp") (:file "shell") (:file "nix")))
                (:file "search-index") (:file "seo") (:file "cli"))
