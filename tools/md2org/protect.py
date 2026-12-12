@@ -63,6 +63,10 @@ def protect(source):
             output.append(line)
             index += 1
             continue
+        if re.match(r'^[ \t]*:{3,}[ \t]+\{\.md2org-admonition\b', line):
+            output.append(line)
+            index += 1
+            continue
         if GRID.search(line):
             start = index
             index += 1

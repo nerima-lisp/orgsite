@@ -52,6 +52,15 @@ class AdmonitionTests(unittest.TestCase):
         self.assertIn("#+end_example", output)
         self.assertIn("admonition", findings)
 
+    def test_titles_with_other_syntax_are_not_protected(self):
+        for title in ('Costs $5 to $10', 'See [[x]] and ~a~', '==marked== ^x^'):
+            with self.subTest(title=title):
+                output, findings = self.convert('# Title\n\n!!! note "' + title + '"\n    Body\n')
+                self.assertIn('#+begin_note ' + title, output)
+                self.assertIn('#+end_note', output)
+                self.assertNotIn(':::', output)
+                self.assertEqual(findings, '')
+
     def test_admonition_in_list(self):
         output, findings = self.convert('# Title\n\n- item\n\n    !!! note "Nested"\n        Body\n')
         self.assertIn('#+begin_note Nested', output)
