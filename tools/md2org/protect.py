@@ -1,6 +1,6 @@
 import re
 
-from preprocess import FENCE, INLINE_CODE, ORG_TARGET
+from preprocess import FENCE, INLINE_CODE, ORG_INLINE, ORG_TARGET
 
 
 GRID = re.compile(r'<div\b[^>]*\bgrid\s+cards\b', re.I)
@@ -88,6 +88,10 @@ def protect(source):
             while index < len(lines) and (not lines[index].strip() or len(lines[index]) - len(lines[index].lstrip()) >= indent + 4):
                 index += 1
             output.append('\n' + ' ' * indent + token(example(lines[start:index])) + '\n\n')
+            continue
+        if ORG_INLINE.search(INLINE_CODE.sub('', line)):
+            output.append('\n' + token(example([line])) + '\n\n')
+            index += 1
             continue
         pieces = []
         position = 0

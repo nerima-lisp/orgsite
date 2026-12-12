@@ -11,6 +11,7 @@ ADMONITION = re.compile(r'^\s*(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+(?:inline|end))*
 EXPLICIT_ID = re.compile(r'\s*\{#([^}]+)\}\s*$')
 INLINE_CODE = re.compile(r'(`+)(.*?)(?<!`)\1(?!`)')
 ORG_TARGET = re.compile(r'<<<[^<>\n]+>>>|<<[^<>\n]+>>')
+ORG_INLINE = re.compile(r'\[\[[^\n]+?\]\]|@@[^\n]+?@@|\{\{\{[^\n]+?\}\}\}|~[^~\s]+~')
 
 
 def slug(text):
@@ -97,6 +98,8 @@ def preprocess(source):
             if not EXPLICIT_ID.search(title) and not slug(title):
                 findings.append((number, 'empty heading slug'))
         visible = INLINE_CODE.sub('', line)
+        if ORG_INLINE.search(visible):
+            findings.append((number, 'Org syntax'))
         if ORG_TARGET.search(visible):
             findings.append((number, 'Org target'))
             visible = ORG_TARGET.sub('', visible)
