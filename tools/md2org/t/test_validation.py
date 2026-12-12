@@ -20,13 +20,26 @@ class OutputValidationTests(unittest.TestCase):
                 (docs / 'a.md').write_text('# A\n')
                 (docs / 'b.md').write_text('# B\n')
                 ast = json.dumps({'blocks': []})
-                with patch.object(md2org, 'pandoc', side_effect=[ast, ast, '#+TITLE: A\n', invalid]):
+                def fake_pandoc(source, *args, **kwargs):
+                    if 'json' in args:
+                        return ast
+                    return invalid if '# B' in source else '#+TITLE: A\n'
+                with patch.object(md2org, 'pandoc', side_effect=fake_pandoc):
                     with self.assertRaisesRegex(ValueError, 'b.md'):
                         md2org.convert(root)
                 self.assertTrue((docs / 'a.md').exists())
                 self.assertTrue((docs / 'b.md').exists())
                 self.assertFalse((docs / 'a.org').exists())
                 self.assertFalse((docs / 'b.org').exists())
+
+    def test_unmatched_end_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'unmatched end_note'):
+            md2org.validate_output('a.md', '#+end_note\n', '')
+
+    def test_nested_markers_in_literal_blocks_are_ignored(self):
+        for kind in ('src', 'example'):
+            with self.subTest(kind=kind):
+                md2org.validate_output('a.md', f'#+begin_{kind}\n#+begin_note\n#+end_note\n#+end_{kind}\n', '')
 
     def test_pandoc_failure_identifies_file_and_stderr(self):
         with tempfile.TemporaryDirectory() as directory:
