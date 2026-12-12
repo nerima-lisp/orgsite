@@ -250,7 +250,7 @@
          (*build-errors* nil)
          (stage nil))
     (handler-case
-        (let ((site (build-site-model docs)))
+        (let ((site (build-site-model (setf docs (truename docs)))))
           (if *build-errors*
               (progn (dolist (error (nreverse *build-errors*)) (format stderr "~A~%" error)) 1)
               (progn

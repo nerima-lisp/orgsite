@@ -9,7 +9,7 @@
   (load (merge-pathnames "t/build/subscript-tests.lisp" root))
   (load (merge-pathnames "t/build/option-tests.lisp" root))
   (load (merge-pathnames "t/build/spacing-tests.lisp" root))
-  (load (merge-pathnames "t/build/config-utf8-tests.lisp" root))
+  (load (merge-pathnames "t/build/config-utf8-tests.lisp" root)) (load (merge-pathnames "t/build/docs-path-tests.lisp" root))
   (load (merge-pathnames "t/serve/tests.lisp" root))
   (load (merge-pathnames "t/serve/symlink.lisp" root))
   (load (merge-pathnames "t/serve/regressions.lisp" root))

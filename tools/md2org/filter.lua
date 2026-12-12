@@ -58,6 +58,12 @@ function Str(el)
   return parts
 end
 
+function Code(el)
+  if el.text:find("=", 1, true) and not el.text:find("~", 1, true) then
+    return pandoc.RawInline("org", "~" .. el.text .. "~")
+  end
+end
+
 function Image(el)
   local alt = pandoc.utils.stringify(el.caption)
   local title = el.title or ""
@@ -81,3 +87,8 @@ function Link(el)
     return el
   end
 end
+
+return {
+  {Header = Header},
+  {Div = Div, Str = Str, Image = Image, Link = Link, Code = Code}
+}
