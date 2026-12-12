@@ -10,7 +10,7 @@
   :components ((:file "package") (:file "model") (:file "config") (:file "links") (:file "slug")
                (:file "render") (:file "site") (:file "theme")
                (:module "highlight" :serial t :components ((:file "lisp") (:file "shell") (:file "nix")))
-               (:file "search-index") (:file "seo") (:file "cli"))
+               (:file "search-index") (:file "seo") (:file "serve") (:file "cli"))
   :build-operation "program-op"
   :build-pathname "orgsite"
   :entry-point "orgsite:main")

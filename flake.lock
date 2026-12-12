@@ -250,17 +250,17 @@
     "cl-http-kit": {
       "flake": false,
       "locked": {
-        "lastModified": 1794759316,
-        "narHash": "sha256-Brr/oN39cIFtDzKWKzEJZpZw8feGU4TjQ8JNG69qbjI=",
+        "lastModified": 1797092863,
+        "narHash": "sha256-C89V0Un47A6jMHlCU39AxhFrTAYsEoXJPLgi49B6n7I=",
         "owner": "nerima-lisp",
         "repo": "cl-http-kit",
-        "rev": "9646a9bdf95107b3f171e2615b3f51bc029d9839",
+        "rev": "1d5cb0da5a4fc8086064a8752adac8d7755c4285",
         "type": "github"
       },
       "original": {
         "owner": "nerima-lisp",
         "repo": "cl-http-kit",
-        "rev": "9646a9bdf95107b3f171e2615b3f51bc029d9839",
+        "rev": "1d5cb0da5a4fc8086064a8752adac8d7755c4285",
         "type": "github"
       }
     },

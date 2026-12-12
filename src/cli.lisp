@@ -1,7 +1,5 @@
 (in-package #:orgsite)
-(defun unimplemented (invocation)
-  (format (cl-cli:invocation-stderr invocation) "orgsite: command not implemented~%")
-  1)
+(defun serve-command (invocation) (serve-site (cl-cli:positional-value invocation :docs-dir) (cl-cli:option-value invocation :port) (cl-cli:invocation-stderr invocation)))
 (defun build-command (invocation)
   (build-site (cl-cli:positional-value invocation :docs-dir)
               (cl-cli:positional-value invocation :out-dir)
@@ -14,7 +12,7 @@
    :commands (list (cl-cli:make-command :name "build" :handler #'build-command
                     :positionals (list (cl-cli:make-positional :key :docs-dir :required-p t)
                                        (cl-cli:make-positional :key :out-dir :required-p t)))
-                   (cl-cli:make-command :name "serve" :handler #'unimplemented
+                   (cl-cli:make-command :name "serve" :handler #'serve-command
                     :positionals (list (cl-cli:make-positional :key :docs-dir :required-p t))
                     :options (list (cl-cli:make-option :name "port" :kind :value :type :integer :default 8000))))))
 (defun main ()

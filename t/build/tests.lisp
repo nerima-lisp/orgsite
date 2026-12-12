@@ -79,11 +79,6 @@
   (sort (mapcar (lambda (path) (enough-namestring path root)) (orgsite::recursive-files root)) (function string<)))
 
 (cl-weave:describe "orgsite build"
-  (cl-weave:it "retains the serve placeholder"
-    (let ((errors (make-string-output-stream)))
-      (cl-weave:expect (cl-cli:run-app (orgsite::app) :argv (list "orgsite" "serve" "docs") :stderr errors) :to-be 1)
-      (cl-weave:expect (search "not implemented" (get-output-stream-string errors)) :to-be-truthy)))
-
   (cl-weave:it "builds pages with relative heading links and unique ids"
     (fixture
      (lambda (root docs out)

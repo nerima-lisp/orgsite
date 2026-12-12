@@ -7,7 +7,7 @@
     cl-nix-forge.inputs.nixpkgs.follows = "nixpkgs";
     cl-org-kit.url = "github:nerima-lisp/cl-org-kit/987df71917074c659775bda0d24b8ab6ded6f811";
     cl-org-kit.inputs.nixpkgs.follows = "nixpkgs";
-    cl-http-kit.url = "github:nerima-lisp/cl-http-kit/9646a9bdf95107b3f171e2615b3f51bc029d9839";
+    cl-http-kit.url = "github:nerima-lisp/cl-http-kit/1d5cb0da5a4fc8086064a8752adac8d7755c4285";
     cl-http-kit.flake = false;
     cl-http-message-kit.url = "github:nerima-lisp/cl-http-message-kit/v2.0.1";
     cl-http-message-kit.flake = false;
