@@ -44,6 +44,9 @@ def preprocess(source, with_origins=False):
         def append(self, text):
             super().append((text, number))
 
+        def synthetic(self, text):
+            super().append((text, None))
+
     output = Output()
     findings = []
     fence = None
@@ -57,8 +60,8 @@ def preprocess(source, with_origins=False):
     def close():
         _, indent, marker = stack.pop()
         if output and not output[-1][0].endswith(('\n', '\r')):
-            output.append('\n')
-        output.append(' ' * indent + marker + '\n')
+            output.synthetic('\n')
+        output.synthetic(' ' * indent + marker + '\n')
 
     lines = source.splitlines(keepends=True)
     for number, original in enumerate(lines, 1):
@@ -82,12 +85,12 @@ def preprocess(source, with_origins=False):
             if not line.strip() or indent >= base + 4:
                 output.append(' ' * prefix + line[base:] if line.strip() else line)
                 continue
-            output.append(' ' * prefix + example_marker + '\n')
+            output.synthetic(' ' * prefix + example_marker + '\n')
             unsupported = None
         if not fence and line.strip():
             while stack and indent < stack[-1][0] + 4:
                 close()
-                output.append('\n')
+                output.synthetic('\n')
         if stack and line.strip():
             line = line[4 * len(stack):]
         marker = FENCE.match(line)
@@ -105,6 +108,8 @@ def preprocess(source, with_origins=False):
         match = ADMONITION.match(line.rstrip('\r\n'))
         if match:
             kind, title = match.groups()
+            if kind not in ('note', 'tip', 'warning', 'danger', 'info'):
+                findings.append((number, 'unsupported admonition ' + kind))
             title = (title or '').replace('\\"', '"')
             relative_indent = max(0, indent - 4 * len(stack))
             delimiter = ':' * (3 + len(stack))
@@ -133,6 +138,8 @@ def preprocess(source, with_origins=False):
         heading = HEADING.match(line.rstrip('\r\n'))
         if heading:
             title = heading.group(2)
+            if len(heading.group(1)) >= 4:
+                findings.append((number, 'unsupported heading level'))
             if not EXPLICIT_ID.search(title) and not slug(title):
                 findings.append((number, 'empty heading slug'))
         visible = INLINE_CODE.sub('', line)
@@ -153,8 +160,8 @@ def preprocess(source, with_origins=False):
         output.append(line)
     if unsupported is not None:
         if output and not output[-1][0].endswith(('\n', '\r')):
-            output.append('\n')
-        output.append(' ' * unsupported[1] + example_marker + '\n')
+            output.synthetic('\n')
+        output.synthetic(' ' * unsupported[1] + example_marker + '\n')
     while stack:
         close()
     prepared = ''.join(text for text, _ in output)
@@ -162,14 +169,16 @@ def preprocess(source, with_origins=False):
         return prepared, findings
     origins = []
     current = None
+    at_start = True
     for text, origin in output:
         for char in text:
-            if current is None:
+            if at_start:
                 current = origin
+                at_start = False
             if char == '\n':
                 origins.append(current)
-                current = None
-    if current is not None:
+                at_start = True
+    if not at_start:
         origins.append(current)
     return prepared, findings, origins
 
