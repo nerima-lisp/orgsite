@@ -154,11 +154,4 @@
                                    :body-html
                                    "<p>The requested page was not found.</p>")))
 
-(defun theme-assets ()
-  (loop for name in '("orgsite.css" "orgsite.js")
-        for path = (asdf:system-relative-pathname "orgsite"
-                                                  (format nil "assets/~A" name))
-        collect (cons (format nil "assets/~A" name)
-                      (with-open-file (in path :external-format :utf-8)
-                        (let ((content (make-string (file-length in))))
-                          (subseq content 0 (read-sequence content in)))))))
+(progn (defparameter *theme-assets* (loop for name in (list "orgsite.css" "orgsite.js") collect (cons (format nil "assets/~A" name) (uiop:read-file-string (asdf:system-relative-pathname "orgsite" (format nil "assets/~A" name)))))) (defun theme-assets () (copy-tree *theme-assets*)))

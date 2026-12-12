@@ -48,6 +48,7 @@
         asd = ./orgsite.asd;
         root = ./.;
         sourceInclude = [
+          ./assets
           ./t/build/fixtures
           ./t/fixtures
         ];
@@ -105,6 +106,7 @@
                 nativeBuildInputs = [
                   pkgs.sbcl
                   pkgs.python3
+                  base.packages.${system}.default
                 ];
               }
               ''
@@ -114,6 +116,11 @@
                 sbcl --script t/theme/highlight.lisp
                 sbcl --script t/theme/render.lisp
                 python3 t/theme/check.py
+                orgsite build docs "$TMPDIR/site"
+                test -s "$TMPDIR/site/index.html"
+                test -s "$TMPDIR/site/assets/orgsite.css"
+                test -s "$TMPDIR/site/assets/orgsite.js"
+                echo "1 packaged build test passed."
                 touch $out
               '';
         }

@@ -7,4 +7,4 @@
            (html (orgsite::render-body record)))
       (cl-weave:expect (search "<aside class=\"admonition note\">" html) :to-be-truthy)
       (cl-weave:expect (search "admonition-title\">Custom" html) :to-be-truthy)
-      (cl-weave:expect (search "<code class=\"language-lisp\">" html) :to-be-truthy))))
+      (progn (cl-weave:expect (search "<code class=\"language-lisp\">" html) :to-be-truthy) (cl-weave:expect (search "class=\"code-header\"" html) :to-be-truthy) (cl-weave:expect (search "class=\"copy\" type=\"button\" hidden" html) :to-be-truthy) (cl-weave:expect (search "tok-" html) :to-be-truthy)))))

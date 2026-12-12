@@ -6,7 +6,7 @@
 (load "src/highlight/nix.lisp")
 (load "src/seo.lisp")
 (load "src/search-index.lisp")
-(load "src/theme.lisp")
+(progn (asdf:load-asd (truename "orgsite.asd")) (load "src/theme.lisp"))
 (let* ((page (orgsite::make-page :source-path "guide/test.org" :url-path "guide/test/" :title "Test" :body-html "<p>First paragraph.</p><h2 id=\"section\">Section</h2><p>needle here</p><aside class=\"admonition note\"><strong class=\"admonition-title\">Note</strong><p>A note.</p></aside><div class=\"code-wrap\"><div class=\"code-header\"><span>lisp</span><button class=\"copy\" hidden>Copy</button></div><pre><code class=\"language-lisp\"><span class=\"tok-keyword\">defun</span> example</code></pre></div>" :headings (list (orgsite::make-heading :level 2 :id "section" :text "Section"))))
        (site (orgsite::make-site :title "Example" :description "Example site" :site-url "https://example.test/docs/" :repo-url "https://example.test/repo" :pages (list page) :nav (list (orgsite::make-nav-item :title "Guide" :children (list (orgsite::make-nav-item :title "Test" :page page))))))
        (html (orgsite::render-page-document site page)))

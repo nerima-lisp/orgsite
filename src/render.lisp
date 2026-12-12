@@ -20,7 +20,7 @@
          (end (search (format nil "</h~D>" level) html)))
     (if (and id end (<= 2 level 3))
         (concatenate 'string (subseq html 0 end)
-                     " <a class=\"headerlink\" href=\"#" (html-escape id)
+                     " <a class=\"permalink\" href=\"#" (html-escape id)
                      "\" aria-label=\"Permalink\">#</a>" (subseq html end))
         html)))
 
@@ -33,8 +33,7 @@
          (begin (search "<code>" html))
          (end (and begin (search "</code>" html :start2 (+ begin 6)))))
     (if (and begin end)
-        (concatenate (quote string) (subseq html 0 begin) "<code class=\"language-" (html-escape language) "\">"
-                     (or highlight (subseq html (+ begin 6) end)) (subseq html end))
+        (concatenate (quote string) "<div class=\"code-wrap\"><div class=\"code-header\"><span>" (html-escape language) "</span><button class=\"copy\" type=\"button\" hidden>Copy</button></div>" (subseq html 0 begin) "<code class=\"language-" (html-escape language) "\">" (or highlight (subseq html (+ begin 6) end)) (subseq html end) "</div>")
         html)))
 
 (defun render-target (node view frame context)
