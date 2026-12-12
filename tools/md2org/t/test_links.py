@@ -16,6 +16,19 @@ def heading_matches(output, search):
 
 
 class LinkTests(unittest.TestCase):
+    def test_explicit_id_with_spaces(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'README.md').write_text('# Title\n\n## Visible { #id }\n\n[link](#id)\n')
+            result = subprocess.run([sys.executable, str(TOOL / 'md2org.py'), str(root)],
+                                    env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'),
+                                    text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            output = (root / 'README.org').read_text()
+            self.assertIn(':CUSTOM_ID: id', output)
+            self.assertIn('[[#id][link]]', output)
+            self.assertNotIn('unresolved link', result.stdout)
+
     def test_link_checker_detects_plain_text_and_ambiguity(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

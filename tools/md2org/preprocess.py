@@ -8,7 +8,7 @@ from pathlib import Path
 FENCE = re.compile(r'^[ \t]*(`{3,}|~{3,})(.*)$')
 HEADING = re.compile(r'^ {0,3}(#{1,6})\s+(.+?)\s*#*\s*$')
 ADMONITION = re.compile(r'^\s*(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+(?:inline|end))*\s*(?:"(.*)")?\s*$')
-EXPLICIT_ID = re.compile(r'\s*\{#([^}]+)\}\s*$')
+EXPLICIT_ID = re.compile(r'\s*\{\s*#([^\s}]+)\s*\}\s*$')
 INLINE_CODE = re.compile(r'(`+)(.*?)(?<!`)\1(?!`)')
 ORG_TARGET = re.compile(r'<<<[^<>\n]+>>>|<<[^<>\n]+>>')
 ORG_INLINE = re.compile(r'\[\[[^\n]+?\]\]|@@[^\n]+?@@|\{\{\{[^\n]+?\}\}\}|(?<!~)~[^~\s]+~(?!~)')
