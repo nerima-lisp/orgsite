@@ -35,10 +35,11 @@ assert len(css.encode()) + len(js.encode()) <= 60000
 blocks = re.findall(r'--bg:(#[\da-fA-F]{6});--surface:(#[\da-fA-F]{6});--text:(#[\da-fA-F]{6});--muted:(#[\da-fA-F]{6});--line:(#[\da-fA-F]{6});--control-border:(#[\da-fA-F]{6});--brand:(#[\da-fA-F]{6});--link:(#[\da-fA-F]{6});--focus:(#[\da-fA-F]{6})', css)
 assert len(blocks) == 3
 for bg, surface, text, muted, line, border, brand, link, focus in blocks:
-    for foreground in (text, muted, link):
-        assert ratio(foreground, bg) >= 4.5
-    for foreground in (border, focus):
-        assert ratio(foreground, bg) >= 3
+    for background in (bg, surface):
+        for foreground in (text, muted, link):
+            assert ratio(foreground, background) >= 4.5
+        for foreground in (border, focus):
+            assert ratio(foreground, background) >= 3
 page = Page()
 page.feed((Path(os.environ.get('ORGSITE_TEST_PREVIEW', '/tmp/orgsite-t05-preview')) / 'index.html').read_text())
 assert page.json_scripts and len(page.json_scripts[0]['@graph']) == 2
@@ -53,4 +54,4 @@ assert all(not a.get('src', '').startswith(('http://', 'https://')) for tag, a i
 entries = json.loads((Path(os.environ.get('ORGSITE_TEST_PREVIEW', '/tmp/orgsite-t05-preview')) / 'search.json').read_text())
 assert any('needle here' in entry['text'] and entry['url'].endswith('#section') for entry in entries)
 assert any('First paragraph' in entry['text'] and entry['url'].endswith('test/') for entry in entries)
-print('25 theme assertions passed; 3 palette blocks')
+print('40 theme assertions passed; 3 palette blocks')

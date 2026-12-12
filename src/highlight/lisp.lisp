@@ -9,7 +9,7 @@
       (#\" (write-string "&quot;" stream))
       (otherwise (write-char c stream)))))
 
-(defun highlight-tokenize (source comment-prefix keywords)
+(defun highlight-tokenize (source comment-prefix keywords &optional shell-p)
   (with-output-to-string (out)
     (let ((n (length source)) (i 0))
       (labels ((emit (start end class)
@@ -21,7 +21,7 @@
         (loop while (< i n) do
           (let ((start i) (c (char source i)))
             (cond
-              ((char= c comment-prefix)
+              ((and (char= c comment-prefix) (or (not shell-p) (zerop i) (find (char source (1- i)) (quote (#\Space #\Tab #\Newline #\Return #\; #\| #\& #\( #\) #\< #\>)))))
                (setf i (or (position #\Newline source :start i) n))
                (emit start i "comment"))
               ((or (char= c #\") (and (char= comment-prefix #\#) (char= c (code-char 39))))
@@ -29,7 +29,7 @@
                (loop while (< i n) do
                  (let ((next (char source i)))
                    (incf i)
-                   (cond ((char= next #\\) (when (< i n) (incf i)))
+                   (cond ((and (char= next #\\) (char= c #\")) (when (< i n) (incf i)))
                          ((char= next c) (return)))))
                (emit start i "string"))
               ((word-char-p c)

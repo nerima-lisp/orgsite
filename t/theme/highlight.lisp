@@ -2,6 +2,5 @@
 (load "src/highlight/lisp.lisp")
 (load "src/highlight/shell.lisp")
 (load "src/highlight/nix.lisp")
-(assert (string= "echo <span class=\"tok-string\">'# literal'</span>"
-                 (orgsite::highlight-code "shell" "echo '# literal'")))
-(format t "1 highlight test passed.~%")
+(progn (assert (string= "echo <span class=\"tok-string\">'# literal'</span>" (orgsite::highlight-code "shell" "echo '# literal'"))) (assert (string= (orgsite::highlight-code "lisp" "(defun x () 1)") (orgsite::highlight-code "common-lisp" "(defun x () 1)"))) (dolist (language (quote ("sh" "bash" "console"))) (assert (string= (orgsite::highlight-code "shell" "echo foo") (orgsite::highlight-code language "echo foo")))) (progn (assert (search "&lt;&amp;&gt;" (orgsite::highlight-code "nix" "<&>"))) (dolist (language (quote ("lisp" "common-lisp" "sh" "bash" "shell" "console" "nix"))) (assert (search "<span" (orgsite::highlight-code language "plain"))))) (progn (assert (null (orgsite::highlight-code "unknown" "x"))) (assert (not (search "tok-comment" (orgsite::highlight-code "sh" "echo foo#bar"))))))
+(format t "15 highlight assertions passed.~%")
