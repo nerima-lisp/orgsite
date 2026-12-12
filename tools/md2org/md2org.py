@@ -1,4 +1,5 @@
 import argparse
+import copy
 import json
 import os
 import re
@@ -50,7 +51,21 @@ def parse(source):
     return json.loads(pandoc(source, '-f', FORMAT, '-t', 'json'))
 
 
-def headings(source, ast):
+def render_headings(ast):
+    headers = [copy.deepcopy(node) for node in walk(ast['blocks'], 'Header')]
+    if not headers:
+        return []
+    document = {'pandoc-api-version': ast['pandoc-api-version'], 'meta': {}, 'blocks': headers}
+    env = dict(os.environ, MD2ORG_CONFIG=json.dumps({'render_headings': True, 'links': {}, 'explicit_ids': {}}))
+    result = pandoc(json.dumps(document), '-f', 'json', '-t', 'org', '--wrap=none',
+                    '--lua-filter', str(HERE / 'filter.lua'), env=env)
+    rendered = [line[2:] for line in result.splitlines() if line.startswith('* ')]
+    if len(rendered) != len(headers):
+        raise ValueError('pandoc returned unexpected heading output')
+    return rendered
+
+
+def headings(source, ast, rendered=None):
     explicit = set()
     fence = None
     for line in source.splitlines():
@@ -68,7 +83,7 @@ def headings(source, ast):
             explicit.add(identifier.group(1))
     reserved = set(explicit)
     result = {}
-    for item in walk(ast['blocks'], 'Header'):
+    for position, item in enumerate(walk(ast['blocks'], 'Header')):
         _, attr, content = item['c']
         identifier = attr[0]
         title = text_of(content)
@@ -82,7 +97,18 @@ def headings(source, ast):
             index += 1
             candidate = base + '_' + str(index)
         reserved.add(candidate)
-        result[candidate] = '*' + title
+        result[candidate] = '*' + (rendered[position] if rendered is not None else title)
+    if rendered is not None:
+        visible = []
+        first_h1 = True
+        for item, heading in zip(walk(ast['blocks'], 'Header'), rendered):
+            if item['c'][0] == 1 and first_h1:
+                first_h1 = False
+            else:
+                visible.append(' '.join(heading.split()).casefold())
+        for key, value in result.items():
+            if value.startswith('*') and visible.count(' '.join(value[1:].split()).casefold()) > 1:
+                result[key] = None
     return explicit, result
 
 
@@ -99,23 +125,28 @@ def selected(root):
     return sorted(path for path in files if path.is_file() and not path.is_symlink())
 
 
-def resolve_links(path, ast, parsed, root):
+def resolve_links(path, ast, parsed, root, findings=None, source=''):
     links = {}
     for item in walk(ast['blocks'], 'Link'):
         target = item['c'][2][0]
         parts = urlsplit(target)
-        if parts.scheme or parts.netloc or not parts.path.endswith('.md'):
+        if parts.scheme or parts.netloc or (parts.path and not parts.path.endswith('.md')):
             continue
-        target_path = (path.parent / unquote(parts.path)).resolve()
-        replacement = 'file:' + parts.path[:-3] + '.org'
-        if parts.fragment:
-            if target_path not in parsed:
-                raise ValueError(f'{path.relative_to(root)}: unknown link target {target}')
-            anchor = parsed[target_path][3].get(unquote(parts.fragment))
-            if anchor is None:
-                raise ValueError(f'{path.relative_to(root)}: unknown anchor {target}')
-            replacement += '::' + anchor
-        links[target] = replacement
+        if not parts.path and not parts.fragment:
+            continue
+        target_path = (path.parent / unquote(parts.path)).resolve() if parts.path else path
+        if parts.path and target_path not in parsed and target_path.exists():
+            continue
+        anchor = parsed.get(target_path, (None, None, None, {}))[3].get(unquote(parts.fragment)) if parts.fragment else ''
+        if target_path not in parsed or (parts.fragment and anchor is None):
+            if findings is not None:
+                line = next((i for i, value in enumerate(source.splitlines(), 1) if target in value), 1)
+                findings.append((path.relative_to(root), line, 'unresolved link ' + target))
+            continue
+        if not parts.path:
+            links[target] = anchor
+        else:
+            links[target] = 'file:' + parts.path[:-3] + '.org' + ('::' + anchor if anchor else '')
     return links
 
 
@@ -154,7 +185,11 @@ def convert(root):
             ast = parse(prepared)
         except subprocess.CalledProcessError as error:
             raise ValueError(f'{path.relative_to(root)}: pandoc: {error.stderr}') from error
-        explicit, anchors = headings(source, ast)
+        try:
+            rendered = render_headings(ast)
+        except subprocess.CalledProcessError as error:
+            raise ValueError(f'{path.relative_to(root)}: pandoc: {error.stderr}') from error
+        explicit, anchors = headings(source, ast, rendered)
         parsed[path] = (prepared, ast, explicit, anchors, replacements)
         all_findings.extend((path.relative_to(root), line, kind) for line, kind in findings)
     outputs = {}
@@ -162,7 +197,7 @@ def convert(root):
         destination = path.with_suffix('.org')
         if destination.exists():
             raise ValueError(f'output already exists: {destination.relative_to(root)}')
-        links = resolve_links(path, ast, parsed, root)
+        links = resolve_links(path, ast, parsed, root, all_findings, sources[path])
         env = dict(os.environ, MD2ORG_CONFIG=json.dumps({'explicit_ids': dict.fromkeys(explicit, True), 'links': links}))
         try:
             output = pandoc(prepared, '-f', FORMAT, '-t', 'org', '--wrap=none',

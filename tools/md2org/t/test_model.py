@@ -40,8 +40,11 @@ class ModelTests(unittest.TestCase):
             self.assertEqual(resolve_links(source, ast, parsed, root),
                              {"to.md": "file:to.org", "to.md#section": "file:to.org::*Section",
                               "to.md#custom": "file:to.org::#custom"})
-            with self.assertRaisesRegex(ValueError, "unknown anchor"):
-                resolve_links(source, {"blocks": [link("to.md#missing")]}, parsed, root)
+            findings = []
+            result = resolve_links(source, {"blocks": [link("to.md#missing")]}, parsed, root,
+                                   findings, "[x](to.md#missing)")
+            self.assertEqual(result, {})
+            self.assertEqual(findings, [(Path("from.md"), 1, "unresolved link to.md#missing")])
 
     def test_walker_and_inline_text(self):
         content = [{'t': 'Str', 'c': 'A'}, {'t': 'Space'},

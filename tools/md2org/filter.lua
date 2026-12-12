@@ -2,6 +2,11 @@ local config = pandoc.json.decode(os.getenv('MD2ORG_CONFIG'))
 local first_h1 = true
 
 function Header(el)
+  if config.render_headings then
+    el.level = 1
+    el.identifier = ""
+    return el
+  end
   if el.level == 1 and first_h1 then
     first_h1 = false
     return pandoc.RawBlock('org', '#+TITLE: ' .. pandoc.utils.stringify(el.content))
@@ -56,6 +61,10 @@ end
 function Link(el)
   local target = config.links[el.target]
   if target then
+    if target:sub(1, 1) == "*" or target:sub(1, 1) == "#" then
+      local label = pandoc.write(pandoc.Pandoc({pandoc.Plain(el.content)}), "org"):gsub("%s+$", "")
+      return pandoc.RawInline("org", "[[" .. target .. "][" .. label .. "]]")
+    end
     el.target = target
     return el
   end
