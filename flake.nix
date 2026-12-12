@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     cl-nix-forge.url = "github:nerima-lisp/cl-nix-forge/v0.7.4";
     cl-nix-forge.inputs.nixpkgs.follows = "nixpkgs";
-    cl-org-kit.url = "github:nerima-lisp/cl-org-kit/987df71917074c659775bda0d24b8ab6ded6f811";
+    cl-org-kit.url = "github:nerima-lisp/cl-org-kit/ec1a78745d2f9592716fc589400e159d16a3d9a6";
     cl-org-kit.inputs.nixpkgs.follows = "nixpkgs";
     cl-http-kit.url = "github:nerima-lisp/cl-http-kit/1d5cb0da5a4fc8086064a8752adac8d7755c4285";
     cl-http-kit.flake = false;
