@@ -8,5 +8,6 @@
   (load (merge-pathnames "t/build/review-tests.lisp" root))
   (load (merge-pathnames "t/build/subscript-tests.lisp" root))
   (load (merge-pathnames "t/build/option-tests.lisp" root))
+  (load (merge-pathnames "t/build/spacing-tests.lisp" root))
   (unless (uiop:symbol-call :cl-weave :run-all :reporter :spec :pass-with-no-tests nil) (uiop:quit 1)))
 (uiop:quit 0)
