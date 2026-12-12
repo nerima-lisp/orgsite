@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from preprocess import EXPLICIT_ID, FENCE, HEADING, format_findings, preprocess, slug
+from preprocess import EXPLICIT_ID, FENCE, HEADING, preprocess, slug
 from protect import protect, restore
 
 
@@ -170,6 +170,31 @@ def validate_output(path, output, source):
         raise ValueError(f"{path}: unclosed block {stack[-1]}")
 
 
+def map_findings(root, findings, outputs, sources):
+    mapped = []
+    previous = {}
+    for relative, source_line, syntax in sorted(findings, key=lambda item: (str(item[0]), item[1])):
+        path = root / relative
+        original = sources[path].splitlines()[source_line - 1].strip()
+        if syntax.startswith('unresolved link '):
+            needle = syntax.removeprefix('unresolved link ')
+        elif syntax == 'keys':
+            match = re.search(r'\+\+[^\n]+?\+\+', original)
+            needle = match.group() if match else original
+        elif syntax == 'empty heading slug':
+            needle = re.sub(r'^#{1,6}\s+', '', original)
+        else:
+            needle = original
+        start = previous.get((relative, needle), -1) + 1
+        lines = outputs[path].splitlines()
+        found = next((index for index in range(start, len(lines)) if needle in lines[index]), None)
+        if found is None:
+            raise ValueError(f'{relative}:{source_line}: cannot locate {syntax} in output')
+        previous[(relative, needle)] = found
+        mapped.append((relative.with_suffix('.org'), found + 1, syntax, relative, source_line))
+    return mapped
+
+
 def convert(root):
     root = root.resolve()
     files = selected(root)
@@ -206,10 +231,11 @@ def convert(root):
             raise ValueError(f'{path.relative_to(root)}: pandoc: {error.stderr}') from error
         outputs[path] = restore(output, replacements)
         validate_output(path.relative_to(root), outputs[path], sources[path])
+    mapped = map_findings(root, all_findings, outputs, sources)
     for path, output in outputs.items():
         path.with_suffix('.org').write_text(output, encoding='utf-8')
         path.unlink()
-    return all_findings
+    return mapped
 
 
 def main():
@@ -221,8 +247,8 @@ def main():
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(error, file=sys.stderr)
         return 1
-    for path, line, kind in findings:
-        sys.stdout.write(format_findings(path, [(line, kind)]))
+    for path, line, kind, source, source_line in findings:
+        print(f'{path}:{line}: {kind} ({source}:{source_line})')
     return 0
 
 

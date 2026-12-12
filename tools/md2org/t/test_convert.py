@@ -46,13 +46,12 @@ class ConvertTests(unittest.TestCase):
             result = subprocess.run([sys.executable, str(TOOL / "md2org.py"), str(root)],
                                     text=True, capture_output=True, env=env)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(result.stdout, "docs/src/manual.md:3: content tabs\n"
-                             "docs/src/manual.md:6: grid cards\n"
-                             "docs/src/manual.md:10: HTML\n"
-                             "docs/src/manual.md:12: Mermaid\n"
-                             "docs/src/manual.md:16: HTML\n"
-                             "docs/src/manual.md:18: keys\n"
-                             "docs/src/manual.md:20: empty heading slug\n")
+            records = result.stdout.splitlines()
+            self.assertEqual(len(records), 7)
+            for record, kind, source_line in zip(records,
+                    ('content tabs', 'grid cards', 'HTML', 'Mermaid', 'HTML', 'keys', 'empty heading slug'),
+                    (3, 6, 10, 12, 16, 18, 20)):
+                self.assertRegex(record, rf'^docs/src/manual\.org:[0-9]+: {kind} \(docs/src/manual\.md:{source_line}\)$')
             output = (docs / "manual.org").read_text()
             for content in ("=== \"First\"\n    tab content", "<div class=\"grid cards\" markdown>",
                             "```mermaid\ngraph TD\n```", "<span>raw</span>", "++ctrl+c++"):
@@ -70,7 +69,7 @@ class ConvertTests(unittest.TestCase):
                                     text=True, capture_output=True, env=env)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("<span>**bold**</span>", (root / "README.org").read_text())
-            self.assertEqual(result.stdout, "README.md:3: HTML\n")
+            self.assertEqual(result.stdout, "README.org:2: HTML (README.md:3)\n")
 
     def test_multiline_html_is_preserved(self):
         with tempfile.TemporaryDirectory() as directory:
