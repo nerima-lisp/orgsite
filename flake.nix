@@ -13,6 +13,8 @@
     cl-http-message-kit.flake = false;
     cl-hpack-codec-kit.url = "github:nerima-lisp/cl-hpack-codec-kit/08bc4c9ff1bcedb0624ad65d567a5e2d213b7ab9";
     cl-hpack-codec-kit.flake = false;
+    cl-weave.url = "github:nerima-lisp/cl-weave/v1.7.0";
+    cl-weave.inputs.nixpkgs.follows = "nixpkgs";
     cl-cli.url = "github:nerima-lisp/cl-cli/v1.4.1";
     cl-cli.inputs.nixpkgs.follows = "nixpkgs";
     cl-json-kit.url = "github:nerima-lisp/cl-json-kit/v1.3.0";
@@ -27,6 +29,7 @@
       nixpkgs,
       cl-nix-forge,
       cl-org-kit,
+      cl-weave,
       cl-http-kit,
       cl-http-message-kit,
       cl-hpack-codec-kit,
@@ -44,6 +47,11 @@
         pname = "orgsite";
         asd = ./orgsite.asd;
         root = ./.;
+        sourceInclude = [
+          ./t/build/fixtures
+          ./t/fixtures
+        ];
+        lispCheckDependencies = ctx: [ cl-weave.packages.${ctx.system}.cl-weave ];
         meta = {
           description = "Org-based static site generator";
           homepage = "https://github.com/nerima-lisp/orgsite";
