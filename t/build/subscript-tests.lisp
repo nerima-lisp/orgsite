@@ -1,5 +1,21 @@
 (in-package #:orgsite-build-test)
 
+(cl-weave:describe "source blocks in lists"
+  (cl-weave:it "builds indented source blocks without list indentation"
+    (fixture
+     (lambda (root docs out)
+       (declare (ignore root))
+       (init-site docs)
+       (file-text (merge-pathnames "src/index.org" docs)
+                  (format nil "#+TITLE: Home~%~%1. First:~%~%   #+begin_src sh~%   echo ordered~%     nested~%   #+end_src~%~%- Second:~%~%  #+begin_src sh~%  echo unordered~%    nested~%  #+end_src~%"))
+       (cl-weave:expect (build docs out) :to-be 0)
+       (let ((html (uiop:read-file-string (merge-pathnames "index.html" out))))
+         (cl-weave:expect (search "<pre class=\"src src-sh\">" html) :to-be-truthy)
+         (cl-weave:expect (search (format nil "<code class=\"language-sh\"><span class=\"tok-plain\">echo ordered~%  nested~%</span></code>") html) :to-be-truthy)
+         (cl-weave:expect (search (format nil "<code class=\"language-sh\"><span class=\"tok-plain\">echo unordered~%  nested~%</span></code>") html) :to-be-truthy)
+         (cl-weave:expect (search "<p>#+begin_src" html) :to-be-falsy)
+         (cl-weave:expect (search "#+begin_src" html) :to-be-falsy))))))
+
 (cl-weave:describe "subscript export"
   (cl-weave:it "preserves underscores in headings, contents, and ids"
     (fixture
