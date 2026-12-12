@@ -10,11 +10,32 @@ KEYS = re.compile(r'\+\+[^\n]+?\+\+')
 TAB = re.compile(r'^\s*===\s+"')
 
 
-def protect(source):
+def protect(source, origins=None, locations=None):
     lines = source.splitlines(keepends=True)
     replacements = {}
     index = 0
     fence = None
+    location_tokens = {}
+
+    def mark(line, line_index):
+        if origins is None or line_index >= len(origins) or origins[line_index] not in locations:
+            return line
+        number = origins[line_index]
+        name = f'MD2ORGLOCATION{number:08d}END'
+        while name in source:
+            name += 'X'
+        location_tokens[name] = number
+        if re.match(r'^[ \t]*:{3,}[ \t]+\{\.md2org-admonition\b', line):
+            return re.sub(r'(kind="[^"]*)', lambda match: match.group() + name, line, count=1)
+        ending = '\n' if line.endswith('\n') else ''
+        body = line[:-1] if ending else line
+        attr = re.search(r'(\s+\{\s*#[^}]+\}\s*)$', body)
+        if attr:
+            return body[:attr.start()] + name + body[attr.start():] + ending
+        if body.rstrip().endswith('|'):
+            position = body.rfind('|')
+            return body[:position] + name + body[position:] + ending
+        return body + name + ending
 
     def token(value):
         number = len(replacements)
@@ -25,8 +46,8 @@ def protect(source):
         replacements[name] = value
         return name
 
-    def example(block):
-        body = ''.join(block)
+    def example(block, start):
+        body = ''.join(mark(line, start + offset) for offset, line in enumerate(block))
         if body and not body.endswith('\n'):
             body += '\n'
         body = re.sub(r'(?m)^(?=,*(?:\*|#\+))', ',', body)
@@ -37,12 +58,12 @@ def protect(source):
         line = lines[index]
         if index == 0 and line.strip() == '---':
             end = next((i + 1 for i in range(1, len(lines)) if lines[i].strip() in ('---', '...')), len(lines))
-            output.append('\n' + token(example(lines[:end])) + '\n\n')
+            output.append('\n' + token(example(lines[:end], 0)) + '\n\n')
             index = end
             continue
         marker = FENCE.match(line)
         if fence:
-            output.append(line)
+            output.append(mark(line, index))
             if marker and marker.group(1)[0] == fence[0] and len(marker.group(1)) >= len(fence) and not marker.group(2).strip():
                 fence = None
             index += 1
@@ -57,14 +78,14 @@ def protect(source):
                     index += 1
                     if end and end.group(1)[0] == fence[0] and len(end.group(1)) >= len(fence) and not end.group(2).strip():
                         break
-                output.append('\n' + token(example(lines[start:index])) + '\n\n')
+                output.append('\n' + token(example(lines[start:index], start)) + '\n\n')
                 fence = None
                 continue
-            output.append(line)
+            output.append(mark(line, index))
             index += 1
             continue
         if re.match(r'^[ \t]*:{3,}[ \t]+\{\.md2org-admonition\b', line):
-            output.append(line)
+            output.append(mark(line, index))
             index += 1
             continue
         if GRID.search(line):
@@ -74,7 +95,7 @@ def protect(source):
                 index += 1
             if index < len(lines):
                 index += 1
-            output.append('\n' + token(example(lines[start:index])) + '\n\n')
+            output.append('\n' + token(example(lines[start:index], start)) + '\n\n')
             continue
         opening = re.match(r"^\s*<([A-Za-z][A-Za-z0-9-]*)(?:\s[^>]*)?>\s*$", line)
         if opening:
@@ -87,7 +108,7 @@ def protect(source):
                     depth += -1 if match.group().startswith("</") else 1
                 end += 1
             if depth == 0:
-                output.append('\n' + token(example(lines[index:end])) + '\n\n')
+                output.append('\n' + token(example(lines[index:end], index)) + '\n\n')
                 index = end
                 continue
         if TAB.match(line):
@@ -96,28 +117,28 @@ def protect(source):
             index += 1
             while index < len(lines) and (not lines[index].strip() or len(lines[index]) - len(lines[index].lstrip()) >= indent + 4):
                 index += 1
-            output.append('\n' + ' ' * indent + token(example(lines[start:index])) + '\n\n')
+            output.append('\n' + ' ' * indent + token(example(lines[start:index], start)) + '\n\n')
             continue
         previous = lines[index - 1] if index else ''
         next_line = lines[index + 1] if index + 1 < len(lines) else ''
         if 'definition list' in unsupported_kinds(next_line, line):
-            output.append('\n' + token(example(lines[index:index + 2])) + '\n\n')
+            output.append('\n' + token(example(lines[index:index + 2], index)) + '\n\n')
             index += 2
             continue
         if line.strip() == '$$':
             end = next((i + 1 for i in range(index + 1, len(lines)) if lines[i].strip() == '$$'), len(lines))
-            output.append('\n' + token(example(lines[index:end])) + '\n\n')
+            output.append('\n' + token(example(lines[index:end], index)) + '\n\n')
             index = end
             continue
         kinds = unsupported_kinds(INLINE_CODE.sub('', line), previous, line)
         if 'md2org-admonition' in line:
             kinds = [kind for kind in kinds if kind != 'fenced notation']
         if kinds:
-            output.append('\n' + token(example([line])) + '\n\n')
+            output.append('\n' + token(example([line], index)) + '\n\n')
             index += 1
             continue
         if ORG_INLINE.search(INLINE_CODE.sub('', line)):
-            output.append('\n' + token(example([line])) + '\n\n')
+            output.append('\n' + token(example([line], index)) + '\n\n')
             index += 1
             continue
         pieces = []
@@ -134,8 +155,10 @@ def protect(source):
         segment = HTML_PAIR.sub(lambda match: token(match.group()), segment)
         segment = HTML.sub(lambda match: token(match.group()), segment)
         pieces.append(KEYS.sub(lambda match: token(match.group()), segment))
-        output.append(''.join(pieces))
+        output.append(mark(''.join(pieces), index))
         index += 1
+    if origins is not None:
+        return ''.join(output), replacements, location_tokens
     return ''.join(output), replacements
 
 

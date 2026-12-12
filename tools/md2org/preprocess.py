@@ -39,8 +39,12 @@ def slug(text):
     return re.sub(r'[-\s]+', '-', text)
 
 
-def preprocess(source):
-    output = []
+def preprocess(source, with_origins=False):
+    class Output(list):
+        def append(self, text):
+            super().append((text, number))
+
+    output = Output()
     findings = []
     fence = None
     stack = []
@@ -52,7 +56,7 @@ def preprocess(source):
 
     def close():
         _, indent, marker = stack.pop()
-        if output and not output[-1].endswith(('\n', '\r')):
+        if output and not output[-1][0].endswith(('\n', '\r')):
             output.append('\n')
         output.append(' ' * indent + marker + '\n')
 
@@ -148,12 +152,26 @@ def preprocess(source):
             findings.append((number, 'keys'))
         output.append(line)
     if unsupported is not None:
-        if output and not output[-1].endswith(('\n', '\r')):
+        if output and not output[-1][0].endswith(('\n', '\r')):
             output.append('\n')
         output.append(' ' * unsupported[1] + example_marker + '\n')
     while stack:
         close()
-    return ''.join(output), findings
+    prepared = ''.join(text for text, _ in output)
+    if not with_origins:
+        return prepared, findings
+    origins = []
+    current = None
+    for text, origin in output:
+        for char in text:
+            if current is None:
+                current = origin
+            if char == '\n':
+                origins.append(current)
+                current = None
+    if current is not None:
+        origins.append(current)
+    return prepared, findings, origins
 
 
 def format_findings(path, findings):

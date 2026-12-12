@@ -1,5 +1,6 @@
 import argparse
 import copy
+import difflib
 import json
 import os
 import re
@@ -170,29 +171,13 @@ def validate_output(path, output, source):
         raise ValueError(f"{path}: unclosed block {stack[-1]}")
 
 
-def map_findings(root, findings, outputs, sources):
+def map_findings(root, findings, locations):
     mapped = []
-    previous = {}
     for relative, source_line, syntax in sorted(findings, key=lambda item: (str(item[0]), item[1])):
-        path = root / relative
-        original = sources[path].splitlines()[source_line - 1].strip()
-        if syntax.startswith('unresolved link '):
-            needle = syntax.removeprefix('unresolved link ')
-        elif syntax == 'keys':
-            match = re.search(r'\+\+[^\n]+?\+\+', original)
-            needle = match.group() if match else original
-        elif syntax == 'empty heading slug':
-            needle = re.sub(r'^#{1,6}\s+', '', original)
-        else:
-            needle = original
-        last_source, last_output = previous.get((relative, needle), (-1, -1))
-        start = last_output if last_source == source_line else last_output + 1
-        lines = outputs[path].splitlines()
-        found = next((index for index in range(start, len(lines)) if needle in lines[index]), None)
+        found = locations.get((root / relative, source_line))
         if found is None:
             raise ValueError(f'{relative}:{source_line}: cannot locate {syntax} in output')
-        previous[(relative, needle)] = (source_line, found)
-        mapped.append((relative.with_suffix('.org'), found + 1, syntax, relative, source_line))
+        mapped.append((relative.with_suffix('.org'), found, syntax, relative, source_line))
     return mapped
 
 
@@ -201,11 +186,13 @@ def convert(root):
     files = selected(root)
     parsed = {}
     sources = {}
+    prepared_sources = {}
     all_findings = []
     for path in files:
         source = path.read_text(encoding='utf-8')
         sources[path] = source
-        prepared, findings = preprocess(source)
+        prepared, findings, origins = preprocess(source, with_origins=True)
+        prepared_sources[path] = (prepared, origins)
         prepared, replacements = protect(prepared)
         try:
             ast = parse(prepared)
@@ -219,6 +206,7 @@ def convert(root):
         parsed[path] = (prepared, ast, explicit, anchors, replacements)
         all_findings.extend((path.relative_to(root), line, kind) for line, kind in findings)
     outputs = {}
+    locations = {}
     for path, (prepared, ast, explicit, _, replacements) in parsed.items():
         destination = path.with_suffix('.org')
         if destination.exists():
@@ -232,7 +220,31 @@ def convert(root):
             raise ValueError(f'{path.relative_to(root)}: pandoc: {error.stderr}') from error
         outputs[path] = restore(output, replacements)
         validate_output(path.relative_to(root), outputs[path], sources[path])
-    mapped = map_findings(root, all_findings, outputs, sources)
+        needed = {line for relative, line, _ in all_findings if root / relative == path}
+        if needed:
+            original_prepared, origins = prepared_sources[path]
+            marked, marked_replacements, tokens = protect(original_prepared, origins, needed)
+            try:
+                marked_output = pandoc(marked, '-f', FORMAT, '-t', 'org', '--wrap=none',
+                                       '--lua-filter', str(HERE / 'filter.lua'), env=env)
+            except subprocess.CalledProcessError as error:
+                raise ValueError(f'{path.relative_to(root)}: pandoc: {error.stderr}') from error
+            marked_output = restore(marked_output, marked_replacements)
+            unmarked = marked_output
+            for token in tokens:
+                unmarked = unmarked.replace(token, '')
+            line_map = {}
+            matcher = difflib.SequenceMatcher(a=unmarked.splitlines(), b=outputs[path].splitlines(), autojunk=False)
+            for tag, start, end, actual_start, actual_end in matcher.get_opcodes():
+                if tag == 'equal' or (tag == 'replace' and end - start == actual_end - actual_start):
+                    line_map.update((start + offset + 1, actual_start + offset + 1) for offset in range(end - start))
+            for token, source_line in tokens.items():
+                position = marked_output.find(token)
+                if position >= 0:
+                    annotated_line = marked_output.count('\n', 0, position) + 1
+                    if annotated_line in line_map:
+                        locations[(path, source_line)] = line_map[annotated_line]
+    mapped = map_findings(root, all_findings, locations)
     for path, output in outputs.items():
         path.with_suffix('.org').write_text(output, encoding='utf-8')
         path.unlink()
