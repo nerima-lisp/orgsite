@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 TOOL = Path(__file__).resolve().parents[1]
+from link_check import unresolved_links
 
 
 def heading_matches(output, search):
@@ -15,6 +16,18 @@ def heading_matches(output, search):
 
 
 class LinkTests(unittest.TestCase):
+    def test_link_checker_detects_plain_text_and_ambiguity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'b.org').write_text('* =mkOverlay=\n')
+            (root / 'a.org').write_text('[[file:b.org::*=mkOverlay=][ok]]\n[[file:b.org::*mkOverlay][wrong]]\n')
+            checked, failures = unresolved_links(root)
+            self.assertEqual(checked, 2)
+            self.assertEqual(len(failures), 1)
+            self.assertIn('*mkOverlay', failures[0][2])
+            (root / 'b.org').write_text('* =mkOverlay=\n** =mkOverlay=\n')
+            self.assertEqual(len(unresolved_links(root)[1]), 2)
+
     def test_heading_raw_text_and_same_page(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
