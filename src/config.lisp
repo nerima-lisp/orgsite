@@ -38,6 +38,8 @@
                (concatenate (quote string)
                             (cond ((member type (quote (:code :verbatim)) :test (function eq))
                                    (subseq raw 1 (max 1 (- (length raw) blank 1))))
+                                  ((member type (quote (:subscript :superscript)) :test (function eq))
+                                   (subseq raw 0 (max 0 (- (length raw) blank))))
                                   ((org-kit:node-children value)
                                    (inline-plain-text (org-kit:node-children value)))
                                   ((eq type :link) (or (org-kit:node-property value :path) ""))

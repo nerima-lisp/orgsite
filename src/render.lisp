@@ -51,7 +51,7 @@
  :filters (list (cons :options
                       (list (lambda (options context)
                               (declare (ignore context))
-                              (append (list (cons :toc nil) (cons :num nil) (cons :heading-depth 2)) options)))))
+                              (append (list (cons :^ "{}") (cons :toc nil) (cons :num nil) (cons :heading-depth 2)) options)))))
  :transcoders (list (cons :headline (function render-headline))
                     (cons :src-block (function render-source-block))
                     (cons :special-block
