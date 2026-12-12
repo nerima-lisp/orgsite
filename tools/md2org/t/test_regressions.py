@@ -10,10 +10,10 @@ from md2org import headings
 
 class FenceRegression(unittest.TestCase):
     def test_protected_org_special_lines_are_escaped(self):
-        source = '```mermaid\n* Heading\n#+begin_src x\n,comma\n```\n'
+        source = '```mermaid\n* Heading\n#+begin_src x\n,* old\n,#+old\n,comma\n    * indented\n```\n'
         _, replacements = protect(source)
         block = next(iter(replacements.values()))
-        self.assertIn('\n,* Heading\n,#+begin_src x\n,,comma\n', block)
+        self.assertIn('\n,* Heading\n,#+begin_src x\n,,* old\n,,#+old\n,comma\n    * indented\n', block)
 
     def test_protection_tokens_do_not_collide_with_input(self):
         source = 'MD2ORGPROTECTED00000000END <span>one</span> <b>two</b>\n'

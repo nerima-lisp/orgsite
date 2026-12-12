@@ -29,7 +29,7 @@ def protect(source):
         body = ''.join(block)
         if body and not body.endswith('\n'):
             body += '\n'
-        body = re.sub(r'(?m)^([ \t]*)(?=[*,]|#\+)', r'\1,', body)
+        body = re.sub(r'(?m)^(?=,*(?:\*|#\+))', ',', body)
         return '#+begin_example\n' + body + '#+end_example'
 
     output = []
