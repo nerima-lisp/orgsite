@@ -1,0 +1,85 @@
+{
+  description = "Org-based static site generator";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    cl-nix-forge.url = "github:nerima-lisp/cl-nix-forge/v0.7.4";
+    cl-nix-forge.inputs.nixpkgs.follows = "nixpkgs";
+    cl-org-kit.url = "github:nerima-lisp/cl-org-kit/6767bf31b8a28cffc4ab3a172212f2ea89d67055";
+    cl-org-kit.inputs.nixpkgs.follows = "nixpkgs";
+    cl-http-kit.url = "github:nerima-lisp/cl-http-kit/9646a9bdf95107b3f171e2615b3f51bc029d9839";
+    cl-http-kit.flake = false;
+    cl-http-message-kit.url = "github:nerima-lisp/cl-http-message-kit/v2.0.1";
+    cl-http-message-kit.flake = false;
+    cl-hpack-codec-kit.url = "github:nerima-lisp/cl-hpack-codec-kit/08bc4c9ff1bcedb0624ad65d567a5e2d213b7ab9";
+    cl-hpack-codec-kit.flake = false;
+    cl-cli.url = "github:nerima-lisp/cl-cli/v1.4.1";
+    cl-cli.inputs.nixpkgs.follows = "nixpkgs";
+    cl-json-kit.url = "github:nerima-lisp/cl-json-kit/v1.3.0";
+    cl-json-kit.inputs.nixpkgs.follows = "nixpkgs";
+    treefmt-nix.url = "github:numtide/treefmt-nix";
+    treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
+  };
+
+  outputs =
+    {
+      self,
+      nixpkgs,
+      cl-nix-forge,
+      cl-org-kit,
+      cl-http-kit,
+      cl-http-message-kit,
+      cl-hpack-codec-kit,
+      cl-cli,
+      cl-json-kit,
+      treefmt-nix,
+    }:
+    let
+      systems = [
+        "x86_64-linux"
+        "aarch64-darwin"
+      ];
+    in
+    cl-nix-forge.lib.${builtins.head systems}.mkPackageFlake {
+      inherit self systems nixpkgs;
+      pname = "orgsite";
+      asd = ./orgsite.asd;
+      root = ./.;
+      meta = {
+        description = "Org-based static site generator";
+        homepage = "https://github.com/nerima-lisp/orgsite";
+        license = nixpkgs.lib.licenses.mit;
+      };
+      lispDependencies = ctx: [
+        cl-org-kit.packages.${ctx.system}.default
+        cl-cli.packages.${ctx.system}.cl-cli
+        cl-json-kit.packages.${ctx.system}.default
+        (ctx.cl.lispDerivation {
+          pname = "cl-http-kit";
+          version = ctx.cl.fromAsdSystem "${cl-http-kit}/cl-http-kit.asd";
+          src = cl-http-kit;
+          lispSystem = "cl-http-kit/network";
+          lispDependencies = [
+            (ctx.cl.lispDerivation {
+              pname = "cl-http-message-kit";
+              version = ctx.cl.fromAsdSystem "${cl-http-message-kit}/cl-http-message-kit.asd";
+              src = cl-http-message-kit;
+              lispSystem = "cl-http-message-kit";
+              lispDependencies = [
+                (ctx.cl.lispDerivation {
+                  pname = "cl-hpack-codec-kit";
+                  version = ctx.cl.fromAsdSystem "${cl-hpack-codec-kit}/cl-hpack-codec-kit.asd";
+                  src = cl-hpack-codec-kit;
+                  lispSystem = "cl-hpack-codec-kit";
+                })
+              ];
+            })
+          ];
+        })
+      ];
+      executable = {
+        programPath = "src/orgsite";
+      };
+      treefmt.evalModule = treefmt-nix.lib.evalModule;
+    };
+}

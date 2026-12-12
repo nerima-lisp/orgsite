@@ -1,0 +1,17 @@
+(in-package #:orgsite)
+(defun unimplemented (invocation)
+  (format (cl-cli:invocation-stderr invocation) "orgsite: command not implemented~%")
+  1)
+(defun app ()
+  (cl-cli:make-app
+   :name "orgsite" :version "0.1.0"
+   :summary "Generate static sites from Org files."
+   :require-command t
+   :commands (list (cl-cli:make-command :name "build" :handler #'unimplemented
+                    :positionals (list (cl-cli:make-positional :key :docs-dir :required-p t)
+                                       (cl-cli:make-positional :key :out-dir :required-p t)))
+                   (cl-cli:make-command :name "serve" :handler #'unimplemented
+                    :positionals (list (cl-cli:make-positional :key :docs-dir :required-p t))
+                    :options (list (cl-cli:make-option :name "port" :kind :value :type :integer :default 8000))))))
+(defun main ()
+  (uiop:quit (cl-cli:run-app (app) :argv (cl-cli:application-argv) :usage-exit-code 2)))
