@@ -1,6 +1,6 @@
 import re
 
-from preprocess import FENCE, INLINE_CODE
+from preprocess import FENCE, INLINE_CODE, ORG_TARGET
 
 
 GRID = re.compile(r'<div\b[^>]*\bgrid\s+cards\b', re.I)
@@ -93,12 +93,14 @@ def protect(source):
         position = 0
         for code in INLINE_CODE.finditer(line):
             segment = line[position:code.start()]
+            segment = ORG_TARGET.sub(lambda match: token(match.group()), segment)
             segment = HTML_PAIR.sub(lambda match: token(match.group()), segment)
             segment = HTML.sub(lambda match: token(match.group()), segment)
             pieces.append(KEYS.sub(lambda match: token(match.group()), segment))
             pieces.append(code.group())
             position = code.end()
-        segment = HTML_PAIR.sub(lambda match: token(match.group()), line[position:])
+        segment = ORG_TARGET.sub(lambda match: token(match.group()), line[position:])
+        segment = HTML_PAIR.sub(lambda match: token(match.group()), segment)
         segment = HTML.sub(lambda match: token(match.group()), segment)
         pieces.append(KEYS.sub(lambda match: token(match.group()), segment))
         output.append(''.join(pieces))
