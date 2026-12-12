@@ -58,6 +58,18 @@ function Str(el)
   return parts
 end
 
+function Image(el)
+  local alt = pandoc.utils.stringify(el.caption)
+  local title = el.title or ""
+  if title:sub(1, 4) == "fig:" then title = title:sub(5) end
+  local description = alt
+  if title ~= "" then
+    description = description ~= "" and (description .. " — " .. title) or title
+  end
+  if description == "" then return nil end
+  return {el, pandoc.Space(), pandoc.Str("(" .. description .. ")")}
+end
+
 function Link(el)
   local target = config.links[el.target]
   if target then

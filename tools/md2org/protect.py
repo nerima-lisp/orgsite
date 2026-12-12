@@ -1,6 +1,6 @@
 import re
 
-from preprocess import FENCE, INLINE_CODE, ORG_INLINE, ORG_TARGET
+from preprocess import FENCE, INLINE_CODE, ORG_INLINE, ORG_TARGET, unsupported_kinds
 
 
 GRID = re.compile(r'<div\b[^>]*\bgrid\s+cards\b', re.I)
@@ -35,6 +35,11 @@ def protect(source):
     output = []
     while index < len(lines):
         line = lines[index]
+        if index == 0 and line.strip() == '---':
+            end = next((i + 1 for i in range(1, len(lines)) if lines[i].strip() in ('---', '...')), len(lines))
+            output.append('\n' + token(example(lines[:end])) + '\n\n')
+            index = end
+            continue
         marker = FENCE.match(line)
         if fence:
             output.append(line)
@@ -88,6 +93,24 @@ def protect(source):
             while index < len(lines) and (not lines[index].strip() or len(lines[index]) - len(lines[index].lstrip()) >= indent + 4):
                 index += 1
             output.append('\n' + ' ' * indent + token(example(lines[start:index])) + '\n\n')
+            continue
+        previous = lines[index - 1] if index else ''
+        next_line = lines[index + 1] if index + 1 < len(lines) else ''
+        if 'definition list' in unsupported_kinds(next_line, line):
+            output.append('\n' + token(example(lines[index:index + 2])) + '\n\n')
+            index += 2
+            continue
+        if line.strip() == '$$':
+            end = next((i + 1 for i in range(index + 1, len(lines)) if lines[i].strip() == '$$'), len(lines))
+            output.append('\n' + token(example(lines[index:end])) + '\n\n')
+            index = end
+            continue
+        kinds = unsupported_kinds(INLINE_CODE.sub('', line), previous)
+        if 'md2org-admonition' in line:
+            kinds = [kind for kind in kinds if kind != 'fenced notation']
+        if kinds:
+            output.append('\n' + token(example([line])) + '\n\n')
+            index += 1
             continue
         if ORG_INLINE.search(INLINE_CODE.sub('', line)):
             output.append('\n' + token(example([line])) + '\n\n')

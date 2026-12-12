@@ -14,6 +14,25 @@ ORG_TARGET = re.compile(r'<<<[^<>\n]+>>>|<<[^<>\n]+>>')
 ORG_INLINE = re.compile(r'\[\[[^\n]+?\]\]|@@[^\n]+?@@|\{\{\{[^\n]+?\}\}\}|~[^~\s]+~')
 
 
+def unsupported_kinds(line, previous=''):
+    kinds = []
+    patterns = (
+        ('table of contents', r'^\s*\[TOC\]\s*$'),
+        ('HTML comment', r'<!--|-->'),
+        ('math', r'(?<!\\)(?:\$\$[^$\n]*\$\$|\$[^$\n]+\$|^\s*\$\$\s*$)'),
+        ('fenced notation', r'^[ \t]*:::[ \t]+\S'),
+        ('mark', r'==[^=\n]+=='),
+        ('superscript', r'\^[^\^\s]+\^'),
+        ('subscript', r'(?<=\w)~[^~\s]+~(?=\w)'),
+    )
+    for kind, pattern in patterns:
+        if re.search(pattern, line, re.I):
+            kinds.append(kind)
+    if re.match(r'^\s*:\s+\S', line) and previous.strip():
+        kinds.append('definition list')
+    return kinds
+
+
 def slug(text):
     text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode()
     text = re.sub(r'[^\w\s-]', '', text).strip().lower()
@@ -26,6 +45,7 @@ def preprocess(source):
     fence = None
     stack = []
     unsupported = None
+    front_matter = False
     runs = re.findall(r'`+', source)
     example_marker = '`' * max(3, max((len(run) for run in runs), default=0) + 1)
 
@@ -39,6 +59,16 @@ def preprocess(source):
     for number, original in enumerate(lines, 1):
         leading = len(original) - len(original.lstrip(' \t'))
         line = original[:leading].expandtabs(4) + original[leading:]
+        if number == 1 and line.strip() == '---':
+            front_matter = True
+            findings.append((number, 'front matter'))
+            output.append(line)
+            continue
+        if front_matter:
+            output.append(line)
+            if line.strip() in ('---', '...'):
+                front_matter = False
+            continue
         indent = len(line) - len(line.lstrip(' '))
         if unsupported is not None:
             base, prefix = unsupported
@@ -98,6 +128,7 @@ def preprocess(source):
             if not EXPLICIT_ID.search(title) and not slug(title):
                 findings.append((number, 'empty heading slug'))
         visible = INLINE_CODE.sub('', line)
+        findings.extend((number, kind) for kind in unsupported_kinds(visible, previous))
         if ORG_INLINE.search(visible):
             findings.append((number, 'Org syntax'))
         if ORG_TARGET.search(visible):

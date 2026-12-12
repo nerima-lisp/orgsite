@@ -185,12 +185,13 @@ def map_findings(root, findings, outputs, sources):
             needle = re.sub(r'^#{1,6}\s+', '', original)
         else:
             needle = original
-        start = previous.get((relative, needle), -1) + 1
+        last_source, last_output = previous.get((relative, needle), (-1, -1))
+        start = last_output if last_source == source_line else last_output + 1
         lines = outputs[path].splitlines()
         found = next((index for index in range(start, len(lines)) if needle in lines[index]), None)
         if found is None:
             raise ValueError(f'{relative}:{source_line}: cannot locate {syntax} in output')
-        previous[(relative, needle)] = found
+        previous[(relative, needle)] = (source_line, found)
         mapped.append((relative.with_suffix('.org'), found + 1, syntax, relative, source_line))
     return mapped
 
