@@ -42,21 +42,22 @@
             (escape-html (heading-text heading))))
   (write-string "</ul>" out))
 
-(defun render-page-document (site page)
-  (let* ((root (site-root-prefix page))
+(defun render-page-document (site page &optional root-override)
+  (let* ((root (or root-override (site-root-prefix page)))
          (title
           (if (string= (page-url-path page) "")
               (site-title site)
               (format nil "~A - ~A" (page-title page) (site-title site))))
-         (description (page-description-text page))
+         (description (page-description-text page site))
          (url (canonical-url site page)))
     (with-output-to-string (out)
       (progn
         (format out
-                "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>~A</title><meta name=\"description\" content=\"~A\"><link rel=\"canonical\" href=\"~A\"><link rel=\"alternate\" type=\"text/plain\" href=\"index.org\">"
+                "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>~A</title><meta name=\"description\" content=\"~A\"><link rel=\"canonical\" href=\"~A\"><link rel=\"alternate\" type=\"text/plain\" href=\"~Aindex.org\">"
                 (escape-html title)
                 (escape-html description)
-                (escape-html url))
+                (escape-html url)
+                (or root-override ""))
         (when (site-favicon site)
           (format out
                   "<link rel=\"icon\" href=\"~A~A\">"
@@ -137,21 +138,21 @@
                        label
                        (escape-html (page-title target))))
       (format out
-              "</nav><div class=\"footer-meta\"><a href=\"~A/edit/main/docs/src/~A\">Edit this page</a><a href=\"index.org\">View Org source</a></div></footer></main><aside class=\"toc\"><p>On this page</p><nav aria-label=\"On this page\">"
+              "</nav><div class=\"footer-meta\"><a href=\"~A/edit/main/docs/src/~A\">Edit this page</a><a href=\"~Aindex.org\">View Org source</a></div></footer></main><aside class=\"toc\"><p>On this page</p><nav aria-label=\"On this page\">"
               (escape-html (string-right-trim "/" (site-repo-url site)))
-              (escape-html (page-source-path page)))
+              (escape-html (page-source-path page))
+              (or root-override ""))
       (render-toc out page)
       (write-string "</nav></aside></div></body></html>" out))))
 
+
 (defun render-404-document (site)
-  (render-page-document site
-                        (make-page :title
-                                   "Page not found"
-                                   :url-path
-                                   ""
-                                   :source-path
-                                   "index.org"
-                                   :body-html
-                                   "<p>The requested page was not found.</p>")))
+  (let* ((url (site-site-url site))
+         (path (position #\/ url :start (+ 3 (search "://" url))))
+         (root (if path (subseq url path) "/")))
+    (render-page-document site
+                          (make-page :title "Page not found" :url-path "" :source-path "index.org"
+                                     :body-html "<p>The requested page was not found.</p>")
+                          root)))
 
 (progn (defparameter *theme-assets* (loop for name in (list "orgsite.css" "orgsite.js") collect (cons (format nil "assets/~A" name) (uiop:read-file-string (asdf:system-relative-pathname "orgsite" (format nil "assets/~A" name)))))) (defun theme-assets () (copy-tree *theme-assets*)))

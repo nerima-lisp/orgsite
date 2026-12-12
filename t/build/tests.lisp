@@ -47,13 +47,16 @@
          (path (if hash (subseq href 0 hash) href))
          (fragment (and hash (subseq href (1+ hash))))
          (target (if (zerop (length path)) html-file
-                     (merge-pathnames (if (uiop:string-suffix-p path "/")
-                                          (concatenate 'string path "index.html") path)
-                                      html-file))))
+                     (let* ((absolute (and (plusp (length path)) (char= (char path 0) #\/)))
+                            (relative (if absolute (subseq path 1) path)))
+                       (merge-pathnames (if (uiop:string-suffix-p path "/")
+                                            (concatenate 'string relative "index.html") relative)
+                                        (if absolute root html-file))))))
     (and (not (find #\* path)) (probe-file target)
          (uiop:string-prefix-p (namestring (truename root)) (namestring (truename target)))
          (or (null fragment) (zerop (length fragment))
              (search (format nil "id=\"~A\"" fragment) (uiop:read-file-string target))))))
+
 
 (defun links-resolve-p (root)
   (let ((files (remove-if-not (lambda (path) (uiop:string-suffix-p (namestring path) ".html"))
@@ -200,7 +203,7 @@
      (lambda (root docs out)
        (declare (ignore root docs))
        (file-text (merge-pathnames "index.html" out) "<a href=\"*Nope\">broken</a>")
-       (cl-weave:expect (links-resolve-p out) :to-be-falsy))))
+       (progn (cl-weave:expect (links-resolve-p out) :to-be-falsy) (file-text (merge-pathnames "index.html" out) "<a href=\"/missing/\">broken</a>") (cl-weave:expect (links-resolve-p out) :to-be-falsy) (file-text (merge-pathnames "index.html" out) "<a href=\"/\">home</a>") (cl-weave:expect (links-resolve-p out) :to-be-truthy)))))
 
   (cl-weave:it "builds identical output bytes twice"
     (fixture

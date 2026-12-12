@@ -27,8 +27,9 @@
                     (let* ((marker
                             (format nil
                                     "id=\"~A\""
-                                    (heading-id (first sections))))
-                           (start (or (search marker body) 0))
+                                    (escape-html (heading-id (first sections)))))
+                           (id-start (search marker body))
+                           (start (if id-start (or (search "<h2" body :end2 id-start :from-end t :test #'char-equal) 0) 0))
                            (intro (subseq body 0 start)))
                       (when
                           (plusp
@@ -42,20 +43,20 @@
                           do (let* ((marker
                                      (format nil
                                              "id=\"~A\""
-                                             (heading-id heading)))
-                                    (start
-                                     (or (search marker body :start2 position)
-                                         position))
+                                             (escape-html (heading-id heading))))
+                                    (id-start (search marker body :start2 position))
+                                    (start (if id-start (1+ (position #\> body :start id-start)) position))
                                     (next (second rest))
-                                    (end
+                                    (next-id
                                      (and next
                                           (search
                                            (format nil
                                                    "id=\"~A\""
-                                                   (heading-id next))
+                                                   (escape-html (heading-id next)))
                                            body
                                            :start2
-                                           start))))
+                                           start)))
+                                    (end (and next-id (search "<h2" body :end2 next-id :from-end t :test #'char-equal))))
                                (entry
                                 (format nil
                                         "~A - ~A"
@@ -68,3 +69,4 @@
                                 (subseq body start end))
                                (setf position (or end (length body))))))))))))
     (write-char #\] out)))
+
