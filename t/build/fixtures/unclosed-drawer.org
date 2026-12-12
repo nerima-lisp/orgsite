@@ -1,0 +1,4 @@
+#+TITLE: Home
+* X
+:PROPERTIES:
+:CUSTOM_ID: bad
