@@ -48,6 +48,7 @@
       pname = "orgsite";
       asd = ./orgsite.asd;
       root = ./.;
+      sourceInclude = [ ./t/build/fixtures ./t/fixtures ];
       meta = {
         description = "Org-based static site generator";
         homepage = "https://github.com/nerima-lisp/orgsite";
