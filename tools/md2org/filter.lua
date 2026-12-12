@@ -41,7 +41,7 @@ function Str(el)
   local parts = pandoc.List()
   while #text > 0 do
     local position, character
-    for _, symbol in ipairs({"—", "–", "…"}) do
+    for _, symbol in ipairs({"—", "–", "…", "‘", "’", "“", "”"}) do
       local found = text:find(symbol, 1, true)
       if found and (not position or found < position) then
         position, character = found, symbol
