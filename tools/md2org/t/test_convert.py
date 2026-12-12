@@ -80,7 +80,7 @@ class ConvertTests(unittest.TestCase):
             result = subprocess.run([sys.executable, str(TOOL / "md2org.py"), str(root)],
                                     text=True, capture_output=True, env=env)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn("<div>\n\n**bold**\n\n</div>", (root / "README.org").read_text())
+            self.assertIn("<div>\n\n,**bold**\n\n</div>", (root / "README.org").read_text())
 
     def test_collision_leaves_sources_unchanged(self):
         with tempfile.TemporaryDirectory() as directory:

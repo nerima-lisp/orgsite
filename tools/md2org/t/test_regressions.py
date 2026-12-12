@@ -9,6 +9,12 @@ from md2org import headings
 
 
 class FenceRegression(unittest.TestCase):
+    def test_protected_org_special_lines_are_escaped(self):
+        source = '```mermaid\n* Heading\n#+begin_src x\n,comma\n```\n'
+        _, replacements = protect(source)
+        block = next(iter(replacements.values()))
+        self.assertIn('\n,* Heading\n,#+begin_src x\n,,comma\n', block)
+
     def test_indented_fence_is_not_scanned(self):
         source = '- item\n\n    ```html\n    <div class="grid cards">\n    === "Tab"\n    ## hidden {#sample}\n    ```\n'
         self.assertEqual(preprocess(source), (source, []))
