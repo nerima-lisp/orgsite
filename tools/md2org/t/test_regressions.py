@@ -15,6 +15,15 @@ class FenceRegression(unittest.TestCase):
         block = next(iter(replacements.values()))
         self.assertIn('\n,* Heading\n,#+begin_src x\n,,comma\n', block)
 
+    def test_protection_tokens_do_not_collide_with_input(self):
+        source = 'MD2ORGPROTECTED00000000END <span>one</span> <b>two</b>\n'
+        protected, replacements = protect(source)
+        self.assertNotIn('MD2ORGPROTECTED00000000END', replacements)
+        self.assertEqual(len(replacements), 2)
+        for token in replacements:
+            self.assertNotIn(token, source)
+            self.assertIn(token, protected)
+
     def test_indented_fence_is_not_scanned(self):
         source = '- item\n\n    ```html\n    <div class="grid cards">\n    === "Tab"\n    ## hidden {#sample}\n    ```\n'
         self.assertEqual(preprocess(source), (source, []))

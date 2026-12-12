@@ -81,6 +81,23 @@ class ConvertTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("<div>\n\n,**bold**\n\n</div>", (root / "README.org").read_text())
 
+    def test_later_output_collision_leaves_all_sources_unchanged(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / 'docs'
+            docs.mkdir()
+            (docs / 'a.md').write_text('# A\n')
+            (docs / 'b.md').write_text('# B\n')
+            (docs / 'b.org').write_text('existing\n')
+            result = subprocess.run([sys.executable, str(TOOL / 'md2org.py'), str(root)],
+                                    env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'),
+                                    text=True, capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual((docs / 'a.md').read_text(), '# A\n')
+            self.assertEqual((docs / 'b.md').read_text(), '# B\n')
+            self.assertFalse((docs / 'a.org').exists())
+            self.assertEqual((docs / 'b.org').read_text(), 'existing\n')
+
     def test_collision_leaves_sources_unchanged(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
