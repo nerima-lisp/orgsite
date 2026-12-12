@@ -12,6 +12,7 @@ EXPLICIT_ID = re.compile(r'\s*\{\s*#([^\s}]+)\s*\}\s*$')
 INLINE_CODE = re.compile(r'(`+)(.*?)(?<!`)\1(?!`)')
 ORG_TARGET = re.compile(r'<<<[^<>\n]+>>>|<<[^<>\n]+>>')
 ORG_INLINE = re.compile(r'\[\[[^\n]+?\]\]|@@[^\n]+?@@|\{\{\{[^\n]+?\}\}\}|(?<!~)~[^~\s]+~(?!~)')
+ORG_EMPHASIS = re.compile(r'(?<![\w/])/(?!/)[^/\s]+/(?![\w/])|(?<![\w=])=[^=\s]+=(?![\w=])|(?<![\w+])\+[^+\s]+\+(?![\w+])')
 
 
 def unsupported_kinds(line, previous='', original=None):
@@ -146,6 +147,8 @@ def preprocess(source, with_origins=False):
         findings.extend((number, kind) for kind in unsupported_kinds(visible, previous, line))
         if ORG_INLINE.search(visible):
             findings.append((number, 'Org syntax'))
+        if ORG_EMPHASIS.search(re.sub(r'\]\([^)]*\)', ']', visible)):
+            findings.append((number, 'Org emphasis'))
         if ORG_TARGET.search(visible):
             findings.append((number, 'Org target'))
             visible = ORG_TARGET.sub('', visible)
