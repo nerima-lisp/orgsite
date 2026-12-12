@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from preprocess import EXPLICIT_ID, FENCE, HEADING, format_findings, preprocess, slug
+from protect import protect, restore
 
 
 HERE = Path(__file__).resolve().parent
@@ -126,19 +127,21 @@ def convert(root):
     for path in files:
         source = path.read_text(encoding='utf-8')
         prepared, findings = preprocess(source)
+        prepared, replacements = protect(prepared)
         ast = parse(prepared)
         explicit, anchors = headings(source, ast)
-        parsed[path] = (prepared, ast, explicit, anchors)
+        parsed[path] = (prepared, ast, explicit, anchors, replacements)
         all_findings.extend((path.relative_to(root), line, kind) for line, kind in findings)
     outputs = {}
-    for path, (prepared, ast, explicit, _) in parsed.items():
+    for path, (prepared, ast, explicit, _, replacements) in parsed.items():
         destination = path.with_suffix('.org')
         if destination.exists():
             raise ValueError(f'output already exists: {destination.relative_to(root)}')
         links = resolve_links(path, ast, parsed, root)
         env = dict(os.environ, MD2ORG_CONFIG=json.dumps({'explicit_ids': dict.fromkeys(explicit, True), 'links': links}))
-        outputs[path] = pandoc(prepared, '-f', FORMAT, '-t', 'org', '--wrap=none',
-                               '--lua-filter', str(HERE / 'filter.lua'), env=env)
+        output = pandoc(prepared, '-f', FORMAT, '-t', 'org', '--wrap=none',
+                        '--lua-filter', str(HERE / 'filter.lua'), env=env)
+        outputs[path] = restore(output, replacements)
     for path, output in outputs.items():
         path.with_suffix('.org').write_text(output, encoding='utf-8')
         path.unlink()

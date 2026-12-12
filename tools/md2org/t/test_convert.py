@@ -36,6 +36,52 @@ class ConvertTests(unittest.TestCase):
             self.assertFalse((docs / 'basic.md').exists())
             self.assertFalse((docs / 'other.md').exists())
 
+    def test_manual_syntax_is_preserved_and_reported(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "docs/src"
+            docs.mkdir(parents=True)
+            (docs / "manual.md").write_text((FIXTURES / "manual.md").read_text())
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+            result = subprocess.run([sys.executable, str(TOOL / "md2org.py"), str(root)],
+                                    text=True, capture_output=True, env=env)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout, "docs/src/manual.md:3: content tabs\n"
+                             "docs/src/manual.md:6: grid cards\n"
+                             "docs/src/manual.md:10: HTML\n"
+                             "docs/src/manual.md:12: Mermaid\n"
+                             "docs/src/manual.md:16: HTML\n"
+                             "docs/src/manual.md:18: keys\n"
+                             "docs/src/manual.md:20: empty heading slug\n")
+            output = (docs / "manual.org").read_text()
+            for content in ("=== \"First\"\n    tab content", "<div class=\"grid cards\" markdown>",
+                            "```mermaid\ngraph TD\n```", "<span>raw</span>", "++ctrl+c++"):
+                self.assertIn(content, output)
+            self.assertNotIn("MD2ORGPROTECTED", output)
+            self.assertEqual(output.count("#+begin_example"), 3)
+            self.assertEqual(output.count("#+end_example"), 3)
+
+    def test_html_contents_are_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text("# Title\n\n<span>**bold**</span>\n")
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+            result = subprocess.run([sys.executable, str(TOOL / "md2org.py"), str(root)],
+                                    text=True, capture_output=True, env=env)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("<span>**bold**</span>", (root / "README.org").read_text())
+            self.assertEqual(result.stdout, "README.md:3: HTML\n")
+
+    def test_multiline_html_is_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text("# Title\n\n<div>\n\n**bold**\n\n</div>\n")
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+            result = subprocess.run([sys.executable, str(TOOL / "md2org.py"), str(root)],
+                                    text=True, capture_output=True, env=env)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("<div>\n\n**bold**\n\n</div>", (root / "README.org").read_text())
+
     def test_collision_leaves_sources_unchanged(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

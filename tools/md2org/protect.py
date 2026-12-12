@@ -1,0 +1,112 @@
+import re
+
+from preprocess import FENCE, INLINE_CODE
+
+
+GRID = re.compile(r'<div\b[^>]*\bgrid\s+cards\b', re.I)
+HTML = re.compile(r'</?[A-Za-z][A-Za-z0-9-]*(?:\s[^>]*)?\s*/?>')
+HTML_PAIR = re.compile(r'<([A-Za-z][A-Za-z0-9-]*)(?:\s[^>]*)?>.*?</\1\s*>', re.I)
+KEYS = re.compile(r'\+\+[^\n]+?\+\+')
+TAB = re.compile(r'^\s*===\s+"')
+
+
+def protect(source):
+    lines = source.splitlines(keepends=True)
+    replacements = {}
+    index = 0
+    fence = None
+
+    def token(value):
+        number = len(replacements)
+        name = f'MD2ORGPROTECTED{number:08d}END'
+        while name in source or name in replacements:
+            number += 1
+            name = f'MD2ORGPROTECTED{number:08d}END'
+        replacements[name] = value
+        return name
+
+    def example(block):
+        body = ''.join(block)
+        if body and not body.endswith('\n'):
+            body += '\n'
+        body = re.sub(r'(?im)^(\s*#\+(?:begin|end)_)', r',\1', body)
+        return '#+begin_example\n' + body + '#+end_example'
+
+    output = []
+    while index < len(lines):
+        line = lines[index]
+        marker = FENCE.match(line)
+        if fence:
+            output.append(line)
+            if marker and marker.group(1)[0] == fence[0] and len(marker.group(1)) >= len(fence) and not marker.group(2).strip():
+                fence = None
+            index += 1
+            continue
+        if marker:
+            fence = marker.group(1)
+            if marker.group(2).strip().split(' ', 1)[0].lower() == 'mermaid':
+                start = index
+                index += 1
+                while index < len(lines):
+                    end = FENCE.match(lines[index])
+                    index += 1
+                    if end and end.group(1)[0] == fence[0] and len(end.group(1)) >= len(fence) and not end.group(2).strip():
+                        break
+                output.append(token(example(lines[start:index])) + '\n')
+                fence = None
+                continue
+            output.append(line)
+            index += 1
+            continue
+        if GRID.search(line):
+            start = index
+            index += 1
+            while index < len(lines) and not re.search(r'</div\s*>', lines[index], re.I):
+                index += 1
+            if index < len(lines):
+                index += 1
+            output.append(token(example(lines[start:index])) + '\n')
+            continue
+        opening = re.match(r"^\s*<([A-Za-z][A-Za-z0-9-]*)(?:\s[^>]*)?>\s*$", line)
+        if opening:
+            name = re.escape(opening.group(1))
+            tags = re.compile(r"</?" + name + r"(?:\s[^>]*)?>", re.I)
+            depth = 1
+            end = index + 1
+            while end < len(lines) and depth:
+                for match in tags.finditer(lines[end]):
+                    depth += -1 if match.group().startswith("</") else 1
+                end += 1
+            if depth == 0:
+                output.append(token(example(lines[index:end])) + "\n")
+                index = end
+                continue
+        if TAB.match(line):
+            start = index
+            indent = len(line) - len(line.lstrip())
+            index += 1
+            while index < len(lines) and (not lines[index].strip() or len(lines[index]) - len(lines[index].lstrip()) >= indent + 4):
+                index += 1
+            output.append(' ' * indent + token(example(lines[start:index])) + '\n')
+            continue
+        pieces = []
+        position = 0
+        for code in INLINE_CODE.finditer(line):
+            segment = line[position:code.start()]
+            segment = HTML_PAIR.sub(lambda match: token(match.group()), segment)
+            segment = HTML.sub(lambda match: token(match.group()), segment)
+            pieces.append(KEYS.sub(lambda match: token(match.group()), segment))
+            pieces.append(code.group())
+            position = code.end()
+        segment = HTML_PAIR.sub(lambda match: token(match.group()), line[position:])
+        segment = HTML.sub(lambda match: token(match.group()), segment)
+        pieces.append(KEYS.sub(lambda match: token(match.group()), segment))
+        output.append(''.join(pieces))
+        index += 1
+    return ''.join(output), replacements
+
+
+def restore(output, replacements):
+    for name, value in replacements.items():
+        output = output.replace(name, value)
+    return output
