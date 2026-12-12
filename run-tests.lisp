@@ -5,6 +5,7 @@
   (asdf:load-system "cl-weave")
   (load (merge-pathnames "t/build/tests.lisp" root))
   (load (merge-pathnames "t/build/render-tests.lisp" root))
+  (load (merge-pathnames "t/build/review-tests.lisp" root))
   (unless (uiop:symbol-call :cl-weave :run-all :reporter :spec :pass-with-no-tests nil)
     (uiop:quit 1)))
 (uiop:quit 0)

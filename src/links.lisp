@@ -18,11 +18,12 @@
       (when valid (format nil "~{~A~^/~}" (reverse parts))))))
 
 (defun page-url-for-source (source)
-  (if (string= source "index.org") ""
-      (let ((without-extension (subseq source 0 (- (length source) 4))))
-        (if (uiop:string-suffix-p without-extension "/index")
-            (concatenate 'string (subseq without-extension 0 (- (length without-extension) 5)))
-            (concatenate 'string without-extension "/")))))
+  (when (and (safe-source-path-p source) (uiop:string-suffix-p source ".org"))
+    (if (string= source "index.org") ""
+        (let ((without-extension (subseq source 0 (- (length source) 4))))
+          (if (uiop:string-suffix-p without-extension "/index")
+              (subseq without-extension 0 (- (length without-extension) 5))
+              (concatenate (quote string) without-extension "/"))))))
 
 (defun relative-page-url (from to)
   (let ((a (path-components from)) (b (path-components to)))

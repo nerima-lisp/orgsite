@@ -19,8 +19,10 @@
   (let ((root (merge-pathnames "src/" docs)))
     (sort (loop for file in (recursive-files root)
                 for relative = (enough-namestring file root)
-                when (uiop:string-suffix-p relative ".org") collect relative)
-          #'string<)))
+                when (uiop:string-suffix-p relative ".org")
+                  if (page-url-for-source relative) collect relative
+                  else do (build-error relative 1 "Unsafe source path"))
+          (function string<))))
 
 (defun document-keyword (document key)
   (let ((node (find key (nodes-of-type (org-kit:document-root document) :keyword)
@@ -63,20 +65,19 @@
     (setf (page-headings page) (nreverse headings))
     (org-kit:map-nodes
      (lambda (node)
+       (let ((begin (org-kit:node-begin node)) (post (org-kit:node-post-affiliated node)))
+         (when (and begin post (< begin post))
+           (loop for offset = begin then (1+ end)
+                 while (< offset post)
+                 for end = (position #\Newline source :start offset :end post)
+                 do (build-error path (org-kit:offset-line-column document offset) "Unsupported affiliated keyword")
+                 while end)))
        (let ((type (org-kit:node-type node)))
-         (when (or (member type '(:babel-call :inline-babel-call :dynamic-block :export-block
-                                 :export-snippet :latex-fragment :latex-environment :macro
-                                 :inline-src-block :center-block :verse-block :clock :planning) :test #'eq)
-                   (and (eq type :keyword)
-                        (member (string-upcase (org-kit:node-property node :key))
-                                '("INCLUDE" "SETUPFILE" "CALL") :test #'equal))
+         (when (or (member type (quote (:babel-call :inline-babel-call :dynamic-block :export-block :export-snippet :latex-fragment :latex-environment :macro :inline-src-block :center-block :verse-block :clock :planning)) :test (function eq))
+                   (and (eq type :keyword) (not (member (string-upcase (org-kit:node-property node :key)) (quote ("TITLE" "DESCRIPTION")) :test (function equal))))
                    (and (member type (quote (:drawer :property-drawer)) :test (function eq))
-                        (not (find ":END:" (uiop:split-string (org-kit:node-text node) :separator (list #\Newline))
-                                   :test (function string-equal)
-                                   :key (lambda (line) (string-trim (list #\Space #\Tab #\Return) line)))))
-                   (and (eq type :special-block)
-                        (not (member (string-downcase (org-kit:node-property node :type))
-                                     '("note" "tip" "warning" "danger" "info") :test #'equal))))
+                        (not (find ":END:" (uiop:split-string (org-kit:node-text node) :separator (list #\Newline)) :test (function string-equal) :key (lambda (line) (string-trim (list #\Space #\Tab #\Return) line)))))
+                   (and (eq type :special-block) (not (member (string-downcase (org-kit:node-property node :type)) (quote ("note" "tip" "warning" "danger" "info")) :test (function equal)))))
            (build-error path (node-line node) "Unsupported syntax ~A" type))))
      (org-kit:document-root document))
     record))
@@ -98,6 +99,9 @@
               (build-error (concatenate (quote string) "assets/" relative) 1 "Unsupported asset")))))
     (dolist (path paths)
       (handler-case (push (read-page-record docs path) *source-records*)
+        (sb-int:character-decoding-error () (build-error path 1 "Invalid UTF-8"))
+        (org-kit:org-parse-error (condition)
+          (build-error path (or (org-kit:org-parse-error-line condition) 1) "~A" (org-kit:org-kit-error-message condition)))
         (org-kit:org-kit-error (condition)
           (build-error path 1 "~A" (org-kit:org-kit-error-message condition)))))
     (setf *source-records* (nreverse *source-records*))
@@ -147,7 +151,8 @@
               previous page)))
     (dolist (record *source-records*) (check-links record))
     (unless *build-errors*
-      (dolist (record *source-records*) (render-body record))
+      (flet ((collect-target-ids (record) (render-body record)))
+        (dolist (record *source-records*) (collect-target-ids record)))
       (dolist (record *source-records*)
         (setf (page-body-html (source-record-page record)) (render-body record))))
     site))
@@ -219,6 +224,7 @@
          (published nil))
     (unwind-protect
          (progn
+           (sb-posix:chmod (directory-os-name stage) #o755)
            (when backup
              (sb-posix:rmdir (directory-os-name backup))
              (sb-posix:rename (directory-os-name output) (directory-os-name backup))
