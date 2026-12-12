@@ -11,10 +11,10 @@ ADMONITION = re.compile(r'^\s*(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+(?:inline|end))*
 EXPLICIT_ID = re.compile(r'\s*\{#([^}]+)\}\s*$')
 INLINE_CODE = re.compile(r'(`+)(.*?)(?<!`)\1(?!`)')
 ORG_TARGET = re.compile(r'<<<[^<>\n]+>>>|<<[^<>\n]+>>')
-ORG_INLINE = re.compile(r'\[\[[^\n]+?\]\]|@@[^\n]+?@@|\{\{\{[^\n]+?\}\}\}|~[^~\s]+~')
+ORG_INLINE = re.compile(r'\[\[[^\n]+?\]\]|@@[^\n]+?@@|\{\{\{[^\n]+?\}\}\}|(?<!~)~[^~\s]+~(?!~)')
 
 
-def unsupported_kinds(line, previous=''):
+def unsupported_kinds(line, previous='', original=None):
     kinds = []
     patterns = (
         ('table of contents', r'^\s*\[TOC\]\s*$'),
@@ -28,7 +28,7 @@ def unsupported_kinds(line, previous=''):
     for kind, pattern in patterns:
         if re.search(pattern, line, re.I):
             kinds.append(kind)
-    if re.match(r'^\s*:\s+\S', line) and previous.strip():
+    if re.match(r'^\s*:\s+\S', line if original is None else original) and previous.strip():
         kinds.append('definition list')
     return kinds
 
@@ -128,7 +128,7 @@ def preprocess(source):
             if not EXPLICIT_ID.search(title) and not slug(title):
                 findings.append((number, 'empty heading slug'))
         visible = INLINE_CODE.sub('', line)
-        findings.extend((number, kind) for kind in unsupported_kinds(visible, previous))
+        findings.extend((number, kind) for kind in unsupported_kinds(visible, previous, line))
         if ORG_INLINE.search(visible):
             findings.append((number, 'Org syntax'))
         if ORG_TARGET.search(visible):

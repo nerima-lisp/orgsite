@@ -105,7 +105,7 @@ def protect(source):
             output.append('\n' + token(example(lines[index:end])) + '\n\n')
             index = end
             continue
-        kinds = unsupported_kinds(INLINE_CODE.sub('', line), previous)
+        kinds = unsupported_kinds(INLINE_CODE.sub('', line), previous, line)
         if 'md2org-admonition' in line:
             kinds = [kind for kind in kinds if kind != 'fenced notation']
         if kinds:
