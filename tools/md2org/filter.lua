@@ -21,6 +21,9 @@ function Div(el)
   end
   local kind = el.attributes.kind
   local title = el.attributes.title or ''
+  if el.attributes.titlehex then
+    title = el.attributes.titlehex:gsub('%x%x', function(byte) return string.char(tonumber(byte, 16)) end)
+  end
   local blocks = {pandoc.RawBlock('org', '#+begin_' .. kind .. (title ~= '' and ' ' .. title or ''))}
   blocks = pandoc.List(blocks)
   blocks:extend(el.content)

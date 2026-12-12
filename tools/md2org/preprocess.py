@@ -7,7 +7,7 @@ from pathlib import Path
 
 FENCE = re.compile(r'^[ \t]*(`{3,}|~{3,})(.*)$')
 HEADING = re.compile(r'^ {0,3}(#{1,6})\s+(.+?)\s*#*\s*$')
-ADMONITION = re.compile(r'^ {0,3}!!!\s+([\w-]+)(?:\s+"([^"]*)")?\s*$')
+ADMONITION = re.compile(r'^\s*(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+(?:inline|end))*\s*(?:"(.*)")?\s*$')
 EXPLICIT_ID = re.compile(r'\s*\{#([^}]+)\}\s*$')
 INLINE_CODE = re.compile(r'(`+)(.*?)(?<!`)\1(?!`)')
 
@@ -22,32 +22,65 @@ def preprocess(source):
     output = []
     findings = []
     fence = None
-    in_admonition = False
+    stack = []
+    unsupported = None
+    runs = re.findall(r'`+', source)
+    example_marker = '`' * max(3, max((len(run) for run in runs), default=0) + 1)
+
+    def close():
+        _, indent, marker = stack.pop()
+        if output and not output[-1].endswith(('\n', '\r')):
+            output.append('\n')
+        output.append(' ' * indent + marker + '\n')
+
     for number, original in enumerate(source.splitlines(keepends=True), 1):
-        line = original
-        if in_admonition:
-            if line.strip() and not line.startswith('    '):
-                output.append(':::\n\n')
-                in_admonition = False
-            elif line.strip():
-                line = line[4:]
-        match = FENCE.match(line)
+        leading = len(original) - len(original.lstrip(' \t'))
+        line = original[:leading].expandtabs(4) + original[leading:]
+        indent = len(line) - len(line.lstrip(' '))
+        if unsupported is not None:
+            base, prefix = unsupported
+            if not line.strip() or indent >= base + 4:
+                output.append(' ' * prefix + line[base:] if line.strip() else line)
+                continue
+            output.append(' ' * prefix + example_marker + '\n')
+            unsupported = None
+        if not fence and line.strip():
+            while stack and indent < stack[-1][0] + 4:
+                close()
+                output.append('\n')
+        if stack and line.strip():
+            line = line[4 * len(stack):]
+        marker = FENCE.match(line)
         if fence:
             output.append(line)
-            if match and match.group(1)[0] == fence[0] and len(match.group(1)) >= len(fence) and not match.group(2).strip():
+            if marker and marker.group(1)[0] == fence[0] and len(marker.group(1)) >= len(fence) and not marker.group(2).strip():
                 fence = None
             continue
-        if match:
-            fence = match.group(1)
-            if match.group(2).strip().split(' ', 1)[0].lower() == 'mermaid':
+        if marker:
+            fence = marker.group(1)
+            if marker.group(2).strip().split(' ', 1)[0].lower() == 'mermaid':
                 findings.append((number, 'Mermaid'))
             output.append(line)
             continue
         match = ADMONITION.match(line.rstrip('\r\n'))
-        if match and not in_admonition:
+        if match:
             kind, title = match.groups()
-            output.append(f'::: {{.md2org-admonition kind="{kind}" title="{title or ""}"}}\n')
-            in_admonition = True
+            title = (title or '').replace('\\"', '"')
+            relative_indent = max(0, indent - 4 * len(stack))
+            delimiter = ':' * (3 + len(stack))
+            if '"' in title:
+                attribute = 'titlehex="' + title.encode().hex() + '"'
+            else:
+                attribute = 'title="' + title + '"'
+            output.append(' ' * relative_indent + f'{delimiter} {{.md2org-admonition kind="{kind}" {attribute}}}\n')
+            stack.append((indent, relative_indent, delimiter))
+            continue
+        if re.match(r'^\s*(?:!!!|\?\?\?\+?)(?:\s|$)', line):
+            prefix = max(0, indent - 4 * len(stack))
+            findings.append((number, 'unsupported admonition'))
+            output.append(' ' * prefix + example_marker + '\n')
+            output.append(line)
+            unsupported = (indent, prefix)
             continue
         heading = HEADING.match(line.rstrip('\r\n'))
         if heading:
@@ -64,10 +97,12 @@ def preprocess(source):
         if re.search(r'\+\+[^\n]+?\+\+', visible):
             findings.append((number, 'keys'))
         output.append(line)
-    if in_admonition:
+    if unsupported is not None:
         if output and not output[-1].endswith(('\n', '\r')):
             output.append('\n')
-        output.append(':::\n')
+        output.append(' ' * unsupported[1] + example_marker + '\n')
+    while stack:
+        close()
     return ''.join(output), findings
 
 
