@@ -5,7 +5,7 @@ import unicodedata
 from pathlib import Path
 
 
-FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,})(.*)$')
+FENCE = re.compile(r'^[ \t]*(`{3,}|~{3,})(.*)$')
 HEADING = re.compile(r'^ {0,3}(#{1,6})\s+(.+?)\s*#*\s*$')
 ADMONITION = re.compile(r'^ {0,3}!!!\s+([\w-]+)(?:\s+"([^"]*)")?\s*$')
 EXPLICIT_ID = re.compile(r'\s*\{#([^}]+)\}\s*$')
