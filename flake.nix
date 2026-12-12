@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     cl-nix-forge.url = "github:nerima-lisp/cl-nix-forge/v0.7.4";
     cl-nix-forge.inputs.nixpkgs.follows = "nixpkgs";
-    cl-org-kit.url = "github:nerima-lisp/cl-org-kit/6767bf31b8a28cffc4ab3a172212f2ea89d67055";
+    cl-org-kit.url = "github:nerima-lisp/cl-org-kit/38cf7fe6889006b0ffc3fe9e81734babf4c82445";
     cl-org-kit.inputs.nixpkgs.follows = "nixpkgs";
     cl-http-kit.url = "github:nerima-lisp/cl-http-kit/9646a9bdf95107b3f171e2615b3f51bc029d9839";
     cl-http-kit.flake = false;
@@ -39,47 +39,76 @@
         "x86_64-linux"
         "aarch64-darwin"
       ];
+      base = cl-nix-forge.lib.${builtins.head systems}.mkPackageFlake {
+        inherit self systems nixpkgs;
+        pname = "orgsite";
+        asd = ./orgsite.asd;
+        root = ./.;
+        meta = {
+          description = "Org-based static site generator";
+          homepage = "https://github.com/nerima-lisp/orgsite";
+          license = nixpkgs.lib.licenses.mit;
+        };
+        lispDependencies = ctx: [
+          cl-org-kit.packages.${ctx.system}.default
+          cl-cli.packages.${ctx.system}.cl-cli
+          cl-json-kit.packages.${ctx.system}.default
+          (ctx.cl.lispDerivation {
+            pname = "cl-http-kit";
+            version = ctx.cl.fromAsdSystem "${cl-http-kit}/cl-http-kit.asd";
+            src = cl-http-kit;
+            lispSystem = "cl-http-kit/network";
+            lispDependencies = [
+              (ctx.cl.lispDerivation {
+                pname = "cl-http-message-kit";
+                version = ctx.cl.fromAsdSystem "${cl-http-message-kit}/cl-http-message-kit.asd";
+                src = cl-http-message-kit;
+                lispSystem = "cl-http-message-kit";
+                lispDependencies = [
+                  (ctx.cl.lispDerivation {
+                    pname = "cl-hpack-codec-kit";
+                    version = ctx.cl.fromAsdSystem "${cl-hpack-codec-kit}/cl-hpack-codec-kit.asd";
+                    src = cl-hpack-codec-kit;
+                    lispSystem = "cl-hpack-codec-kit";
+                  })
+                ];
+              })
+            ];
+          })
+        ];
+        executable = {
+          programPath = "src/orgsite";
+        };
+        treefmt.evalModule = treefmt-nix.lib.evalModule;
+      };
     in
-    cl-nix-forge.lib.${builtins.head systems}.mkPackageFlake {
-      inherit self systems nixpkgs;
-      pname = "orgsite";
-      asd = ./orgsite.asd;
-      root = ./.;
-      meta = {
-        description = "Org-based static site generator";
-        homepage = "https://github.com/nerima-lisp/orgsite";
-        license = nixpkgs.lib.licenses.mit;
-      };
-      lispDependencies = ctx: [
-        cl-org-kit.packages.${ctx.system}.default
-        cl-cli.packages.${ctx.system}.cl-cli
-        cl-json-kit.packages.${ctx.system}.default
-        (ctx.cl.lispDerivation {
-          pname = "cl-http-kit";
-          version = ctx.cl.fromAsdSystem "${cl-http-kit}/cl-http-kit.asd";
-          src = cl-http-kit;
-          lispSystem = "cl-http-kit/network";
-          lispDependencies = [
-            (ctx.cl.lispDerivation {
-              pname = "cl-http-message-kit";
-              version = ctx.cl.fromAsdSystem "${cl-http-message-kit}/cl-http-message-kit.asd";
-              src = cl-http-message-kit;
-              lispSystem = "cl-http-message-kit";
-              lispDependencies = [
-                (ctx.cl.lispDerivation {
-                  pname = "cl-hpack-codec-kit";
-                  version = ctx.cl.fromAsdSystem "${cl-hpack-codec-kit}/cl-hpack-codec-kit.asd";
-                  src = cl-hpack-codec-kit;
-                  lispSystem = "cl-hpack-codec-kit";
-                })
-              ];
-            })
-          ];
-        })
-      ];
-      executable = {
-        programPath = "src/orgsite";
-      };
-      treefmt.evalModule = treefmt-nix.lib.evalModule;
+    base
+    // {
+      checks = nixpkgs.lib.genAttrs systems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        base.checks.${system}
+        // {
+          theme =
+            pkgs.runCommand "orgsite-theme-tests"
+              {
+                nativeBuildInputs = [
+                  pkgs.sbcl
+                  pkgs.python3
+                ];
+              }
+              ''
+                cd ${./.}
+                export ORGSITE_TEST_PREVIEW="$TMPDIR/orgsite-preview"
+                mkdir -p "$ORGSITE_TEST_PREVIEW"
+                sbcl --script t/theme/highlight.lisp
+                sbcl --script t/theme/render.lisp
+                python3 t/theme/check.py
+                touch $out
+              '';
+        }
+      );
     };
 }
