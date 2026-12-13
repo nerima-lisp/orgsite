@@ -58,6 +58,29 @@ class InlineCodeTests(unittest.TestCase):
                 _, findings = preprocess(source + '\n')
                 self.assertEqual(any(kind == 'inline code needs manual review' for _, kind in findings), expected)
 
+    def test_link_label_boundaries_are_not_reported(self):
+        cases = (("[`example`](guide.md)", False),
+                 ("[`a=~b`](guide.md)", True),
+                 ("[`example`]", True),
+                 ("[`example`](guide.md) and `x`tail", True))
+        for source, expected in cases:
+            with self.subTest(source=source):
+                _, findings = preprocess(source + "\n")
+                self.assertEqual(any(kind == "inline code needs manual review"
+                                     for _, kind in findings), expected)
+
+    def test_multiline_code_does_not_confuse_following_code(self):
+        cases = (("given `:set-fn\nnil` or `:unset-fn nil` here\n", False),
+                 ("given `:set-fn\nnil` or `x`tail\n", True),
+                 ("given `closed` already\n`x`tail\n", True),
+                 ("escaped \\`open\ntext` or `x`tail\n", True),
+                 ("given `:set-fn\nnil`tail and `other`\n", True))
+        for source, expected in cases:
+            with self.subTest(source=source):
+                _, findings = preprocess(source)
+                self.assertEqual(any(kind == "inline code needs manual review"
+                                     for _, kind in findings), expected)
+
     def test_word_adjacent_inline_code_warns_without_rewriting(self):
         for source, expected in (("`format`ted", "=format=ted"),
                                  ("pre`format`", "pre=format=")):

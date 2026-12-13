@@ -143,12 +143,20 @@ def preprocess(source, with_origins=False):
                 findings.append((number, 'unsupported heading level'))
             if not EXPLICIT_ID.search(title) and not slug(title):
                 findings.append((number, 'empty heading slug'))
-        for code in INLINE_CODE.finditer(line):
+        inline_line = line
+        if ("``" not in previous and "\\" not in previous and previous.count("`") % 2 == 1
+                and not FENCE.match(previous) and re.search(r"(?:^|[\s(])`[^`\n]*$", previous.rstrip("\r\n"))):
+            closing = re.match(r"^[^`\n]*`(?!`)(?=$|[\s.,:!?;\x27\x22)}\[\\-])", line)
+            if closing:
+                inline_line = " " * closing.end() + line[closing.end():]
+        for code in INLINE_CODE.finditer(inline_line):
             content = code.group(2)
             if content.startswith(' ') and content.endswith(' ') and content.strip(' '):
                 content = content[1:-1]
             preceding = line[code.start() - 1:code.start()] if code.start() else ''
             following = line[code.end():code.end() + 1]
+            if preceding == "[" and re.match(r"\]\([^\n)]*\)", line[code.end():]):
+                preceding = following = ""
             if ((preceding and not preceding.isspace() and preceding not in '-(\x27\x22{')
                     or (content and (content[0].isspace() or content[-1].isspace()))
                     or ('=' in code.group(2) and '~' in code.group(2))
