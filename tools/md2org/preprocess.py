@@ -148,6 +148,7 @@ def preprocess(source, with_origins=False):
                 and previous.count("`") % 2 == 1 and not previous.startswith(("    ", "\t"))
                 and not HEADING.match(previous.rstrip("\r\n")) and not FENCE.match(previous)
                 and not re.match(r"^ {0,3}(?:[-+*]|[0-9]+[.)])\s", previous)
+                and not re.match(r"^[ \t]*(?:(?:[-+*]|[0-9]+[.)])\s|>|#{1,6}(?:\s|$))", original)
                 and re.search(r"(?:^|[\s(])`[^`\n]*$", previous.rstrip("\r\n"))):
             closing = re.match(r"^[^`\n]*`(?!`)(?=$|[\s.,:!?;\x27\x22)}\[\\-])", line)
             if closing:
@@ -158,9 +159,9 @@ def preprocess(source, with_origins=False):
                 content = content[1:-1]
             preceding = line[code.start() - 1:code.start()] if code.start() else ''
             following = line[code.end():code.end() + 1]
-            if (preceding == "[" and line[code.start() - 2:code.start() - 1] != "!"
+            if (preceding == "[" and line[code.start() - 2:code.start() - 1] not in ("!", "\\")
                     and "[" not in content and "]" not in content
-                    and re.match(r"\]\([^\n)]*\)", line[code.end():])):
+                    and re.match(r"\]\([^\s<>()>\\]+(?:[ \t]+(?:\x22[^\x22\n]*\x22|\x27[^\x27\n]*\x27))?\)", line[code.end():])):
                 preceding = following = ""
             if ((preceding and not preceding.isspace() and preceding not in '-(\x27\x22{')
                     or (content and (content[0].isspace() or content[-1].isspace()))
