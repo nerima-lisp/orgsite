@@ -58,6 +58,18 @@ class InlineCodeTests(unittest.TestCase):
                 _, findings = preprocess(source + '\n')
                 self.assertEqual(any(kind == 'inline code needs manual review' for _, kind in findings), expected)
 
+    def test_word_adjacent_inline_code_warns_without_rewriting(self):
+        for source, expected in (("`format`ted", "=format=ted"),
+                                 ("pre`format`", "pre=format=")):
+            with self.subTest(source=source), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / "README.md").write_text("# Title\n\n" + source + "\n")
+                result = subprocess.run([sys.executable, str(TOOL / "md2org.py"), str(root)],
+                                        text=True, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("inline code needs manual review (README.md:3)", result.stdout)
+                self.assertIn(expected, (root / "README.org").read_text())
+
     def test_code_with_both_delimiters_is_not_rewritten(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
