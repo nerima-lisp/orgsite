@@ -59,7 +59,11 @@ class InlineCodeTests(unittest.TestCase):
                 self.assertEqual(any(kind == 'inline code needs manual review' for _, kind in findings), expected)
 
     def test_link_label_boundaries_are_not_reported(self):
-        cases = (("[`example`](guide.md)", False),
+        cases = (("# [`example`](guide.md)", True),
+                 ("[`example`](guide.md)\n======================", True),
+                 ("First [`example`](guide.md)\ncontinued\n======", True),
+                 ("## [`example`](guide.md)", False),
+                 ("[`example`](guide.md)", False),
                  ("[`a]]b`](a.md)", True),
                  ("![`x`](a.png)", True),
                  ("\\[`x`](a.md)", True),
@@ -78,7 +82,7 @@ class InlineCodeTests(unittest.TestCase):
                 self.assertEqual(any(kind == "inline code needs manual review"
                                      for _, kind in findings), expected)
 
-    def test_multiline_code_does_not_confuse_following_code(self):
+    def test_multiline_code_reports_ambiguous_boundaries(self):
         cases = (("word `x\n- y`:x`tail\n", True),
                  ("word `x\n* y`:x`tail\n", True),
                  ("word `x\n+ y`:x`tail\n", True),
@@ -91,7 +95,7 @@ class InlineCodeTests(unittest.TestCase):
                  ("- item `x\n- next `:y`tail\n", True),
                  ("| a `b |\nword `.c`tail\n", True),
                  ("    echo `date\nword `:x`tail here\n", True),
-                 ("given `:set-fn\nnil` or `:unset-fn nil` here\n", False),
+                 ("given `:set-fn\nnil` or `:unset-fn nil` here\n", True),
                  ("given `:set-fn\nnil` or `x`tail\n", True),
                  ("given `closed` already\n`x`tail\n", True),
                  ("escaped \\`open\ntext` or `x`tail\n", True),

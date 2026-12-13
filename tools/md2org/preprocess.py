@@ -65,6 +65,13 @@ def preprocess(source, with_origins=False):
         output.synthetic(' ' * indent + marker + '\n')
 
     lines = source.splitlines(keepends=True)
+    setext_h1_lines = set()
+    for index, candidate in enumerate(lines):
+        if re.match(r"^ {0,3}=+[ \t]*$", candidate.rstrip("\r\n")):
+            start = index - 1
+            while start >= 0 and lines[start].strip() and not re.match(r"^ {0,3}(?:#{1,6}\s|[-+*]\s|[0-9]+[.)]\s|>|`{3,}|~{3,})", lines[start]):
+                setext_h1_lines.add(start + 1)
+                start -= 1
     for number, original in enumerate(lines, 1):
         leading = len(original) - len(original.lstrip(' \t'))
         line = original[:leading].expandtabs(4) + original[leading:]
@@ -143,23 +150,15 @@ def preprocess(source, with_origins=False):
                 findings.append((number, 'unsupported heading level'))
             if not EXPLICIT_ID.search(title) and not slug(title):
                 findings.append((number, 'empty heading slug'))
-        inline_line = line
-        if ("``" not in previous and "\\" not in previous and "|" not in previous
-                and previous.count("`") % 2 == 1 and not previous.startswith(("    ", "\t"))
-                and not HEADING.match(previous.rstrip("\r\n")) and not FENCE.match(previous)
-                and not re.match(r"^ {0,3}(?:[-+*]|[0-9]+[.)])\s", previous)
-                and not re.match(r"^[ \t]*(?:(?:[-+*]|[0-9]+[.)])\s|>|#{1,6}(?:\s|$))", original)
-                and re.search(r"(?:^|[\s(])`[^`\n]*$", previous.rstrip("\r\n"))):
-            closing = re.match(r"^[^`\n]*`(?!`)(?=$|[\s.,:!?;\x27\x22)}\[\\-])", line)
-            if closing:
-                inline_line = " " * closing.end() + line[closing.end():]
-        for code in INLINE_CODE.finditer(inline_line):
+        for code in INLINE_CODE.finditer(line):
             content = code.group(2)
             if content.startswith(' ') and content.endswith(' ') and content.strip(' '):
                 content = content[1:-1]
             preceding = line[code.start() - 1:code.start()] if code.start() else ''
             following = line[code.end():code.end() + 1]
-            if (preceding == "[" and line[code.start() - 2:code.start() - 1] not in ("!", "\\")
+            if (preceding == "[" and not (heading and len(heading.group(1)) == 1)
+                    and number not in setext_h1_lines
+                    and line[code.start() - 2:code.start() - 1] not in ("!", "\\")
                     and "[" not in content and "]" not in content
                     and re.match(r"\]\([^\s<>()>\\]+(?:[ \t]+(?:\x22[^\x22\n]*\x22|\x27[^\x27\n]*\x27))?\)", line[code.end():])):
                 preceding = following = ""
