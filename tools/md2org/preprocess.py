@@ -40,21 +40,33 @@ def slug(text):
     return re.sub(r'[-\s]+', '-', text)
 
 
+# Shared with filter.lua through MD2ORG_CONFIG, so the ranges have one owner.
+CJK_RANGES = (
+    (0x1100, 0x11FF),
+    (0x2E80, 0x9FFF),
+    (0xAC00, 0xD7AF),
+    (0xF900, 0xFAFF),
+    (0xFE30, 0xFE4F),
+    (0xFF00, 0xFFEF),
+    (0x1B000, 0x1B16F),
+    (0x20000, 0x2FA1F),
+    (0x30000, 0x323AF),
+)
+
+
 def is_cjk(character):
     if not character or character.isspace():
         return False
     code = ord(character)
-    return (0x2E80 <= code <= 0x9FFF or 0xF900 <= code <= 0xFAFF
-            or 0xFE30 <= code <= 0xFE4F or 0xFF00 <= code <= 0xFFEF
-            or 0x20000 <= code <= 0x2FA1F)
+    return any(start <= code <= end for start, end in CJK_RANGES)
 
 
 def inline_code_boundaries(line):
-    """Return the CJK boundaries and the unfixable warning reasons on a line.
+    """Return the CJK-adjacent spans and the unfixable warning reasons on a line.
 
-    Each span is (content, needs_left_space, needs_right_space).  A truthy
-    second value means the line was flagged for a reason that spacing the
-    code cannot fix, so its warning must be kept.
+    Each span is (content, left_neighbor, right_neighbor), with None where no
+    space is needed.  The second return value is true when the line was flagged
+    for a reason that spacing the code cannot fix, so its warning must be kept.
     """
     spans = []
     other = False
@@ -64,23 +76,23 @@ def inline_code_boundaries(line):
             content = content[1:-1]
         preceding = line[code.start() - 1:code.start()] if code.start() else ''
         following = line[code.end():code.end() + 1]
-        needs_left = needs_right = False
+        left_neighbor = right_neighbor = None
         if content and (content[0].isspace() or content[-1].isspace()):
             other = True
         if '=' in code.group(2) and '~' in code.group(2):
             other = True
         if preceding and not preceding.isspace() and preceding not in '-(\x27\x22{':
             if is_cjk(preceding):
-                needs_left = True
+                left_neighbor = preceding
             else:
                 other = True
         if following and not following.isspace() and following not in '-.,:!?;\x27\x22)}[\\':
             if is_cjk(following):
-                needs_right = True
+                right_neighbor = following
             else:
                 other = True
-        if needs_left or needs_right:
-            spans.append((content, needs_left, needs_right))
+        if left_neighbor is not None or right_neighbor is not None:
+            spans.append((content, left_neighbor, right_neighbor))
     return spans, other
 
 

@@ -1,6 +1,8 @@
 local config = pandoc.json.decode(os.getenv('MD2ORG_CONFIG'))
 local first_h1 = true
 
+-- The ranges come from preprocess.py through MD2ORG_CONFIG, so both sides
+-- classify the same characters.
 local function is_cjk(character)
   if not character or character == '' then
     return false
@@ -9,11 +11,12 @@ local function is_cjk(character)
   if code == 0x3000 then
     return false
   end
-  return (code >= 0x2E80 and code <= 0x9FFF)
-      or (code >= 0xF900 and code <= 0xFAFF)
-      or (code >= 0xFE30 and code <= 0xFE4F)
-      or (code >= 0xFF00 and code <= 0xFFEF)
-      or (code >= 0x20000 and code <= 0x2FA1F)
+  for _, range in ipairs(config.cjk_ranges or {}) do
+    if code >= range[1] and code <= range[2] then
+      return true
+    end
+  end
+  return false
 end
 
 local function edge_character(inline, last)
@@ -30,16 +33,20 @@ local function edge_character(inline, last)
   return text:sub(1, utf8.offset(text, 2) - 1)
 end
 
--- The marked pass records which code spans actually received a space, so
--- md2org only drops a warning for an insertion it can observe.
-local function marker(inline, side)
+-- The marked pass records which code spans actually received a space and the
+-- character on that side, so md2org only drops a warning for an insertion it
+-- can observe on the same line.
+local function marker(inline, side, neighbor)
   if inline.t ~= 'Code' or not config.space_marker then
     return nil
   end
-  local hex = inline.text:gsub('.', function(character)
-    return string.format('%02x', string.byte(character))
-  end)
-  return pandoc.RawInline('org', 'MD2ORGSPACED' .. config.space_marker .. side .. ':' .. hex .. 'END')
+  local function hex(text)
+    return text:gsub('.', function(character)
+      return string.format('%02x', string.byte(character))
+    end)
+  end
+  return pandoc.RawInline('org', 'MD2ORGSPACED' .. config.space_marker .. side .. ':'
+      .. hex(inline.text) .. ':' .. hex(neighbor or '') .. 'END')
 end
 
 -- Org only recognizes =verbatim=, ~code~, *bold*, and /italic/ when the
@@ -50,17 +57,19 @@ local function space_cjk(inlines)
   local result = pandoc.List()
   for index, inline in ipairs(inlines) do
     if inline.t == 'Code' or inline.t == 'Strong' or inline.t == 'Emph' then
-      if is_cjk(edge_character(inlines[index - 1], true)) then
-        local mark = marker(inline, 'L')
+      local left = edge_character(inlines[index - 1], true)
+      if is_cjk(left) then
+        local mark = marker(inline, 'L', left)
         if mark then
           result:insert(mark)
         end
         result:insert(pandoc.Space())
       end
       result:insert(inline)
-      if is_cjk(edge_character(inlines[index + 1], false)) then
+      local right = edge_character(inlines[index + 1], false)
+      if is_cjk(right) then
         result:insert(pandoc.Space())
-        local mark = marker(inline, 'R')
+        local mark = marker(inline, 'R', right)
         if mark then
           result:insert(mark)
         end

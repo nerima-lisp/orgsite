@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from preprocess import EXPLICIT_ID, FENCE, HEADING, inline_code_boundaries, preprocess, slug
+from preprocess import CJK_RANGES, EXPLICIT_ID, FENCE, HEADING, inline_code_boundaries, preprocess, slug
 from protect import protect, restore
 
 
@@ -58,7 +58,8 @@ def render_headings(ast):
     if not headers:
         return []
     document = {'pandoc-api-version': ast['pandoc-api-version'], 'meta': {}, 'blocks': headers}
-    env = dict(os.environ, MD2ORG_CONFIG=json.dumps({'render_headings': True, 'links': {}, 'explicit_ids': {}}))
+    env = dict(os.environ, MD2ORG_CONFIG=json.dumps({'render_headings': True, 'links': {},
+                                                     'explicit_ids': {}, 'cjk_ranges': CJK_RANGES}))
     result = pandoc(json.dumps(document), '-f', 'json', '-t', 'org', '--wrap=none',
                     '--lua-filter', str(HERE / 'filter.lua'), env=env)
     rendered = [line[2:] for line in result.splitlines() if line.startswith('* ')]
@@ -183,14 +184,15 @@ def map_findings(root, findings, locations):
 
 
 def insertion_covers(spans, available):
+    # The fingerprint is (side, content, neighbor), so a marker observed on
+    # another line does not match this line's expected insertion.
     required = Counter()
     for content, left, right in spans:
-        if left:
-            required[('L', content)] += 1
-        if right:
-            required[('R', content)] += 1
-    provided = Counter(available)
-    return all(provided[key] >= count for key, count in required.items())
+        if left is not None:
+            required[('L', content, left)] += 1
+        if right is not None:
+            required[('R', content, right)] += 1
+    return Counter(available) == required
 
 
 def convert(root):
@@ -226,7 +228,7 @@ def convert(root):
         if destination.exists():
             raise ValueError(f'output already exists: {destination.relative_to(root)}')
         links = resolve_links(path, ast, parsed, root, all_findings, sources[path])
-        config = {'explicit_ids': dict.fromkeys(explicit, True), 'links': links}
+        config = {'explicit_ids': dict.fromkeys(explicit, True), 'links': links, 'cjk_ranges': CJK_RANGES}
         env = dict(os.environ, MD2ORG_CONFIG=json.dumps(config))
         try:
             output = pandoc(prepared, '-f', FORMAT, '-t', 'org', '--wrap=none',
@@ -248,7 +250,7 @@ def convert(root):
                 raise ValueError(f'{path.relative_to(root)}: pandoc: {error.stderr}') from error
             marked_output = restore(marked_output, marked_replacements)
             marker_pattern = re.compile(
-                'MD2ORGSPACED' + re.escape(space_marker) + '([LR]):([0-9a-f]*)END')
+                'MD2ORGSPACED' + re.escape(space_marker) + '([LR]):([0-9a-f]*):([0-9a-f]*)END')
             unmarked = marked_output
             for token in tokens:
                 unmarked = unmarked.replace(token, '')
@@ -273,8 +275,8 @@ def convert(root):
             start = 0
             for position, end, source_line in positions:
                 found[source_line] = [
-                    (side, bytes.fromhex(value).decode('utf-8'))
-                    for side, value in marker_pattern.findall(marked_output[start:position])
+                    (side, bytes.fromhex(text).decode('utf-8'), bytes.fromhex(neighbor).decode('utf-8'))
+                    for side, text, neighbor in marker_pattern.findall(marked_output[start:position])
                 ]
                 start = end
             spaced[path] = found

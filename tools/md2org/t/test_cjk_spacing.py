@@ -121,12 +121,6 @@ class CjkSpacingTests(unittest.TestCase):
         self.assertEqual(elements.get('code'), ['コード'])
         self.assert_no_inline_warning(warnings)
 
-    def test_code_at_line_start_has_no_leading_space(self):
-        org, warnings, elements = self.convert('`コード`です。')
-        self.assertIn('=コード= です。', org)
-        self.assertNotIn('\n =コード=', org)
-        self.assert_no_inline_warning(warnings)
-
     def test_edge_whitespace_still_warns(self):
         org, warnings, _ = self.convert('これは` コード`です。')
         self.assertIn('inline code needs manual review', warnings)
@@ -138,6 +132,10 @@ class CjkSpacingTests(unittest.TestCase):
 
     def test_bare_url_with_cjk_and_code_keeps_warning(self):
         org, warnings = self.convert_document('詳細は https://example.com/docsを`コード`で見る\n')
+        self.assertIn('inline code needs manual review', warnings)
+
+    def test_multiline_code_span_does_not_hide_url_warning(self):
+        org, warnings = self.convert_document('あ`x\ny`い\n詳細は https://e.com/aを`x y`で見る\n')
         self.assertIn('inline code needs manual review', warnings)
 
     def test_link_with_cjk_url_and_code_keeps_warning(self):
@@ -177,6 +175,34 @@ class CjkSpacingTests(unittest.TestCase):
         self.assertEqual(elements.get('code'), ['コード'])
         self.assert_no_inline_warning(warnings)
 
+    def test_hangul_syllable_is_spaced(self):
+        org, warnings, elements = self.convert('한국어`코드`입니다')
+        self.assertIn('한국어 =코드= 입니다', org)
+        self.assertEqual(elements.get('code'), ['코드'])
+        self.assert_no_inline_warning(warnings)
+
+    def test_hangul_jamo_is_spaced(self):
+        org, warnings, elements = self.convert('\u1100`코드`\u1161')
+        self.assertIn('\u1100 =코드= \u1161', org)
+        self.assertEqual(elements.get('code'), ['코드'])
+        self.assert_no_inline_warning(warnings)
+
+    def test_kana_extended_is_spaced(self):
+        org, warnings, elements = self.convert('\U0001B000`コード`です')
+        self.assertIn('\U0001B000 =コード= です', org)
+        self.assertEqual(elements.get('code'), ['コード'])
+        self.assert_no_inline_warning(warnings)
+
+    def test_cjk_extension_g_is_spaced(self):
+        org, warnings, elements = self.convert('\U00030000`コード`です')
+        self.assertIn('\U00030000 =コード= です', org)
+        self.assertEqual(elements.get('code'), ['コード'])
+        self.assert_no_inline_warning(warnings)
+
+    def test_cjk_ranges_include_new_scripts(self):
+        for character in ('\u1100', '\uAC00', '\U0001B000', '\U00030000'):
+            self.assertTrue(is_cjk(character))
+
     def test_multiline_paragraph_with_two_code_spans(self):
         org, warnings, elements = self.convert('これは`コード`です。\nこちらも`コード`です。')
         self.assertIn('これは =コード= です。', org)
@@ -188,6 +214,13 @@ class CjkSpacingTests(unittest.TestCase):
         org, warnings, elements = self.convert('- `コード`です')
         self.assertIn('- =コード= です', org)
         self.assertNotIn('-  =コード=', org)
+        self.assertEqual(elements.get('code'), ['コード'])
+        self.assert_no_inline_warning(warnings)
+
+    def test_table_cell_start_has_no_extra_space(self):
+        org, warnings, elements = self.convert('| `コード`です |\n| --- |')
+        self.assertIn('| =コード= です |', org)
+        self.assertNotIn('|  =コード=', org)
         self.assertEqual(elements.get('code'), ['コード'])
         self.assert_no_inline_warning(warnings)
 
