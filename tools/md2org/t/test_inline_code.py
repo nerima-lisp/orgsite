@@ -60,6 +60,8 @@ class InlineCodeTests(unittest.TestCase):
 
     def test_link_label_boundaries_are_not_reported(self):
         cases = (("[`example`](guide.md)", False),
+                 ("[`a]]b`](a.md)", True),
+                 ("![`x`](a.png)", True),
                  ("[`a=~b`](guide.md)", True),
                  ("[`example`]", True),
                  ("[`example`](guide.md) and `x`tail", True))
@@ -70,7 +72,11 @@ class InlineCodeTests(unittest.TestCase):
                                      for _, kind in findings), expected)
 
     def test_multiline_code_does_not_confuse_following_code(self):
-        cases = (("given `:set-fn\nnil` or `:unset-fn nil` here\n", False),
+        cases = (("## Title `x\nword `:y`tail\n", True),
+                 ("- item `x\n- next `:y`tail\n", True),
+                 ("| a `b |\nword `.c`tail\n", True),
+                 ("    echo `date\nword `:x`tail here\n", True),
+                 ("given `:set-fn\nnil` or `:unset-fn nil` here\n", False),
                  ("given `:set-fn\nnil` or `x`tail\n", True),
                  ("given `closed` already\n`x`tail\n", True),
                  ("escaped \\`open\ntext` or `x`tail\n", True),
