@@ -1,6 +1,61 @@
 local config = pandoc.json.decode(os.getenv('MD2ORG_CONFIG'))
 local first_h1 = true
 
+local function is_cjk(character)
+  if not character or character == '' then
+    return false
+  end
+  local code = utf8.codepoint(character)
+  if code == 0x3000 then
+    return false
+  end
+  return (code >= 0x2E80 and code <= 0x9FFF)
+      or (code >= 0xF900 and code <= 0xFAFF)
+      or (code >= 0xFE30 and code <= 0xFE4F)
+      or (code >= 0xFF00 and code <= 0xFFEF)
+      or (code >= 0x20000 and code <= 0x2FA1F)
+end
+
+local function edge_character(inline, last)
+  if inline == nil or (inline.t ~= 'Str' and inline.t ~= 'RawInline') then
+    return nil
+  end
+  local text = inline.text
+  if text == '' then
+    return nil
+  end
+  if last then
+    return text:sub(utf8.offset(text, -1))
+  end
+  return text:sub(1, utf8.offset(text, 2) - 1)
+end
+
+-- Org only recognizes =verbatim=, ~code~, *bold*, and /italic/ when the
+-- delimiter is preceded and followed by the characters allowed by
+-- org-emphasis-regexp-components.  Japanese text puts CJK characters next to
+-- the delimiters, so insert a space outside the markup to keep it visible.
+local function space_cjk(inlines)
+  local result = pandoc.List()
+  for index, inline in ipairs(inlines) do
+    if inline.t == 'Code' or inline.t == 'Strong' or inline.t == 'Emph' then
+      if is_cjk(edge_character(inlines[index - 1], true)) then
+        result:insert(pandoc.Space())
+      end
+      result:insert(inline)
+      if is_cjk(edge_character(inlines[index + 1], false)) then
+        result:insert(pandoc.Space())
+      end
+    else
+      result:insert(inline)
+    end
+  end
+  return result
+end
+
+function Inlines(el)
+  return space_cjk(el)
+end
+
 function Header(el)
   if config.render_headings then
     el.level = 1
@@ -89,6 +144,7 @@ function Link(el)
 end
 
 return {
+  {Inlines = Inlines},
   {Header = Header},
   {Div = Div, Str = Str, Image = Image, Link = Link, Code = Code}
 }

@@ -40,6 +40,15 @@ def slug(text):
     return re.sub(r'[-\s]+', '-', text)
 
 
+def is_cjk(character):
+    if not character or character.isspace():
+        return False
+    code = ord(character)
+    return (0x2E80 <= code <= 0x9FFF or 0xF900 <= code <= 0xFAFF
+            or 0xFE30 <= code <= 0xFE4F or 0xFF00 <= code <= 0xFFEF
+            or 0x20000 <= code <= 0x2FA1F)
+
+
 def preprocess(source, with_origins=False):
     class Output(list):
         def append(self, text):
@@ -162,10 +171,12 @@ def preprocess(source, with_origins=False):
                     and "[" not in content and "]" not in content
                     and re.match(r"\]\([^\s<>()>\\]+(?:[ \t]+(?:\x22[^\x22\n]*\x22|\x27[^\x27\n]*\x27))?\)", line[code.end():])):
                 preceding = following = ""
-            if ((preceding and not preceding.isspace() and preceding not in '-(\x27\x22{')
+            if ((preceding and not preceding.isspace() and preceding not in '-(\x27\x22{'
+                    and not is_cjk(preceding))
                     or (content and (content[0].isspace() or content[-1].isspace()))
                     or ('=' in code.group(2) and '~' in code.group(2))
-                    or (following and not following.isspace() and following not in '-.,:!?;\x27\x22)}[\\')):
+                    or (following and not following.isspace() and following not in '-.,:!?;\x27\x22)}[\\'
+                        and not is_cjk(following))):
                 findings.append((number, 'inline code needs manual review'))
                 break
         visible = INLINE_CODE.sub('', line)
