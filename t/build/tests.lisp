@@ -95,7 +95,7 @@
                (api (uiop:read-file-string (merge-pathnames "reference/api/index.html" out))))
            (cl-weave:expect (search "href=\"../../reference/api/#parse\"" handler) :to-be-truthy)
            (cl-weave:expect (search "id=\"example_1\"" api) :to-be-truthy)
-           (cl-weave:expect (links-resolve-p out) :to-be-truthy))))))
+           (progn (cl-weave:expect (links-resolve-p out) :to-be-truthy) (cl-weave:expect (equalp (file-octets (merge-pathnames "src/index.org" docs)) (file-octets (merge-pathnames "index.org.txt" out))) :to-be-truthy) (cl-weave:expect (probe-file (merge-pathnames "index.org" out)) :to-be-falsy)))))))
 
   (cl-weave:it "keeps nav order and neighboring pages"
     (fixture

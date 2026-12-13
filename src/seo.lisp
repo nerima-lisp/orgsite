@@ -166,7 +166,7 @@
       (format out "# ~A~%~%> ~A~%" (escape-text (site-title site)) (escape-text (site-description site)))
       (labels ((emit (item)
                  (if (nav-item-page item)
-                     (format out "- [~A](~Aindex.org)~%" (escape-text (nav-item-title item))
+                     (format out "- [~A](~Aindex.org.txt)~%" (escape-text (nav-item-title item))
                              (escape-url (canonical-url site (nav-item-page item))))
                      (progn
                        (format out "~%## ~A~%~%" (escape-text (nav-item-title item)))

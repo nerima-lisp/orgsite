@@ -172,7 +172,7 @@
     (let ((base (page-url-path page)))
       (write-site-file root (concatenate 'string base "index.html")
                        (render-page-document site page))
-      (write-site-file root (concatenate 'string base "index.org") (page-org-source page))))
+      (write-site-file root (concatenate 'string base "index.org.txt") (page-org-source page))))
   (write-site-file root "404.html" (render-404-document site))
   (write-site-file root "sitemap.xml" (render-sitemap site))
   (write-site-file root "llms.txt" (render-llms-txt site))

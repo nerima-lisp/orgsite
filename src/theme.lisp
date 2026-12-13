@@ -53,7 +53,7 @@
     (with-output-to-string (out)
       (progn
         (format out
-                "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>~A</title><meta name=\"description\" content=\"~A\"><link rel=\"canonical\" href=\"~A\"><link rel=\"alternate\" type=\"text/plain\" href=\"~Aindex.org\">"
+                "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>~A</title><meta name=\"description\" content=\"~A\"><link rel=\"canonical\" href=\"~A\"><link rel=\"alternate\" type=\"text/plain\" href=\"~Aindex.org.txt\">"
                 (escape-html title)
                 (escape-html description)
                 (escape-html url)
@@ -138,7 +138,7 @@
                        label
                        (escape-html (page-title target))))
       (format out
-              "</nav><div class=\"footer-meta\"><a href=\"~A/edit/main/docs/src/~A\">Edit this page</a><a href=\"~Aindex.org\">View Org source</a></div></footer></main><aside class=\"toc\"><p>On this page</p><nav aria-label=\"On this page\">"
+              "</nav><div class=\"footer-meta\"><a href=\"~A/edit/main/docs/src/~A\">Edit this page</a><a href=\"~Aindex.org.txt\">View Org source</a></div></footer></main><aside class=\"toc\"><p>On this page</p><nav aria-label=\"On this page\">"
               (escape-html (string-right-trim "/" (site-repo-url site)))
               (escape-html (page-source-path page))
               (or root-override ""))

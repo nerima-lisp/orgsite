@@ -44,7 +44,7 @@ page = Page()
 page.feed((Path(os.environ.get('ORGSITE_TEST_PREVIEW', '/tmp/orgsite-t05-preview')) / 'index.html').read_text())
 assert page.json_scripts and len(page.json_scripts[0]['@graph']) == 2
 assert any(tag == 'link' and a.get('rel') == 'canonical' and a.get('href') == 'https://example.test/docs/guide/test/' for tag, a in page.elements)
-assert any(tag == 'link' and a.get('rel') == 'alternate' and a.get('href') == 'index.org' for tag, a in page.elements)
+assert any(tag == 'link' and a.get('rel') == 'alternate' and a.get('href') == 'index.org.txt' for tag, a in page.elements)
 # Canonical links identify the page and do not load a resource.
 def local_resources(elements):
     return all(not a.get('href', '').startswith(('http://', 'https://')) for tag, a in elements if tag == 'link' and a.get('rel') != 'canonical')
