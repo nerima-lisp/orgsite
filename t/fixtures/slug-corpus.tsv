@@ -2345,7 +2345,7 @@ Darwin, and why no code-signing step is needed	darwin-and-why-no-code-signing-st
 `mkTestApp`	mktestapp
 `mkOverlay`	mkoverlay
 `mkDevShell`	mkdevshell
-`mkDocsSite`	mkdocssite
+`mkOrgsiteDocs`	mkorgsitedocs
 `collect`	collect
 `mkPackageFlake`	mkpackageflake
 Two escape hatches, not one	two-escape-hatches-not-one

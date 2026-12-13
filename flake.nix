@@ -172,6 +172,17 @@
     in
     base
     // {
+      packages = nixpkgs.lib.genAttrs systems (
+        system:
+        base.packages.${system}
+        // {
+          docs = cl-nix-forge.lib.${system}.mkOrgsiteDocs {
+            root = ./docs;
+            orgsite = base.packages.${system}.default;
+            pname = "orgsite-docs";
+          };
+        }
+      );
       checks = nixpkgs.lib.genAttrs systems (
         system:
         let
@@ -179,6 +190,7 @@
         in
         base.checks.${system}
         // {
+          docs = self.packages.${system}.docs;
           theme =
             pkgs.runCommand "orgsite-theme-tests"
               {
