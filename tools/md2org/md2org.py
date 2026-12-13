@@ -6,10 +6,11 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from preprocess import EXPLICIT_ID, FENCE, HEADING, preprocess, slug
+from preprocess import EXPLICIT_ID, FENCE, HEADING, inline_code_boundaries, preprocess, slug
 from protect import protect, restore
 
 
@@ -181,6 +182,17 @@ def map_findings(root, findings, locations):
     return mapped
 
 
+def insertion_covers(spans, available):
+    required = Counter()
+    for content, left, right in spans:
+        if left:
+            required[('L', content)] += 1
+        if right:
+            required[('R', content)] += 1
+    provided = Counter(available)
+    return all(provided[key] >= count for key, count in required.items())
+
+
 def convert(root):
     root = root.resolve()
     files = selected(root)
@@ -207,12 +219,15 @@ def convert(root):
         all_findings.extend((path.relative_to(root), line, kind) for line, kind in findings)
     outputs = {}
     locations = {}
+    spaced = {}
+    space_marker = os.urandom(8).hex()
     for path, (prepared, ast, explicit, _, replacements) in parsed.items():
         destination = path.with_suffix('.org')
         if destination.exists():
             raise ValueError(f'output already exists: {destination.relative_to(root)}')
         links = resolve_links(path, ast, parsed, root, all_findings, sources[path])
-        env = dict(os.environ, MD2ORG_CONFIG=json.dumps({'explicit_ids': dict.fromkeys(explicit, True), 'links': links}))
+        config = {'explicit_ids': dict.fromkeys(explicit, True), 'links': links}
+        env = dict(os.environ, MD2ORG_CONFIG=json.dumps(config))
         try:
             output = pandoc(prepared, '-f', FORMAT, '-t', 'org', '--wrap=none',
                             '--lua-filter', str(HERE / 'filter.lua'), env=env)
@@ -224,27 +239,54 @@ def convert(root):
         if needed:
             original_prepared, origins = prepared_sources[path]
             marked, marked_replacements, tokens = protect(original_prepared, origins, needed)
+            marked_config = dict(config, space_marker=space_marker)
+            marked_env = dict(os.environ, MD2ORG_CONFIG=json.dumps(marked_config))
             try:
                 marked_output = pandoc(marked, '-f', FORMAT, '-t', 'org', '--wrap=none',
-                                       '--lua-filter', str(HERE / 'filter.lua'), env=env)
+                                       '--lua-filter', str(HERE / 'filter.lua'), env=marked_env)
             except subprocess.CalledProcessError as error:
                 raise ValueError(f'{path.relative_to(root)}: pandoc: {error.stderr}') from error
             marked_output = restore(marked_output, marked_replacements)
+            marker_pattern = re.compile(
+                'MD2ORGSPACED' + re.escape(space_marker) + '([LR]):([0-9a-f]*)END')
             unmarked = marked_output
             for token in tokens:
                 unmarked = unmarked.replace(token, '')
+            unmarked = marker_pattern.sub('', unmarked)
             line_map = {}
             matcher = difflib.SequenceMatcher(a=unmarked.splitlines(), b=outputs[path].splitlines(), autojunk=False)
             for tag, start, end, actual_start, actual_end in matcher.get_opcodes():
                 if tag == 'equal' or (tag == 'replace' and end - start == actual_end - actual_start):
                     line_map.update((start + offset + 1, actual_start + offset + 1) for offset in range(end - start))
+            positions = []
             for token, source_line in tokens.items():
                 position = marked_output.find(token)
                 if position >= 0:
+                    positions.append((position, position + len(token), source_line))
                     annotated_line = marked_output.count('\n', 0, position) + 1
                     if annotated_line in line_map:
                         locations[(path, source_line)] = line_map[annotated_line]
-    mapped = map_findings(root, all_findings, locations)
+            positions.sort()
+            # Tokens mark the end of each source line; split the marked output
+            # by them so a joined paragraph keeps per-line insertions.
+            found = {}
+            start = 0
+            for position, end, source_line in positions:
+                found[source_line] = [
+                    (side, bytes.fromhex(value).decode('utf-8'))
+                    for side, value in marker_pattern.findall(marked_output[start:position])
+                ]
+                start = end
+            spaced[path] = found
+    filtered = []
+    for relative, source_line, kind in all_findings:
+        if kind == 'inline code needs manual review':
+            spans, other = inline_code_boundaries(sources[root / relative].splitlines()[source_line - 1])
+            available = spaced.get(root / relative, {}).get(source_line, [])
+            if spans and not other and insertion_covers(spans, available):
+                continue
+        filtered.append((relative, source_line, kind))
+    mapped = map_findings(root, filtered, locations)
     for path, output in outputs.items():
         path.with_suffix('.org').write_text(output, encoding='utf-8')
         path.unlink()

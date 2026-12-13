@@ -49,6 +49,41 @@ def is_cjk(character):
             or 0x20000 <= code <= 0x2FA1F)
 
 
+def inline_code_boundaries(line):
+    """Return the CJK boundaries and the unfixable warning reasons on a line.
+
+    Each span is (content, needs_left_space, needs_right_space).  A truthy
+    second value means the line was flagged for a reason that spacing the
+    code cannot fix, so its warning must be kept.
+    """
+    spans = []
+    other = False
+    for code in INLINE_CODE.finditer(line):
+        content = code.group(2)
+        if content.startswith(' ') and content.endswith(' ') and content.strip(' '):
+            content = content[1:-1]
+        preceding = line[code.start() - 1:code.start()] if code.start() else ''
+        following = line[code.end():code.end() + 1]
+        needs_left = needs_right = False
+        if content and (content[0].isspace() or content[-1].isspace()):
+            other = True
+        if '=' in code.group(2) and '~' in code.group(2):
+            other = True
+        if preceding and not preceding.isspace() and preceding not in '-(\x27\x22{':
+            if is_cjk(preceding):
+                needs_left = True
+            else:
+                other = True
+        if following and not following.isspace() and following not in '-.,:!?;\x27\x22)}[\\':
+            if is_cjk(following):
+                needs_right = True
+            else:
+                other = True
+        if needs_left or needs_right:
+            spans.append((content, needs_left, needs_right))
+    return spans, other
+
+
 def preprocess(source, with_origins=False):
     class Output(list):
         def append(self, text):
@@ -171,12 +206,10 @@ def preprocess(source, with_origins=False):
                     and "[" not in content and "]" not in content
                     and re.match(r"\]\([^\s<>()>\\]+(?:[ \t]+(?:\x22[^\x22\n]*\x22|\x27[^\x27\n]*\x27))?\)", line[code.end():])):
                 preceding = following = ""
-            if ((preceding and not preceding.isspace() and preceding not in '-(\x27\x22{'
-                    and not is_cjk(preceding))
+            if ((preceding and not preceding.isspace() and preceding not in '-(\x27\x22{')
                     or (content and (content[0].isspace() or content[-1].isspace()))
                     or ('=' in code.group(2) and '~' in code.group(2))
-                    or (following and not following.isspace() and following not in '-.,:!?;\x27\x22)}[\\'
-                        and not is_cjk(following))):
+                    or (following and not following.isspace() and following not in '-.,:!?;\x27\x22)}[\\')):
                 findings.append((number, 'inline code needs manual review'))
                 break
         visible = INLINE_CODE.sub('', line)

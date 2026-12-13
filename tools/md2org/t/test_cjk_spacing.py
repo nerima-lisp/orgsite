@@ -7,6 +7,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 TOOL = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOL))
+from preprocess import is_cjk
 
 
 class Markup(HTMLParser):
@@ -49,6 +51,16 @@ class CjkSpacingTests(unittest.TestCase):
             markup = Markup()
             markup.feed(rendered.stdout)
             return org, result.stdout, markup.elements
+
+    def convert_document(self, markdown):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'README.md').write_text(markdown, encoding='utf-8')
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+            result = subprocess.run([sys.executable, str(TOOL / 'md2org.py'), str(root)],
+                                    text=True, capture_output=True, env=env)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return (root / 'README.org').read_text(encoding='utf-8'), result.stdout
 
     def assert_no_inline_warning(self, warnings):
         self.assertNotIn('inline code needs manual review', warnings)
@@ -123,6 +135,61 @@ class CjkSpacingTests(unittest.TestCase):
         org, warnings, _ = self.convert('x`コード`y')
         self.assertIn('x=コード=y', org)
         self.assertIn('inline code needs manual review', warnings)
+
+    def test_bare_url_with_cjk_and_code_keeps_warning(self):
+        org, warnings = self.convert_document('詳細は https://example.com/docsを`コード`で見る\n')
+        self.assertIn('inline code needs manual review', warnings)
+
+    def test_link_with_cjk_url_and_code_keeps_warning(self):
+        org, warnings = self.convert_document('詳しくは [こちら](https://example.com/docsを`コード`で見る) を見る\n')
+        self.assertIn('inline code needs manual review', warnings)
+
+    def test_title_is_not_spaced_and_keeps_warning(self):
+        org, warnings = self.convert_document('# 日本`コード`語\n')
+        self.assertEqual(org.splitlines()[0], '#+TITLE: 日本コード語')
+        self.assertNotIn('日本 コード 語', org)
+        self.assertIn('inline code needs manual review', warnings)
+
+    def test_image_description_is_not_spaced_and_keeps_warning(self):
+        org, warnings = self.convert_document('![日本`コード`語](a.png)\n')
+        self.assertIn('[[file:a.png]] (日本コード語)', org)
+        self.assertNotIn('(日本 コード 語)', org)
+        self.assertIn('inline code needs manual review', warnings)
+
+    def test_front_matter_title_is_preserved(self):
+        org, warnings = self.convert_document('---\ntitle: 日本`コード`語\n---\n\n# Body\n')
+        self.assertIn('title: 日本`コード`語', org)
+        self.assertNotIn('日本 コード 語', org)
+        self.assert_no_inline_warning(warnings)
+
+    def test_fullwidth_space_is_not_a_cjk_boundary(self):
+        self.assertFalse(is_cjk('\u3000'))
+        org, warnings, elements = self.convert('日本\u3000`コード`\u3000語')
+        self.assertIn('日本\u3000=コード=\u3000語', org)
+        self.assertNotIn('日本\u3000 =コード=', org)
+        self.assertNotIn('=コード= \u3000語', org)
+        self.assertEqual(elements.get('code'), ['コード'])
+        self.assert_no_inline_warning(warnings)
+
+    def test_surrogate_pair_cjk_is_spaced(self):
+        org, warnings, elements = self.convert('𠮷`コード`です')
+        self.assertIn('𠮷 =コード= です', org)
+        self.assertEqual(elements.get('code'), ['コード'])
+        self.assert_no_inline_warning(warnings)
+
+    def test_multiline_paragraph_with_two_code_spans(self):
+        org, warnings, elements = self.convert('これは`コード`です。\nこちらも`コード`です。')
+        self.assertIn('これは =コード= です。', org)
+        self.assertIn('こちらも =コード= です。', org)
+        self.assertEqual(elements.get('code'), ['コード', 'コード'])
+        self.assert_no_inline_warning(warnings)
+
+    def test_list_item_start_has_no_extra_space(self):
+        org, warnings, elements = self.convert('- `コード`です')
+        self.assertIn('- =コード= です', org)
+        self.assertNotIn('-  =コード=', org)
+        self.assertEqual(elements.get('code'), ['コード'])
+        self.assert_no_inline_warning(warnings)
 
 
 if __name__ == '__main__':

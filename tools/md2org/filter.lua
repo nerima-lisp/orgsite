@@ -30,6 +30,18 @@ local function edge_character(inline, last)
   return text:sub(1, utf8.offset(text, 2) - 1)
 end
 
+-- The marked pass records which code spans actually received a space, so
+-- md2org only drops a warning for an insertion it can observe.
+local function marker(inline, side)
+  if inline.t ~= 'Code' or not config.space_marker then
+    return nil
+  end
+  local hex = inline.text:gsub('.', function(character)
+    return string.format('%02x', string.byte(character))
+  end)
+  return pandoc.RawInline('org', 'MD2ORGSPACED' .. config.space_marker .. side .. ':' .. hex .. 'END')
+end
+
 -- Org only recognizes =verbatim=, ~code~, *bold*, and /italic/ when the
 -- delimiter is preceded and followed by the characters allowed by
 -- org-emphasis-regexp-components.  Japanese text puts CJK characters next to
@@ -39,11 +51,19 @@ local function space_cjk(inlines)
   for index, inline in ipairs(inlines) do
     if inline.t == 'Code' or inline.t == 'Strong' or inline.t == 'Emph' then
       if is_cjk(edge_character(inlines[index - 1], true)) then
+        local mark = marker(inline, 'L')
+        if mark then
+          result:insert(mark)
+        end
         result:insert(pandoc.Space())
       end
       result:insert(inline)
       if is_cjk(edge_character(inlines[index + 1], false)) then
         result:insert(pandoc.Space())
+        local mark = marker(inline, 'R')
+        if mark then
+          result:insert(mark)
+        end
       end
     else
       result:insert(inline)
@@ -143,8 +163,11 @@ function Link(el)
   end
 end
 
+-- Header and Image stringify their content, so process them before the inline
+-- pass inserts spaces that would otherwise leak into plain text.
 return {
-  {Inlines = Inlines},
   {Header = Header},
-  {Div = Div, Str = Str, Image = Image, Link = Link, Code = Code}
+  {Image = Image},
+  {Inlines = Inlines},
+  {Div = Div, Str = Str, Link = Link, Code = Code}
 }
