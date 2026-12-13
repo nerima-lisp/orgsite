@@ -31,6 +31,8 @@ def ratio(a, b):
 
 css = Path('assets/orgsite.css').read_text()
 js = Path('assets/orgsite.js').read_text()
+assert "searchText:(entry.title+' '+entry.text).toLowerCase()" in js and "entry.searchText.includes(query)" in js and "entry.text" not in js.split("async function update(){", 1)[1], "search text must be normalized once at index load"
+assert "const resultLimit=20;" in js and "matches.slice(0,resultLimit)" in js, "search results must have a display limit"
 assert len(css.encode()) + len(js.encode()) <= 60000
 blocks = re.findall(r'--bg:(#[\da-fA-F]{6});--surface:(#[\da-fA-F]{6});--text:(#[\da-fA-F]{6});--muted:(#[\da-fA-F]{6});--line:(#[\da-fA-F]{6});--control-border:(#[\da-fA-F]{6});--brand:(#[\da-fA-F]{6});--link:(#[\da-fA-F]{6});--focus:(#[\da-fA-F]{6})', css)
 assert len(blocks) == 3
@@ -56,4 +58,4 @@ assert all(not a.get('src', '').startswith(('http://', 'https://')) for tag, a i
 entries = json.loads((Path(os.environ.get('ORGSITE_TEST_PREVIEW', '/tmp/orgsite-t05-preview')) / 'search.json').read_text())
 assert any('needle here' in entry['text'] and entry['url'].endswith('#section') for entry in entries)
 assert any('First paragraph' in entry['text'] and entry['url'].endswith('test/') for entry in entries)
-print('41 theme assertions passed; 3 palette blocks')
+print('43 theme assertions passed; 3 palette blocks')

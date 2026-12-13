@@ -9,20 +9,24 @@
   const placeholder=()=>{input.placeholder=mobile.matches?'Search':'Search documentation'};
   placeholder();mobile.addEventListener('change',placeholder);
   let index;
-  function loadIndex(){return index??=fetch(base+'search.json').then(response=>{if(!response.ok)throw Error('Search unavailable');return response.json()}).catch(error=>{index=undefined;throw error})}
+  function loadIndex(){return index??=fetch(base+'search.json').then(response=>{if(!response.ok)throw Error('Search unavailable');return response.json()}).then(entries=>entries.map(entry=>({...entry,searchText:(entry.title+' '+entry.text).toLowerCase()}))).catch(error=>{index=undefined;throw error})}
   const prefetch=()=>{loadIndex().catch(()=>{})};
   input.addEventListener('focus',prefetch);input.addEventListener('pointerenter',prefetch);
+  const resultLimit=20;
   async function update(){
-    const query=input.value.trim().toLowerCase();results.replaceChildren();
-    if(!query){results.hidden=true;return}
+    const query=input.value.trim().toLowerCase();
+    if(!query){results.replaceChildren();results.hidden=true;return}
+    const fragment=document.createDocumentFragment();
     try{
       const entries=await loadIndex();
       if(query!==input.value.trim().toLowerCase())return;
-      const matches=entries.filter(entry=>(entry.title+' '+entry.text).toLowerCase().includes(query));
-      if(matches.length){matches.forEach(entry=>{const link=document.createElement('a');link.href=base+entry.url;link.textContent=entry.title;results.append(link)})}
-      else{const message=document.createElement('p');message.textContent='No matching sections';results.append(message)}
-    }catch(e){const message=document.createElement('p');message.textContent='Search unavailable';results.append(message)}
-    results.hidden=false;
+      const matches=entries.filter(entry=>entry.searchText.includes(query));
+      if(matches.length){
+        matches.slice(0,resultLimit).forEach(entry=>{const link=document.createElement('a');link.href=base+entry.url;link.textContent=entry.title;fragment.append(link)});
+        if(matches.length>resultLimit){const message=document.createElement('p');message.textContent=`${matches.length-resultLimit} more results`;fragment.append(message)}
+      }else{const message=document.createElement('p');message.textContent='No matching sections';fragment.append(message)}
+    }catch(e){if(query!==input.value.trim().toLowerCase())return;const message=document.createElement('p');message.textContent='Search unavailable';fragment.append(message)}
+    results.replaceChildren(fragment);results.hidden=false;
   }
   input.addEventListener('input',update);document.querySelector('.search-submit').addEventListener('click',()=>{update();input.focus()});
   document.addEventListener('click',event=>{if(!event.target.closest('.search'))results.hidden=true});
