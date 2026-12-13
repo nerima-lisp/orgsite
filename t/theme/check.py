@@ -32,12 +32,17 @@ def ratio(a, b):
 css = Path('assets/orgsite.css').read_text()
 js = Path('assets/orgsite.js').read_text()
 assert "searchText:(entry.title+' '+entry.text).toLowerCase()" in js and "entry.searchText.includes(query)" in js and "entry.text" not in js.split("async function update(){", 1)[1], "search text must be normalized once at index load"
-assert "const resultLimit=20;" in js and "matches.slice(0,resultLimit)" in js, "search results must have a display limit"
+assert "matches.forEach(" in js and "matches.slice(" not in js and "resultLimit" not in js, "all search results must be displayed"
+for event in ("focus", "pointerenter"):
+    assert re.search(r"\binput\s*\.\s*addEventListener\s*\(\s*[\x27\x22]" + event + r"[\x27\x22]\s*,", js), f"missing search {event} prefetch listener"
 assert len(css.encode()) + len(js.encode()) <= 60000
 blocks = re.findall(r'--bg:(#[\da-fA-F]{6});--surface:(#[\da-fA-F]{6});--text:(#[\da-fA-F]{6});--muted:(#[\da-fA-F]{6});--line:(#[\da-fA-F]{6});--control-border:(#[\da-fA-F]{6});--brand:(#[\da-fA-F]{6});--link:(#[\da-fA-F]{6});--focus:(#[\da-fA-F]{6})', css)
 assert len(blocks) == 3
-mobile_toc = re.search(r"(?<![,\w-])\.mobile-toc\{([^}]*)\}", css)
-assert mobile_toc and re.search(r"(?:^|;)border:\s*1px\s+solid\s+var\(--control-border\)(?:;|$)", mobile_toc.group(1)), "mobile-toc border must use --control-border"
+mobile_toc_rules = [body for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css)
+                    if re.search(r"(?<![\w-])\.mobile-toc(?![\w-])", selector)]
+mobile_toc_borders = [value.strip() for body in mobile_toc_rules
+                      for _, value in re.findall(r"(?:^|;)\s*(border(?:-(?:top|right|bottom|left))?(?:-color)?)\s*:\s*([^;]+)", body)]
+assert mobile_toc_borders and all("var(--control-border)" in value for value in mobile_toc_borders), "mobile-toc border must use --control-border in every rule"
 for bg, surface, text, muted, line, border, brand, link, focus in blocks:
     for background in (bg, surface):
         for foreground in (text, muted, link):
@@ -58,4 +63,4 @@ assert all(not a.get('src', '').startswith(('http://', 'https://')) for tag, a i
 entries = json.loads((Path(os.environ.get('ORGSITE_TEST_PREVIEW', '/tmp/orgsite-t05-preview')) / 'search.json').read_text())
 assert any('needle here' in entry['text'] and entry['url'].endswith('#section') for entry in entries)
 assert any('First paragraph' in entry['text'] and entry['url'].endswith('test/') for entry in entries)
-print('43 theme assertions passed; 3 palette blocks')
+print('45 theme assertions passed; 3 palette blocks')
