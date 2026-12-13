@@ -62,6 +62,13 @@ class InlineCodeTests(unittest.TestCase):
         cases = (("[`example`](guide.md)", False),
                  ("[`a]]b`](a.md)", True),
                  ("![`x`](a.png)", True),
+                 ("\\[`x`](a.md)", True),
+                 ("[`x`](a b.md)", True),
+                 ("[`x`](a.md \'x\' z)", True),
+                 ("[`x`](<a.md)", True),
+                 ("[`x`]()", True),
+                 ("[`x`](a.md >)", True),
+                 ("[`x`](a.md, b)", True),
                  ("[`a=~b`](guide.md)", True),
                  ("[`example`]", True),
                  ("[`example`](guide.md) and `x`tail", True))
@@ -72,7 +79,15 @@ class InlineCodeTests(unittest.TestCase):
                                      for _, kind in findings), expected)
 
     def test_multiline_code_does_not_confuse_following_code(self):
-        cases = (("## Title `x\nword `:y`tail\n", True),
+        cases = (("word `x\n- y`:x`tail\n", True),
+                 ("word `x\n* y`:x`tail\n", True),
+                 ("word `x\n+ y`:x`tail\n", True),
+                 ("word `x\n1. y`:x`tail\n", True),
+                 ("word `x\n1) y`:x`tail\n", True),
+                 ("word `x\n  - y`:x`tail\n", True),
+                 ("word `x\n> y`:x`tail\n", True),
+                 ("word `x\n## y`:x`tail\n", True),
+                 ("## Title `x\nword `:y`tail\n", True),
                  ("- item `x\n- next `:y`tail\n", True),
                  ("| a `b |\nword `.c`tail\n", True),
                  ("    echo `date\nword `:x`tail here\n", True),
