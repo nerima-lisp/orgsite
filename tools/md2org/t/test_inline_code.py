@@ -7,6 +7,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 TOOL = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOL))
+from preprocess import preprocess
+
 
 
 class Codes(HTMLParser):
@@ -42,6 +45,28 @@ class InlineCodeTests(unittest.TestCase):
             parser = Codes()
             parser.feed(rendered.stdout)
             return parser.values, result.stdout
+
+    def test_inline_code_boundaries(self):
+        cases = []
+        cases.extend(('`x`' + char + 'z', True) for char in 's/]—')
+        cases.extend(('`x`' + char + 'z', False) for char in '.,:!?;\'\")}[- ' + chr(92))
+        cases.extend((char + '`x` z', True) for char in '[*p')
+        cases.extend((char + '`x` z', False) for char in '-(\'"{ ')
+        cases.extend((source, True) for source in ('`a=~b` z', '` x` z', '`x ` z', '`  x  ` z'))
+        for source, expected in cases:
+            with self.subTest(source=source):
+                _, findings = preprocess(source + '\n')
+                self.assertEqual(any(kind == 'inline code needs manual review' for _, kind in findings), expected)
+
+    def test_code_with_both_delimiters_is_not_rewritten(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'README.md').write_text('# Title\n\n`a=~b`\n')
+            result = subprocess.run([sys.executable, str(TOOL / 'md2org.py'), str(root)],
+                                    text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('inline code needs manual review', result.stdout)
+            self.assertIn('=a=~b=', (root / 'README.org').read_text())
 
     def test_equals_in_inline_code_round_trips(self):
         codes, warnings = self.convert('`docs != null`')

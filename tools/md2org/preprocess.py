@@ -144,9 +144,13 @@ def preprocess(source, with_origins=False):
             if not EXPLICIT_ID.search(title) and not slug(title):
                 findings.append((number, 'empty heading slug'))
         for code in INLINE_CODE.finditer(line):
+            content = code.group(2)
+            if content.startswith(' ') and content.endswith(' ') and content.strip(' '):
+                content = content[1:-1]
             preceding = line[code.start() - 1:code.start()] if code.start() else ''
             following = line[code.end():code.end() + 1]
             if ((preceding and not preceding.isspace() and preceding not in '-(\x27\x22{')
+                    or (content and (content[0].isspace() or content[-1].isspace()))
                     or ('=' in code.group(2) and '~' in code.group(2))
                     or (following and not following.isspace() and following not in '-.,:!?;\x27\x22)}[\\')):
                 findings.append((number, 'inline code needs manual review'))
