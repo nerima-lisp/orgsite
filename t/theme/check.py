@@ -34,6 +34,8 @@ js = Path('assets/orgsite.js').read_text()
 assert len(css.encode()) + len(js.encode()) <= 60000
 blocks = re.findall(r'--bg:(#[\da-fA-F]{6});--surface:(#[\da-fA-F]{6});--text:(#[\da-fA-F]{6});--muted:(#[\da-fA-F]{6});--line:(#[\da-fA-F]{6});--control-border:(#[\da-fA-F]{6});--brand:(#[\da-fA-F]{6});--link:(#[\da-fA-F]{6});--focus:(#[\da-fA-F]{6})', css)
 assert len(blocks) == 3
+mobile_toc = re.search(r"(?<![,\w-])\.mobile-toc\{([^}]*)\}", css)
+assert mobile_toc and re.search(r"(?:^|;)border:\s*1px\s+solid\s+var\(--control-border\)(?:;|$)", mobile_toc.group(1)), "mobile-toc border must use --control-border"
 for bg, surface, text, muted, line, border, brand, link, focus in blocks:
     for background in (bg, surface):
         for foreground in (text, muted, link):
@@ -54,4 +56,4 @@ assert all(not a.get('src', '').startswith(('http://', 'https://')) for tag, a i
 entries = json.loads((Path(os.environ.get('ORGSITE_TEST_PREVIEW', '/tmp/orgsite-t05-preview')) / 'search.json').read_text())
 assert any('needle here' in entry['text'] and entry['url'].endswith('#section') for entry in entries)
 assert any('First paragraph' in entry['text'] and entry['url'].endswith('test/') for entry in entries)
-print('40 theme assertions passed; 3 palette blocks')
+print('41 theme assertions passed; 3 palette blocks')
