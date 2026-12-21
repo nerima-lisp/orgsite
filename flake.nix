@@ -7,7 +7,7 @@
     cl-nix-forge.inputs.nixpkgs.follows = "nixpkgs";
     cl-org-kit.url = "github:nerima-lisp/cl-org-kit/v0.3.5";
     cl-org-kit.flake = false;
-    cl-http-kit.url = "github:nerima-lisp/cl-http-kit/v0.6.0";
+    cl-http-kit.url = "github:nerima-lisp/cl-http-kit/v0.7.3";
     cl-http-kit.flake = false;
     cl-http-message-kit.url = "github:nerima-lisp/cl-http-message-kit/v2.0.1";
     cl-http-message-kit.flake = false;
